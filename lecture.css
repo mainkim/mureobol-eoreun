@@ -1,35 +1,74 @@
 /* Styles for the separate lecture questionnaire and its entry below the archive. */
 .questionnaire-entry {
-  margin-top: 40px;
-  padding-top: 24px;
-  border-top: 1px solid #817d78;
+  margin-top: 48px;
 }
 
+.lecture-scene {
+  --inner-landscape: url('/art/inner-landscape.webp');
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 83% 95%, #426a90, #15243b 62%, #101a2a);
+  color: #fff8ed;
+}
+.lecture-scene::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(90deg, #101a2a 3%, #101a2ac9 43%, transparent 95%), var(--inner-landscape, none);
+  background-position: center, var(--scene-position, right 58%);
+  background-size: cover;
+  pointer-events: none;
+}
+.lecture-scene::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto -16% -56% auto;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #f5e9ce50;
+  box-shadow: 0 0 0 26px #b4c7e315, 0 0 0 52px #b4c7e315, 0 0 0 78px #b4c7e30e;
+  pointer-events: none;
+}
 .questionnaire-link {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(84px, 15vw, 162px);
   align-items: center;
-  gap: clamp(16px, 3vw, 36px);
-  width: fit-content;
+  gap: clamp(14px, 5vw, 68px);
+  padding: clamp(22px, 5vw, 55px);
   text-decoration: none;
 }
 
 .questionnaire-link:hover .questionnaire-link-action { text-decoration: underline; }
-.questionnaire-link .questionnaire-cover { width: clamp(74px, 10vw, 106px); }
-.questionnaire-link-text { display: grid; gap: 6px; }
-.questionnaire-link-text strong { font-size: clamp(23px, 3vw, 34px); line-height: 1.2; }
-.questionnaire-link-action { color: #71432e; font-size: 15px; }
+.questionnaire-link-text { display: grid; gap: 10px; word-break: keep-all; }
+.questionnaire-link-text strong { font-size: clamp(27px, 4.6vw, 61px); line-height: 1.06; letter-spacing: -.045em; }
+.questionnaire-subtitle { display: block; margin-top: .2em; font-size: .67em; line-height: 1.28; word-break: keep-all; }
+.questionnaire-phrase { white-space: nowrap; }
+.questionnaire-link-action { color: #fee4bc; font-size: 15px; }
 
 .questionnaire-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(108px, 19vw, 208px);
+  grid-template-columns: minmax(0, 1fr) clamp(128px, 23vw, 246px);
   align-items: center;
-  gap: clamp(18px, 5vw, 70px);
-  padding: clamp(0px, 1vw, 14px) 0 24px;
+  gap: clamp(20px, 5vw, 70px);
+  min-height: 420px;
+  padding: clamp(32px, 6vw, 74px);
 }
 
 .questionnaire-intro h1 { margin: 14px 0 16px; word-break: keep-all; }
-.questionnaire-intro p { margin-bottom: 0; }
+.questionnaire-intro .eyebrow { color: #fee4bc; }
+.questionnaire-intro p { margin: 0 0 22px; }
 .questionnaire-cover { display: block; width: 100%; height: auto; }
+.lecture-scene .questionnaire-cover { box-shadow: 5px 12px 30px #040811a0; }
+.questionnaire-intro button, .lecture-page .clip-poster button { background: #f5ede0; color: #18243a; }
+.questionnaire-intro button:hover, .lecture-page .clip-poster button:hover { background: #fff8eb; }
+@media (prefers-reduced-motion: no-preference) {
+  .questionnaire-link .questionnaire-cover { transition: transform .3s ease; }
+  .questionnaire-link:is(:hover,:focus-visible) .questionnaire-cover { transform: translateY(-5px) rotate(-1.5deg); }
+}
 .lecture-page { word-break: keep-all; overflow-wrap: anywhere; }
 .lecture-page .collection-intro { font-size: 20px; line-height: 1.6; }
 .lecture-page .collection-banner {
@@ -86,9 +125,31 @@
 .lecture-page .summary-section summary { cursor: pointer; font-weight: 600; }
 .lecture-page .summary-section p { line-height: 1.9; margin-bottom: 12px; }
 .lecture-page .summary-section .source-links { display: inline-block; margin-bottom: 10px; }
-.lecture-page .clip-card { border-block: 1px solid #b1a99d; padding: 14px 0; margin: 24px 0; }
-.lecture-page .clip-card > p { font-size: 16px; line-height: 1.6; }
-.lecture-page .clip-card .source-links { font-size: 14px; }
+.lecture-page .clip-card { margin: 24px 0; }
+.clip-poster {
+  display: grid;
+  justify-items: start;
+  align-content: end;
+  min-height: clamp(240px, 31vw, 322px);
+  padding: clamp(22px, 4vw, 46px);
+  border-left: 4px solid var(--practice-ink, #a4bdd8);
+  background-color: var(--practice-base, #15243b);
+}
+.clip-poster::before {
+  background-image: linear-gradient(90deg, var(--practice-base, #15243b) 0%, var(--practice-shade, #15243bc9) 54%, transparent 100%), var(--inner-landscape, none);
+  background-size: cover;
+}
+.listening-qa[data-practice="감사"] { --practice-ink: #efd5a4; --practice-base: #372b32; --practice-shade: #372b32d9; --scene-position: 65% 72%; }
+.listening-qa[data-practice="수용"] { --practice-ink: #badadd; --practice-base: #233d45; --practice-shade: #233d45d9; --scene-position: 80% 65%; }
+.listening-qa[data-practice="용서"] { --practice-ink: #ccc2ed; --practice-base: #2c2945; --practice-shade: #2c2945d9; --scene-position: 80% 44%; }
+.listening-qa[data-practice="연민"] { --practice-ink: #f2c8be; --practice-base: #412b3b; --practice-shade: #412b3bd9; --scene-position: 72% 51%; }
+.listening-qa[data-practice="사랑"] { --practice-ink: #f2c3a4; --practice-base: #3e2638; --practice-shade: #3e2638d9; --scene-position: 48% 76%; }
+.listening-qa[data-practice="존중"] { --practice-ink: #c6d6af; --practice-base: #233832; --practice-shade: #233832d9; --scene-position: 65% 55%; }
+.lecture-page .qa-content .clip-poster-topic { margin: 0 0 8px; color: var(--practice-ink, #fee4bc); font-size: .88rem; font-weight: 650; }
+.lecture-page .qa-content .clip-poster-title { margin: 0; font-size: clamp(22px, 3vw, 34px); line-height: 1.2; font-weight: 700; max-width: 25ch; }
+.lecture-page .qa-content .clip-poster-time { margin: 8px 0 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.lecture-page .clip-poster button { margin-top: 18px; }
+.clip-poster button span { margin-left: 6px; font-size: .8em; }
 .lecture-page .clip-mount:empty { display: none; }
 .lecture-page .clip-mount { margin-top: 20px; }
 .lecture-page .player-shell { width: 100%; min-height: 220px; background: #232228; margin-bottom: 12px; }
@@ -98,7 +159,13 @@
 
 @media (max-width: 720px) {
   .questionnaire-entry { margin-top: 32px; }
-  .questionnaire-intro h1 { font-size: clamp(29px, 7.8vw, 47px); }
+  .questionnaire-intro { min-height: 0; padding: 30px 22px; grid-template-columns: minmax(0, 1fr) clamp(85px, 26vw, 146px); gap: 14px; }
+  .questionnaire-intro h1 { font-size: clamp(31px, 9vw, 53px); }
+  .questionnaire-intro h1 .questionnaire-subtitle { font-size: .59em; }
+  .questionnaire-intro button { font-size: 14px; padding: 9px 13px; }
+  .questionnaire-link-text strong .questionnaire-subtitle { font-size: .68em; }
+  .questionnaire-link-text > span { font-size: 13px; }
+  .clip-poster { min-height: 225px; }
   .lecture-page .collection-intro { font-size: 16px; }
   .lecture-page .collection-banner { align-items: flex-start; flex-direction: column; gap: 8px; }
   .lecture-page .inner-tools { grid-template-columns: 1fr; gap: 15px; }
