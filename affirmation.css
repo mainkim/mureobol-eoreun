@@ -50,6 +50,15 @@
 .affirmation-clock { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .affirmation-clock time { color: #283e53; font-size: 29px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .affirmation progress { display: block; width: 100%; height: 6px; margin: 5px 0 18px; accent-color: #476a7c; }
+.affirmation-example {
+  margin: 0 0 16px;
+  padding: 10px 13px;
+  border-left: 2px solid #8d7861;
+  background: #f0eae0;
+  color: #392e2b;
+  font-size: 14px;
+}
+.affirmation-example p { margin: 3px 0 0; }
 .affirmation-fields { display: grid; gap: 8px; }
 .affirmation-field { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; }
 .affirmation-field label { margin: 0; font-size: 14px; color: #6c493b; }

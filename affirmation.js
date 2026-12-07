@@ -4,12 +4,16 @@ import {makeAIPraise,makePraise,preparePraiseVoice,speakPraise,stopPraise} from 
 
 const duration = 180;
 const examples = [
-  '작은 약속도 잘 지켜요',
-  '친구의 이야기를 잘 들어요',
-  '낯선 일도 일단 해봐요',
-  '잘 안돼도 다시 시도해요',
-  '주변 사람의 좋은 점을 잘 알아봐요',
+  '약속 장소에 10분 일찍 도착해요',
+  '친구의 이야기를 끊지 않고 들어요',
+  '처음 가는 동네에서도 길을 잘 찾아요',
+  '비 오는 날에도 집에서 스트레칭해요',
+  '사진 찍을 때 좋은 빛을 잘 찾아요',
 ];
+const writingTip = `<div class="affirmation-example">
+  <strong>구체적으로 쓸수록 좋아요.</strong>
+  <p>“요리를 잘한다” <span aria-hidden="true">→</span> <span class="affirmation-sr">예를 들면 </span>“김치볶음밥을 정말 맛있게 만들 수 있다.”</p>
+</div>`;
 const source = {
   videoId: 'kLizfh-5vuE',
   startSeconds: 4833,
@@ -31,6 +35,7 @@ export function renderAffirmation() {
         <div class="affirmation-time" aria-hidden="true">03<span>:</span>00</div>
         <h2>당신은 무엇을 잘하나요?</h2>
         <p>3분 동안 내가 잘하는 일을 다섯 가지 적어 보세요. 다 적으면 그 장점을 바탕으로 칭찬을 들려드려요.</p>
+        ${writingTip}
         <button type="button" id="affirmation-start">3분 시작하기 →</button>
       </section>
       <form id="affirmation-form" hidden autocomplete="off">
@@ -40,6 +45,7 @@ export function renderAffirmation() {
           <time role="timer" id="affirmation-clock">03:00</time>
         </div>
         <progress id="affirmation-progress" max="${duration}" value="${duration}" aria-label="남은 시간"></progress>
+        ${writingTip}
         <div class="affirmation-fields">
           ${examples.map((example,index)=>`<div class="affirmation-field">
             <label for="strength-${index}"><span class="affirmation-sr">장점 </span>${index+1}</label>
