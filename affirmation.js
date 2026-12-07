@@ -1,6 +1,7 @@
 import './affirmation.css';
 import {closeClip,openClip} from './clip-player.js';
 import {makeAIPraise,makePraise,preparePraiseVoice,speakPraise,stopPraise} from './affirmation-voice.js';
+import {isWarmVoiceCached,playWarmVoice} from './warm-voice.js';
 
 const duration = 180;
 const examples = [
@@ -28,6 +29,10 @@ export function renderAffirmation() {
       <h1>자기긍정 훈련</h1>
       <p>고민을 꺼내기 전에,<br>내가 가진 좋은 점부터 살펴봐요.</p>
     </div>
+    <figure class="affirmation-listener" hidden>
+      <img src="${import.meta.env.BASE_URL}art/affirmation-listener.webp" loading="lazy" width="960" height="1200"
+        alt="눈을 맞추며 부드럽게 미소 짓는 사람의 삽화">
+    </figure>
     <div class="affirmation-work">
       <a class="affirmation-skip" href="#ask">건너뛰고 고민 살펴보기 →</a>
       <p id="affirmation-status" class="hint" role="status"></p>
@@ -59,13 +64,20 @@ export function renderAffirmation() {
         </div>
       </form>
       <section id="affirmation-result" hidden aria-labelledby="affirmation-result-title">
+        <div class="eyebrow">존중 고백 훈련</div>
         <h2 id="affirmation-result-title" tabindex="-1">나에게 건네는 칭찬</h2>
-        <p id="affirmation-method" class="hint">내가 적은 장점을 바탕으로 준비한 칭찬이에요.</p>
-        <p id="affirmation-praise"></p>
-        <div class="actions">
+        <p>편하게 마주 보고, 내가 적은 좋은 점을 천천히 들어보세요.</p>
+        <div class="actions affirmation-audio">
           <button type="button" id="affirmation-play">칭찬 듣기</button>
           <button type="button" id="affirmation-stop" class="quiet" hidden>그만 듣기</button>
+          <button type="button" id="affirmation-device-voice" class="quiet" hidden>기기 음성으로 듣기</button>
         </div>
+        <div id="affirmation-audio-status"></div>
+        <p id="affirmation-download-note" class="hint">첫 재생 때 음성 파일 약 160MB를 내려받아요.</p>
+        <details id="affirmation-transcript">
+          <summary>칭찬을 글로 보기</summary>
+          <p id="affirmation-praise"></p>
+        </details>
         <a class="btn affirmation-next" href="#ask">이제 내 고민 살펴보기 →</a>
       </section>
       <p class="hint affirmation-privacy">적은 장점은 이 화면에서만 사용돼요.</p>
@@ -93,12 +105,17 @@ export function bindAffirmation(view) {
   const status = element('affirmation-status');
   const play = element('affirmation-play');
   const stop = element('affirmation-stop');
+  const deviceVoice = element('affirmation-device-voice');
   const praiseText = element('affirmation-praise');
-  const method = element('affirmation-method');
+  const downloadNote = element('affirmation-download-note');
+  const transcript = element('affirmation-transcript');
   const result = element('affirmation-result');
   const resultTitle = element('affirmation-result-title');
   const sourcePlayer = element('affirmation-source-player');
+  const section = view.querySelector('.affirmation');
+  const portrait = section.querySelector('.affirmation-listener');
   const refine = new AbortController();
+  let playback;
   let deadline = 0;
   let timer;
   let draft = [];
@@ -150,6 +167,15 @@ export function bindAffirmation(view) {
   function setPlaying(playing) {
     stop.hidden = !playing;
     play.disabled = playing;
+    deviceVoice.disabled = playing;
+    if (!playing) portrait.classList.remove('is-speaking');
+  }
+
+  function endPlayback() {
+    playback?.abort();
+    playback = undefined;
+    stopPraise();
+    setPlaying(false);
   }
 
   element('affirmation-start').onclick = start;
@@ -175,21 +201,66 @@ export function bindAffirmation(view) {
     deadline = 0;
     form.hidden = true;
     status.textContent = '';
-    result.insertBefore(status, result.querySelector('.affirmation-next'));
+    element('affirmation-audio-status').append(status);
     praiseText.textContent = makePraise(entered);
+    section.classList.add('is-listening');
+    section.querySelector('.affirmation-intro').hidden = true;
+    section.querySelector('.affirmation-skip').hidden = true;
+    portrait.hidden = false;
     result.hidden = false;
-    resultTitle.focus();
+    window.scrollTo(0,0);
+    resultTitle.focus({preventScroll:true});
+    void isWarmVoiceCached().then(cached=>{
+      if (cached) downloadNote.hidden = true;
+    }).catch(()=>{});
     const aiPraise = await makeAIPraise(entered,{signal:refine.signal});
-    if (aiPraise&&!refine.signal.aborted) {
-      praiseText.textContent = aiPraise;
-      method.textContent = '기기의 AI가 적어주신 장점을 바탕으로 고른 칭찬이에요.';
-    }
+    if (aiPraise&&!refine.signal.aborted) praiseText.textContent = aiPraise;
   };
-  play.onclick = ()=>{
+  play.onclick = async ()=>{
     refine.abort();
     closeClip();
+    deviceVoice.hidden = true;
+    setPlaying(true);
+    status.textContent = '한국어 음성을 준비하고 있어요.';
+    const current = new AbortController();
+    playback = current;
+    const update = message=>{
+      if (playback===current) status.textContent = message;
+    };
+    try {
+      await playWarmVoice(praiseText.textContent,{
+        signal:current.signal,
+        onStatus:update,
+        onStart:()=>{
+          if (playback!==current) return;
+          portrait.classList.add('is-speaking');
+          downloadNote.hidden = true;
+          update('칭찬을 들려드리고 있어요.');
+        },
+      });
+      if (playback===current) {
+        play.textContent = '다시 듣기';
+        update('칭찬을 다 들었어요.');
+      }
+    } catch {
+      if (playback!==current) return;
+      deviceVoice.hidden = false;
+      transcript.open = true;
+      update('따뜻한 음성을 불러오지 못했어요. 기기의 음성으로 듣거나 글로 볼 수 있어요.');
+    } finally {
+      if (playback===current) {
+        playback = undefined;
+        setPlaying(false);
+      }
+    }
+  };
+  deviceVoice.onclick = ()=>{
+    closeClip();
     const available = speakPraise(praiseText.textContent,{
-      onStart:()=>{status.textContent='칭찬을 들려드리고 있어요.';},
+      onStart:()=>{
+        portrait.classList.add('is-speaking');
+        status.textContent='기기의 한국어 음성으로 들려드리고 있어요.';
+      },
       onEnd:()=>{setPlaying(false);status.textContent='칭찬을 다 들었어요.';},
       onError:()=>{setPlaying(false);status.textContent='소리를 재생하지 못했어요. 다시 누르거나 화면에서 읽어 보세요.';},
     });
@@ -199,14 +270,12 @@ export function bindAffirmation(view) {
       : '이 브라우저에서 기기의 한국어 음성을 찾지 못했어요. 칭찬을 화면에서 읽을 수 있어요.';
   };
   stop.onclick = ()=>{
-    stopPraise();
-    setPlaying(false);
-    status.textContent = '재생을 멈췄어요.';
+    endPlayback();
+    status.textContent = '음성을 멈췄어요.';
     play.focus();
   };
   element('affirmation-source-play').onclick = ()=>{
-    stopPraise();
-    setPlaying(false);
+    endPlayback();
     status.textContent = '';
     openClip(source,sourcePlayer);
   };
@@ -214,7 +283,7 @@ export function bindAffirmation(view) {
   return ()=>{
     clearInterval(timer);
     refine.abort();
-    stopPraise();
+    endPlayback();
     document.removeEventListener('visibilitychange',tick);
   };
 }
