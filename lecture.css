@@ -1,0 +1,109 @@
+/* Styles for the separate lecture questionnaire and its entry below the archive. */
+.questionnaire-entry {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid #817d78;
+}
+
+.questionnaire-link {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 36px);
+  width: fit-content;
+  text-decoration: none;
+}
+
+.questionnaire-link:hover .questionnaire-link-action { text-decoration: underline; }
+.questionnaire-link .questionnaire-cover { width: clamp(74px, 10vw, 106px); }
+.questionnaire-link-text { display: grid; gap: 6px; }
+.questionnaire-link-text strong { font-size: clamp(23px, 3vw, 34px); line-height: 1.2; }
+.questionnaire-link-action { color: #71432e; font-size: 15px; }
+
+.questionnaire-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(108px, 19vw, 208px);
+  align-items: center;
+  gap: clamp(18px, 5vw, 70px);
+  padding: clamp(0px, 1vw, 14px) 0 24px;
+}
+
+.questionnaire-intro h1 { margin: 14px 0 16px; word-break: keep-all; }
+.questionnaire-intro p { margin-bottom: 0; }
+.questionnaire-cover { display: block; width: 100%; height: auto; }
+.lecture-page { word-break: keep-all; overflow-wrap: anywhere; }
+.lecture-page .collection-intro { font-size: 20px; line-height: 1.6; }
+.lecture-page .collection-banner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 0;
+  border-top: 1px solid #a68f7f;
+  border-bottom: 1px solid #a68f7f;
+  margin-bottom: 40px;
+  text-decoration: none;
+}
+.lecture-page .collection-banner span { font-size: 15px; max-width: 36ch; }
+.lecture-page .collection-banner b { font-size: 22px; }
+.lecture-page .provenance {
+  max-width: 850px;
+  background: #e7e2d8;
+  border-left: 3px solid #945233;
+  padding: 18px 24px;
+  margin: 16px 0 30px;
+}
+.lecture-page .provenance p { margin-top: 0; font-size: 15px; line-height: 1.7; }
+.lecture-page .inner-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 250px);
+  gap: 24px;
+  margin-top: 30px;
+}
+.lecture-page select {
+  width: 100%;
+  font: inherit;
+  padding: 13px;
+  border: 1px solid #928b85;
+  border-radius: 5px;
+  background: #fffcf6;
+  color: inherit;
+}
+.lecture-page .inner-tools label { margin: 0; }
+.lecture-page .inner-tools input, .lecture-page .inner-tools select { margin-top: 8px; }
+.lecture-page .qa { border-top: 1px solid #a59d91; scroll-margin-top: 24px; }
+.lecture-page .qa summary { padding: 23px 8px; cursor: pointer; font-size: 21px; font-weight: 600; line-height: 1.5; }
+.lecture-page .qa[open] { background: #fffcf6; }
+.lecture-page .qa-content { padding: 0 28px 28px; max-width: 850px; }
+.lecture-page .qa-content p { line-height: 1.85; }
+.lecture-page .source-links { font-size: 14px; line-height: 1.8; }
+.lecture-page .qa-content .hint { font-size: 14px; line-height: 1.7; }
+.lecture-page .qa button { margin-top: 10px; }
+.lecture-page .qa-content .eyebrow { font-size: 14px; line-height: 1.5; }
+.lecture-page #inner-summaries { margin-top: 85px; scroll-margin-top: 24px; }
+.lecture-page .lecture-sheet { border-top: 3px solid #555c73; padding: 22px 0 38px; margin-top: 30px; }
+.lecture-page .lecture-sheet h3 { font-size: 28px; line-height: 1.5; max-width: 30ch; }
+.lecture-page .summary-section { border-bottom: 1px solid #b8b0a4; padding: 18px 0; }
+.lecture-page .summary-section summary { cursor: pointer; font-weight: 600; }
+.lecture-page .summary-section p { line-height: 1.9; margin-bottom: 12px; }
+.lecture-page .summary-section .source-links { display: inline-block; margin-bottom: 10px; }
+.lecture-page .clip-card { border-block: 1px solid #b1a99d; padding: 14px 0; margin: 24px 0; }
+.lecture-page .clip-card > p { font-size: 16px; line-height: 1.6; }
+.lecture-page .clip-card .source-links { font-size: 14px; }
+.lecture-page .clip-mount:empty { display: none; }
+.lecture-page .clip-mount { margin-top: 20px; }
+.lecture-page .player-shell { width: 100%; min-height: 220px; background: #232228; margin-bottom: 12px; }
+.lecture-page .player-shell iframe { display: block; width: 100%; height: clamp(220px, 40vw, 390px); border: 0; }
+.lecture-page .player-status { font-size: 14px; line-height: 1.6; }
+.lecture-page .clip-mount .actions button { font-size: 14px; padding: 10px 16px; }
+
+@media (max-width: 720px) {
+  .questionnaire-entry { margin-top: 32px; }
+  .questionnaire-intro h1 { font-size: clamp(29px, 7.8vw, 47px); }
+  .lecture-page .collection-intro { font-size: 16px; }
+  .lecture-page .collection-banner { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .lecture-page .inner-tools { grid-template-columns: 1fr; gap: 15px; }
+  .lecture-page .qa summary { font-size: 18px; padding: 21px 8px; }
+  .lecture-page .qa-content { padding: 0 18px 24px; }
+  .lecture-page .provenance { padding: 18px; }
+  .lecture-page .lecture-sheet h3 { font-size: 25px; }
+}

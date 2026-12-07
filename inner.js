@@ -17,4 +17,3 @@ export function bindInner(view){
  input.addEventListener('input',filter);select.addEventListener('change',filter);
  const id=location.hash.split('/')[1];if(id)requestAnimationFrame(()=>view.querySelector(id==='summary'?'#inner-summaries':'#qa-'+Number(id))?.scrollIntoView({block:'start'}));
 }
-export function findInner(text){const terms=text.match(/면접|발표|불안|친구|관계|자존감|존중|사랑|자신감|긴장|겸손|질투|소통|마음/g)||[];const found=entries.filter(e=>terms.some(t=>(e.question+' '+e.category).includes(t))).slice(0,3);return found.length?'<h3>강의에서 찾아볼 관점</h3>'+found.map(e=>'<a class="row" href="#inner/'+e.id+'">'+esc(e.question)+'</a>').join(''):''}

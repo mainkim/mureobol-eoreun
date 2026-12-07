@@ -3,14 +3,49 @@ import {openClip,closeClip} from './clip-player.js';
 import {clipTime} from './clip-policy.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const practiceEntry=id=>records.find(r=>r.id===id);
-export function practiceMatches(text){const tokens=text.trim().split(/\s+/).filter(Boolean);return records.map(r=>({r,score:r.keywords.split('|').filter(k=>text.includes(k)||tokens.some(t=>k.includes(t))).length})).filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,4).map(x=>x.r)}
+const cover = `<img class="questionnaire-cover" src="${import.meta.env.BASE_URL}art/inner-communication-cover.png" width="957" height="1388" alt="김주환 지음, 『내면소통』 책 표지">`;
+
+export function renderQuestionnaireLink() {
+ return `<section class="questionnaire-entry" aria-label="내면소통 질문지">
+  <a class="questionnaire-link" href="#listen" aria-label="내면소통 질문지 열기">
+   ${cover}
+   <span class="questionnaire-link-text">
+    <strong>내면소통 질문지</strong>
+    <span>감사·수용·용서·연민·사랑·존중</span>
+    <span class="questionnaire-link-action">질문지 열기 →</span>
+   </span>
+  </a>
+ </section>`;
+}
 function card(r,open=false){return '<details class="qa listening-qa" id="listen-'+r.id+'" '+(open?'open':'')+'><summary>'+esc(r.question)+'</summary><div class="qa-content"><p class="eyebrow">'+r.practice+' · 강의에 기반한 편집 답변</p><p>'+esc(r.answer)+'</p><div class="clip-card"><p><b>김주환 교수의 이야기 직접 듣기</b><br>'+esc(r.lectureTitle)+'</p><p class="source-links">'+clipTime(r.startSeconds)+'–'+clipTime(r.endSeconds)+' · '+(r.endSeconds-r.startSeconds)+'초</p><button data-play-clip="'+r.id+'">이 구간 듣기</button><div class="clip-mount" data-mount="'+r.id+'"></div><p class="source-links"><a href="'+r.sources[0].url+'" target="_blank" rel="noreferrer">원본 영상 · '+clipTime(r.startSeconds)+'부터 ↗</a><br><a href="'+r.outlineUrl+'" target="_blank" rel="noreferrer">내면소통연구소 공식 강의 목차 ↗</a></p></div><p class="hint">교수님의 직접 상담 답변이 아닙니다. 해당 구간의 내용을 자연스럽게 재서술했습니다. 공식 목차와 한국어 자동자막으로 발언·시간을 대조했으며, 자막 인식 오류는 원본 영상에서 확인해주세요.</p><button class="quiet" data-inner="'+r.id+'">내 질문으로 가져가기</button></div></details>'}
-export function renderPractices(selected){return '<div class="eyebrow">김주환의 내면소통 · 실제 강의로 듣는 관점</div><h1>지금의 고민에,<br>어른의 이야기를.</h1><p class="collection-intro">감사 · 수용 · 용서 · 연민 · 사랑 · 존중<br>요약으로 살펴보고, 그 이야기를 직접 들어보세요.</p><div class="provenance"><b>답변을 지어내지 않고, 실제 강의를 연결합니다.</b><p>아래 18개 문답은 여섯 원본 강의에서 확인한 구간을 바탕으로 편집했습니다. 질문은 독자의 고민에 맞춰 구성했으며, 교수님의 실제 상담 답변이나 직접 인용이 아닙니다. AI가 새 답변을 생성하지 않습니다. 음원 파일을 추출하거나 재배포하지 않고 유튜브 공식 플레이어로 원본을 재생합니다.</p><a href="#inner">기존 소통·관계 38개 문답과 상세 정리</a></div><div class="inner-tools"><label>고민 검색<input type="search" id="practice-search" placeholder="예: 자책, 화해, 감사일기, 타인의 평가"></label><label>강의 주제<select id="practice-category"><option value="">여섯 주제 모두</option>'+['감사','수용','용서','연민','사랑','존중'].map(t=>'<option>'+t+'</option>').join('')+'</select></label></div><p id="practice-count" role="status">18개 문답 · 여섯 강의</p><section id="practice-list">'+records.map(r=>card(r,r.id===selected)).join('')+'</section><a class="back" href="#ask">← 기존 고민 아카이브</a>'}
-export function bindPractices(view){
+export function renderPractices(selected) {
+ const topics = [...new Set(records.map(record => record.practice))];
+ return `<section class="questionnaire-intro">
+  <div>
+   <div class="eyebrow">김주환의 내면소통</div>
+   <h1>내면소통 질문지</h1>
+   <p class="collection-intro">감사 · 수용 · 용서 · 연민 · 사랑 · 존중<br>고민을 고르고, 답변과 연결된 원본 강의를 들어보세요.</p>
+  </div>
+  ${cover}
+ </section>
+ <div class="provenance">
+  <p>답변은 여섯 강의에서 확인한 내용을 풀어 쓴 편집 요약입니다. 문답을 열면 해당 발언을 유튜브 원본으로 들을 수 있습니다.</p>
+  <a href="#inner">소통·관계 38개 문답과 상세 정리</a>
+ </div>
+ <div class="inner-tools">
+  <label>고민 검색<input type="search" id="practice-search" placeholder="예: 자책, 화해, 감사일기, 타인의 평가"></label>
+  <label>강의 주제<select id="practice-category"><option value="">여섯 주제 모두</option>${topics.map(topic => `<option>${esc(topic)}</option>`).join('')}</select></label>
+ </div>
+ <p id="practice-count" role="status">${records.length}개 문답 · 여섯 강의</p>
+ <section id="practice-list">${records.map(record => card(record, record.id === selected)).join('')}</section>
+ <a class="back" href="#ask">← 기존 고민 질문지</a>`;
+}
+
+export function bindPractices(view, selected){
  const input=view.querySelector('#practice-search'),select=view.querySelector('#practice-category'),list=view.querySelector('#practice-list');
  const filter=()=>{closeClip();const term=input.value.trim();const found=records.filter(r=>(!select.value||r.practice===select.value)&&(!term||(r.question+' '+r.answer+' '+r.keywords).includes(term)));list.innerHTML=found.length?found.map(r=>card(r)).join(''):'<p>일치하는 강의 구간이 없습니다. 다른 표현이나 주제로 찾아보세요.</p>';view.querySelector('#practice-count').textContent=found.length+'개 문답'};
  input.oninput=filter;select.onchange=filter;
  view.querySelector('#practice-list').onclick=event=>{const button=event.target.closest('[data-play-clip]');if(!button)return;const record=practiceEntry(button.dataset.playClip);openClip(record,view.querySelector('[data-mount="'+record.id+'"]'))};
  list.addEventListener('toggle',e=>{if(e.target.matches('details')&&!e.target.open&&e.target.querySelector('.clip-mount iframe'))closeClip()},true);
- const selected=location.hash.split('/')[1];if(selected)requestAnimationFrame(()=>view.querySelector('#listen-'+selected)?.scrollIntoView({block:'start'}));
+ if(practiceEntry(selected))requestAnimationFrame(()=>view.querySelector('#listen-'+selected)?.scrollIntoView({block:'start'}));
 }
