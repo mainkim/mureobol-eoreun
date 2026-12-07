@@ -54,7 +54,7 @@ export function renderAffirmation() {
         </div>
         <p id="affirmation-count" class="hint">0 / 5가지</p>
         <div class="actions">
-          <button id="affirmation-finish" disabled>칭찬 받기 →</button>
+          <button id="affirmation-finish" disabled>존중 고백 훈련하기</button>
           <button id="affirmation-reset" type="button" class="quiet" hidden>다시 시작하기</button>
         </div>
       </form>
