@@ -17,7 +17,28 @@ export function renderQuestionnaireLink() {
   </a>
  </section>`;
 }
-function card(r,open=false){return '<details class="qa listening-qa" id="listen-'+r.id+'" '+(open?'open':'')+'><summary>'+esc(r.question)+'</summary><div class="qa-content"><p class="eyebrow">'+r.practice+' · 강의에 기반한 편집 답변</p><p>'+esc(r.answer)+'</p><div class="clip-card"><p><b>김주환 교수의 이야기 직접 듣기</b><br>'+esc(r.lectureTitle)+'</p><p class="source-links">'+clipTime(r.startSeconds)+'–'+clipTime(r.endSeconds)+' · '+(r.endSeconds-r.startSeconds)+'초</p><button data-play-clip="'+r.id+'">이 구간 듣기</button><div class="clip-mount" data-mount="'+r.id+'"></div><p class="source-links"><a href="'+r.sources[0].url+'" target="_blank" rel="noreferrer">원본 영상 · '+clipTime(r.startSeconds)+'부터 ↗</a><br><a href="'+r.outlineUrl+'" target="_blank" rel="noreferrer">내면소통연구소 공식 강의 목차 ↗</a></p></div><p class="hint">교수님의 직접 상담 답변이 아닙니다. 해당 구간의 내용을 자연스럽게 재서술했습니다. 공식 목차와 한국어 자동자막으로 발언·시간을 대조했으며, 자막 인식 오류는 원본 영상에서 확인해주세요.</p><button class="quiet" data-inner="'+r.id+'">내 질문으로 가져가기</button></div></details>'}
+function card(record, open = false) {
+ const start = clipTime(record.startSeconds);
+ const end = clipTime(record.endSeconds);
+ return `<details class="qa listening-qa" id="listen-${record.id}" ${open ? 'open' : ''}>
+  <summary>${esc(record.question)}</summary>
+  <div class="qa-content">
+   <p class="eyebrow">${esc(record.practice)} · 김주환 교수 강의 요약</p>
+   <p>${esc(record.answer)}</p>
+   <div class="clip-card">
+    <p><b>김주환 교수의 이야기 직접 듣기</b><br>${esc(record.lectureTitle)}</p>
+    <p class="source-links">${start}–${end} · ${record.endSeconds - record.startSeconds}초</p>
+    <button data-play-clip="${record.id}">이 구간 듣기</button>
+    <div class="clip-mount" data-mount="${record.id}"></div>
+    <p class="source-links">
+     <a href="${esc(record.sources[0].url)}" target="_blank" rel="noreferrer">원본 영상 · ${start}부터 ↗</a><br>
+     <a href="${esc(record.outlineUrl)}" target="_blank" rel="noreferrer">내면소통연구소 공식 강의 목차 ↗</a>
+    </p>
+   </div>
+   <button class="quiet" data-inner="${record.id}">내 질문으로 가져가기</button>
+  </div>
+ </details>`;
+}
 export function renderPractices(selected) {
  const topics = [...new Set(records.map(record => record.practice))];
  return `<section class="questionnaire-intro">
@@ -29,7 +50,7 @@ export function renderPractices(selected) {
   ${cover}
  </section>
  <div class="provenance">
-  <p>답변은 여섯 강의에서 확인한 내용을 풀어 쓴 편집 요약입니다. 문답을 열면 해당 발언을 유튜브 원본으로 들을 수 있습니다.</p>
+  <p>고민은 일상에서 쓸 법한 말로 구성하고, 김주환 교수의 강의 내용은 해당 구간의 한국어 자막과 대조해 요약했습니다. 문답을 열면 교수의 발언을 원본 영상에서 들을 수 있습니다.</p>
   <a href="#inner">소통·관계 38개 문답과 상세 정리</a>
  </div>
  <div class="inner-tools">
