@@ -29,12 +29,12 @@ export function renderAffirmation() {
       <p id="affirmation-status" class="hint" role="status"></p>
       <section id="affirmation-ready">
         <div class="affirmation-time" aria-hidden="true">03<span>:</span>00</div>
-        <h2>내 장점 다섯 가지</h2>
-        <p>3분 동안 내 장점 다섯 가지를 적어 보세요. 다 적으면 그 장점을 바탕으로 칭찬을 들려드려요.</p>
+        <h2>당신은 무엇을 잘하나요?</h2>
+        <p>3분 동안 내가 잘하는 일을 다섯 가지 적어 보세요. 다 적으면 그 장점을 바탕으로 칭찬을 들려드려요.</p>
         <button type="button" id="affirmation-start">3분 시작하기 →</button>
       </section>
       <form id="affirmation-form" hidden autocomplete="off">
-        <h2>내 장점 다섯 가지</h2>
+        <h2>당신은 무엇을 잘하나요?</h2>
         <div class="affirmation-clock">
           <span>남은 시간</span>
           <time role="timer" id="affirmation-clock">03:00</time>
