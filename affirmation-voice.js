@@ -19,7 +19,7 @@ const reportedEndings = [
   [/있어요$/u, '있다고'],
   [/없어요$/u, '없다고'],
   [/만들어요$/u, '만든다고'],
-  [/들어요$/u, '듣는다고'],
+  [/(이야기|의견|음악|말씀|말을)(.*\s)들어요$/u, '$1$2듣는다고'],
   [/그려요$/u, '그린다고'],
   [/찾아요$/u, '찾는다고'],
   [/지켜요$/u, '지킨다고'],
@@ -34,16 +34,35 @@ const reflections = [
   '이야기해 주셨죠.',
   '적어 주신 것도 마음에 남아요.',
 ];
+const respectEndings = [
+  [/수 (?:있어요|있다)$/u, '수 있는'],
+  [/(도전|연습|정리|운동|요리|공부|배려|표현|노력|잘)(?:해요|한다|하다)$/u, '$1하는'],
+  [/(?:만들어요|만든다)$/u, '만드는'],
+  [/듣는다$/u, '듣는'],
+  [/(이야기|의견|음악|말씀|말을)(.*\s)들어요$/u, '$1$2듣는'],
+  [/(?:지켜요|지킨다)$/u, '지키는'],
+  [/(^|\s)(?:그려요|그린다)$/u, '$1그리는'],
+];
+const stripFirstPerson = words=>words.replace(/^(?:저는|나는|전|난|제가|내가)\s+/u, '');
 
 function reflectStrength(strength, index) {
   const words = strength.replace(/[.!?…]+$/u, '');
-  const phrase = words.replace(/^(?:저는|나는|전|난)\s+/u, '');
+  const phrase = stripFirstPerson(words);
   const reflection = reflections[index % reflections.length];
   const ending = reportedEndings.find(([pattern])=>pattern.test(phrase));
   if (ending) return `${phrase.replace(...ending)} ${reflection}`;
   if (/다$/u.test(phrase) && (phrase.includes(' ') || phrase.length>3)) return `${phrase}고 ${reflection}`;
   if (/^[가-힣]+$/u.test(phrase) && !/[요다]$/u.test(phrase)) return `${phrase}도 적어 주셨죠.`;
   return `이런 점도 적어 주셨네요. ${words}.`;
+}
+
+function respectClosing(strengths) {
+  for (const strength of strengths) {
+    const phrase = stripFirstPerson(strength.replace(/[.!?…]+$/u, ''));
+    const ending = respectEndings.find(([pattern])=>pattern.test(phrase));
+    if (ending) return `${phrase.replace(...ending)} 당신을 존경합니다.`;
+  }
+  return '자신의 좋은 점을 하나씩 찾아 말하는 당신을 존경합니다.';
 }
 
 function praiseMessage(strengths, choices) {
@@ -58,7 +77,7 @@ function praiseMessage(strengths, choices) {
     praisedKinds.add(kind);
   });
 
-  lines.push('오늘 이렇게 스스로의 좋은 점을 돌아볼 시간을 내 주셨네요. 이 말들이 가끔 다시 힘이 되었으면 좋겠어요.');
+  lines.push(respectClosing(strengths));
   return lines.join('\n\n');
 }
 

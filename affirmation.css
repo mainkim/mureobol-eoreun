@@ -65,8 +65,14 @@
 .affirmation.is-listening .affirmation-privacy { margin-top: 18px; }
 #affirmation-result .eyebrow { margin-bottom: 12px; }
 #affirmation-result h2 { font-size: clamp(32px, 4vw, 52px); }
-.affirmation-audio button:first-child { background: #593829; }
+.affirmation-audio button:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #593829;
+}
 .affirmation-audio button:first-child:hover:not(:disabled) { background: #714932; }
+.affirmation-play-icon { font-size: .67em; }
 #affirmation-transcript {
   border-top: 1px solid #cfc2b2;
   margin: 20px 0 5px;

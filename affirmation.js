@@ -66,9 +66,12 @@ export function renderAffirmation() {
       <section id="affirmation-result" hidden aria-labelledby="affirmation-result-title">
         <div class="eyebrow">존중 고백 훈련</div>
         <h2 id="affirmation-result-title" tabindex="-1">나에게 건네는 칭찬</h2>
-        <p>편하게 마주 보고, 내가 적은 좋은 점을 천천히 들어보세요.</p>
+        <p id="affirmation-guidance">편하게 마주 보고, 내가 적은 좋은 점을 천천히 들어보세요.</p>
         <div class="actions affirmation-audio">
-          <button type="button" id="affirmation-play">칭찬 듣기</button>
+          <button type="button" id="affirmation-play" aria-describedby="affirmation-guidance">
+            <span class="affirmation-play-icon" aria-hidden="true">▶</span>
+            <span id="affirmation-play-label">눌러주세요</span>
+          </button>
           <button type="button" id="affirmation-stop" class="quiet" hidden>그만 듣기</button>
           <button type="button" id="affirmation-device-voice" class="quiet" hidden>기기 음성으로 듣기</button>
         </div>
@@ -104,6 +107,7 @@ export function bindAffirmation(view) {
   const count = element('affirmation-count');
   const status = element('affirmation-status');
   const play = element('affirmation-play');
+  const playLabel = element('affirmation-play-label');
   const stop = element('affirmation-stop');
   const deviceVoice = element('affirmation-device-voice');
   const praiseText = element('affirmation-praise');
@@ -239,7 +243,7 @@ export function bindAffirmation(view) {
         },
       });
       if (playback===current) {
-        play.textContent = '다시 듣기';
+        playLabel.textContent = '다시 눌러주세요';
         update('칭찬을 다 들었어요.');
       }
     } catch {
