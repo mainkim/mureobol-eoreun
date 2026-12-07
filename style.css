@@ -36,3 +36,6 @@
 
 .adviser-question{margin:12px 0 26px;padding:16px 20px;background:#f4efe6;border-left:3px solid #936343}
 .adviser-question label{margin-top:0}.adviser-question textarea{display:block;width:100%;box-sizing:border-box;margin-bottom:0;font:normal 1.2rem/1.5 Georgia,serif;color:#302921;background:#fffdf8}
+
+/* Keep translated Korean words together within the original card widths. */
+.walk-chapter:lang(ko) :is(h2, .account p) { word-break: keep-all; overflow-wrap: anywhere; }
