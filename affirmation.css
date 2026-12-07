@@ -1,0 +1,88 @@
+.affirmation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  align-items: stretch;
+  background: #fffcf6;
+  border: 1px solid #bbb4a7;
+  word-break: keep-all;
+}
+
+.affirmation .affirmation-intro {
+  display: grid;
+  align-content: end;
+  min-height: 465px;
+  padding: clamp(26px, 4vw, 64px);
+  --scene-position: 68% center;
+}
+
+.affirmation .affirmation-intro::before {
+  background-image: linear-gradient(0deg, #101a2af0, #101a2a44 62%, #101a2a08), var(--inner-landscape);
+}
+
+.affirmation-intro .eyebrow { color: #fee4bc; }
+.affirmation-intro h1 {
+  font-size: clamp(43px, 5.1vw, 74px);
+  margin: 12px 0 16px;
+}
+.affirmation-intro p { margin: 0; }
+
+.affirmation-work {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: clamp(25px, 4vw, 52px);
+  min-width: 0;
+}
+.affirmation-work h2 { margin: 0 0 13px; font-size: clamp(27px, 3vw, 42px); }
+.affirmation-work h2:focus { outline: none; }
+.affirmation-work [hidden] { display: none; }
+.affirmation-skip { align-self: flex-end; margin-bottom: 24px; font-size: 14px; }
+.affirmation-time {
+  color: #1d2b3c;
+  font-size: clamp(54px, 8vw, 112px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.06em;
+  margin: 0 0 16px;
+}
+.affirmation-time span { color: #985d43; }
+.affirmation-clock { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.affirmation-clock time { color: #283e53; font-size: 29px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.affirmation progress { display: block; width: 100%; height: 6px; margin: 5px 0 18px; accent-color: #476a7c; }
+.affirmation-fields { display: grid; gap: 8px; }
+.affirmation-field { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; }
+.affirmation-field label { margin: 0; font-size: 14px; color: #6c493b; }
+.affirmation-field input { padding: 8px 10px; background: #fffaf1; }
+.affirmation-field input:read-only { background: #f1ede4; }
+.affirmation-privacy { margin: auto 0 0; padding-top: 24px; }
+.affirmation-next { margin-top: 12px; }
+#affirmation-praise { white-space: pre-line; overflow-wrap: anywhere; color: #28394b; line-height: 1.7; }
+#affirmation-status:empty { display: none; }
+
+.affirmation-source {
+  grid-column: 1 / -1;
+  padding: 18px clamp(25px, 4vw, 52px);
+  font-size: 15px;
+  border-top: 1px solid #bbb4a7;
+}
+.affirmation-source p { margin-block: 0 8px; }
+.affirmation-source .actions { align-items: center; margin: 10px 0 0; }
+.affirmation-source button { padding: 8px 14px; }
+.affirmation-source .player-shell { margin-block: 16px 8px; }
+.affirmation-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .affirmation { grid-template-columns: minmax(0, 1fr); }
+  .affirmation .affirmation-intro { min-height: 205px; }
+  .affirmation-work { padding: 18px 22px 24px; }
+  .affirmation-skip { margin-bottom: 18px; }
+}

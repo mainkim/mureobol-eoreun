@@ -8,11 +8,13 @@ import {renderInner,bindInner,innerEntry} from './inner.js';
 import {requestMaterial} from './privacy.js';
 import {renderPractices,bindPractices,practiceEntry,renderQuestionnaireLink} from './practices.js';
 import {closeClip} from './clip-player.js';
+import {renderAffirmation,bindAffirmation} from './affirmation.js';
 const view=document.querySelector('main');
 const storage='mureobol-eoreun.notebook.v1';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>view.querySelector(s);
 let lectureChoice=null;
+let clearAffirmation;
 let concern='',topic,choice,question='',source='',draft='',date='',notice='',matches=[],packId='',generation=0;
 function saved(){try{return JSON.parse(localStorage.getItem(storage)||'[]')}catch{return []}}
 
@@ -20,13 +22,18 @@ const button=(label,attrs)=>'<button '+attrs+'>'+escape(label)+'</button>';
 const back=(url,label)=>'<a class="back" href="#'+url+'">← '+label+'</a>';
 function show(){
  generation++;
+ clearAffirmation?.();
+ clearAffirmation=undefined;
  closeClip();
  const [page,topicId]=(location.hash.slice(1)||'home').split('/');
  document.body.classList.toggle('home',page==='home');
  document.body.classList.toggle('walking',page==='records');
  if(page==='records') topic=topics.find(item=>item[0]===topicId)||topic||topics[0];
  if(page==='home'){
- view.innerHTML='<section class="hero"><h1>누가 먼저<br>와 봤을까?</h1><p class="hero-purpose">세 사람의 삶을 살펴보고,<br>물어볼 질문을 찾아보세요.</p><a class="btn" href="#ask">내 고민에서 시작하기 →</a></section>';
+ view.innerHTML='<section class="hero"><h1>누가 먼저<br>와 봤을까?</h1><p class="hero-purpose">세 사람의 삶을 살펴보고,<br>물어볼 질문을 찾아보세요.</p><a class="btn" href="#prepare">내 고민에서 시작하기 →</a></section>';
+ }else if(page==='prepare'){
+ view.innerHTML=renderAffirmation();
+ clearAffirmation=bindAffirmation(view);
  }else if(page==='listen'){
  view.innerHTML='<div class="lecture-page">'+renderPractices(topicId)+'</div>';
  bindPractices(view,topicId);

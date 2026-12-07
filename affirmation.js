@@ -1,0 +1,214 @@
+import './affirmation.css';
+import {closeClip,openClip} from './clip-player.js';
+import {makeAIPraise,makePraise,preparePraiseVoice,speakPraise,stopPraise} from './affirmation-voice.js';
+
+const duration = 180;
+const examples = [
+  '작은 약속도 잘 지켜요',
+  '친구의 이야기를 잘 들어요',
+  '낯선 일도 일단 해봐요',
+  '잘 안돼도 다시 시도해요',
+  '주변 사람의 좋은 점을 잘 알아봐요',
+];
+const source = {
+  videoId: 'kLizfh-5vuE',
+  startSeconds: 4833,
+  endSeconds: 4881,
+  lectureTitle: '김주환 교수의 존중 강의 · 강점 발견 인터뷰',
+};
+
+export function renderAffirmation() {
+  return `<section class="affirmation">
+    <div class="affirmation-intro lecture-scene">
+      <span class="eyebrow">김주환 교수의 강점 발견 인터뷰에서</span>
+      <h1>자기긍정 훈련</h1>
+      <p>고민을 꺼내기 전에,<br>내가 가진 좋은 점부터 살펴봐요.</p>
+    </div>
+    <div class="affirmation-work">
+      <a class="affirmation-skip" href="#ask">건너뛰고 고민 살펴보기 →</a>
+      <p id="affirmation-status" class="hint" role="status"></p>
+      <section id="affirmation-ready">
+        <div class="affirmation-time" aria-hidden="true">03<span>:</span>00</div>
+        <h2>내 장점 다섯 가지</h2>
+        <p>3분 동안 내 장점 다섯 가지를 적어 보세요. 다 적으면 그 장점을 바탕으로 칭찬을 들려드려요.</p>
+        <button type="button" id="affirmation-start">3분 시작하기 →</button>
+      </section>
+      <form id="affirmation-form" hidden autocomplete="off">
+        <h2>내 장점 다섯 가지</h2>
+        <div class="affirmation-clock">
+          <span>남은 시간</span>
+          <time role="timer" id="affirmation-clock">03:00</time>
+        </div>
+        <progress id="affirmation-progress" max="${duration}" value="${duration}" aria-label="남은 시간"></progress>
+        <div class="affirmation-fields">
+          ${examples.map((example,index)=>`<div class="affirmation-field">
+            <label for="strength-${index}"><span class="affirmation-sr">장점 </span>${index+1}</label>
+            <input id="strength-${index}" type="text" maxlength="100" placeholder="예: ${example}" enterkeyhint="${index===examples.length-1?'done':'next'}">
+          </div>`).join('')}
+        </div>
+        <p id="affirmation-count" class="hint">0 / 5가지</p>
+        <div class="actions">
+          <button id="affirmation-finish" disabled>칭찬 받기 →</button>
+          <button id="affirmation-reset" type="button" class="quiet" hidden>다시 시작하기</button>
+        </div>
+      </form>
+      <section id="affirmation-result" hidden aria-labelledby="affirmation-result-title">
+        <h2 id="affirmation-result-title" tabindex="-1">나에게 건네는 칭찬</h2>
+        <p id="affirmation-method" class="hint">내가 적은 장점을 바탕으로 준비한 칭찬이에요.</p>
+        <p id="affirmation-praise"></p>
+        <div class="actions">
+          <button type="button" id="affirmation-play">칭찬 듣기</button>
+          <button type="button" id="affirmation-stop" class="quiet" hidden>그만 듣기</button>
+        </div>
+        <a class="btn affirmation-next" href="#ask">이제 내 고민 살펴보기 →</a>
+      </section>
+      <p class="hint affirmation-privacy">적은 장점은 이 화면에서만 사용돼요.</p>
+    </div>
+    <div class="affirmation-source">
+      <p>김주환 교수의 존중 강의에서 소개한 ‘강점 발견 인터뷰’를 물어볼어른의 3분 연습으로 만들었어요.</p>
+      <div class="actions">
+        <button type="button" class="quiet" id="affirmation-source-play">강의에서 듣기 · 1:20:33</button>
+        <a href="https://www.youtube.com/watch?v=${source.videoId}&amp;t=${source.startSeconds}s" target="_blank" rel="noreferrer">원본 영상 ↗</a>
+      </div>
+      <div id="affirmation-source-player"></div>
+    </div>
+  </section>`;
+}
+
+export function bindAffirmation(view) {
+  const element = id=>view.querySelector('#'+id);
+  const form = element('affirmation-form');
+  const fields = Array.from(form.querySelectorAll('input'));
+  const finish = element('affirmation-finish');
+  const reset = element('affirmation-reset');
+  const clock = element('affirmation-clock');
+  const progress = element('affirmation-progress');
+  const count = element('affirmation-count');
+  const status = element('affirmation-status');
+  const play = element('affirmation-play');
+  const stop = element('affirmation-stop');
+  const praiseText = element('affirmation-praise');
+  const method = element('affirmation-method');
+  const result = element('affirmation-result');
+  const resultTitle = element('affirmation-result-title');
+  const sourcePlayer = element('affirmation-source-player');
+  const refine = new AbortController();
+  let deadline = 0;
+  let timer;
+  let draft = [];
+
+  preparePraiseVoice();
+
+  const strengths = ()=>draft.map(value=>value.trim()).filter(Boolean);
+  const updateCount = ()=>{
+    const entered = strengths().length;
+    count.textContent = entered+' / '+fields.length+'가지';
+    finish.disabled = deadline ? entered<fields.length : entered===0;
+  };
+
+  function tick() {
+    if (!deadline) return;
+    const remaining = Math.max(0,Math.ceil((deadline-Date.now())/1000));
+    clock.textContent = String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+    progress.value = remaining;
+    if (remaining>0) return;
+    deadline = 0;
+    clearInterval(timer);
+    fields.forEach((field,index)=>{
+      field.value = draft[index];
+      field.readOnly = true;
+    });
+    reset.hidden = false;
+    updateCount();
+    status.textContent = strengths().length
+      ? '3분이 지났어요. 지금까지 적은 장점으로 칭찬을 들어 보세요.'
+      : '3분이 지났어요. 다시 시작하거나 고민 화면으로 넘어갈 수 있어요.';
+  }
+
+  function start() {
+    element('affirmation-ready').hidden = true;
+    form.hidden = false;
+    reset.hidden = true;
+    status.textContent = '';
+    form.reset();
+    draft = fields.map(()=> '');
+    fields.forEach(field=>field.readOnly=false);
+    deadline = Date.now()+duration*1000;
+    updateCount();
+    tick();
+    clearInterval(timer);
+    timer = setInterval(tick,250);
+    fields[0].focus();
+  }
+
+  function setPlaying(playing) {
+    stop.hidden = !playing;
+    play.disabled = playing;
+  }
+
+  element('affirmation-start').onclick = start;
+  reset.onclick = start;
+  form.oninput = ()=>{
+    tick();
+    if (!deadline) return;
+    draft = fields.map(field=>field.value);
+    updateCount();
+  };
+  form.onkeydown = event=>{
+    const index = fields.indexOf(event.target);
+    if (event.key!=='Enter'||event.isComposing||!deadline||index<0||index>=fields.length-1) return;
+    event.preventDefault();
+    fields[index+1].focus();
+  };
+  form.onsubmit = async event=>{
+    event.preventDefault();
+    tick();
+    const entered = strengths();
+    if (!entered.length||(deadline&&entered.length<fields.length)) return;
+    clearInterval(timer);
+    deadline = 0;
+    form.hidden = true;
+    status.textContent = '';
+    result.insertBefore(status, result.querySelector('.affirmation-next'));
+    praiseText.textContent = makePraise(entered);
+    result.hidden = false;
+    resultTitle.focus();
+    const aiPraise = await makeAIPraise(entered,{signal:refine.signal});
+    if (aiPraise&&!refine.signal.aborted) {
+      praiseText.textContent = aiPraise;
+      method.textContent = '기기의 AI가 적어주신 장점을 바탕으로 고른 칭찬이에요.';
+    }
+  };
+  play.onclick = ()=>{
+    refine.abort();
+    closeClip();
+    const available = speakPraise(praiseText.textContent,{
+      onStart:()=>{status.textContent='칭찬을 들려드리고 있어요.';},
+      onEnd:()=>{setPlaying(false);status.textContent='칭찬을 다 들었어요.';},
+      onError:()=>{setPlaying(false);status.textContent='소리를 재생하지 못했어요. 다시 누르거나 화면에서 읽어 보세요.';},
+    });
+    setPlaying(available);
+    status.textContent = available
+      ? '한국어 음성을 준비하고 있어요.'
+      : '이 브라우저에서 기기의 한국어 음성을 찾지 못했어요. 칭찬을 화면에서 읽을 수 있어요.';
+  };
+  stop.onclick = ()=>{
+    stopPraise();
+    setPlaying(false);
+    status.textContent = '재생을 멈췄어요.';
+    play.focus();
+  };
+  element('affirmation-source-play').onclick = ()=>{
+    stopPraise();
+    setPlaying(false);
+    status.textContent = '';
+    openClip(source,sourcePlayer);
+  };
+  document.addEventListener('visibilitychange',tick);
+  return ()=>{
+    clearInterval(timer);
+    refine.abort();
+    stopPraise();
+    document.removeEventListener('visibilitychange',tick);
+  };
+}
