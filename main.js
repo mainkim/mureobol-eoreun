@@ -135,7 +135,7 @@ function show(){
  view.innerHTML='<div class="eyebrow">내 기기에 보관한 기록</div><h1>내 노트</h1><p role="status" id="status">'+escape(notice)+'</p>'+saved().map(p=>'<article class="sheet"><small>다시 볼 날 · '+escape(p.date)+' · '+escape(p.name)+'</small><h2>'+escape(p.concern)+'</h2>'+((p.name==='김주환'&&p.provenance)?'<p class="hint">'+escape(p.provenance)+' · '+escape(p.citation)+savedLectureReferences(p)+'</p>':'')+'<b>나의 질문</b><p>'+escape(p.question)+'</p><b>다음 행동</b><p>'+escape(p.action)+'</p><div class="actions">'+button('노트 복사','data-copy="'+escape(p.id)+'"')+button('달력 알림 받기','class="quiet" data-calendar="'+escape(p.id)+'"')+'</div></article>').join('')+(saved().length?'':'<p>아직 저장한 노트가 없습니다. 고민을 고르고 나만의 질문을 남겨보세요.</p>')+back('ask','다른 고민 살펴보기');
  }else{location.replace('#ask');return}
  window.scrollTo(0,0);
- const heading=$('h1,h2');if(heading){heading.tabIndex=-1;heading.classList.add('screenTitle');heading.focus({preventScroll:true})}
+ const heading=$('#reflection:not([hidden]) #reflection-heading')||$('h1,h2');if(heading){heading.tabIndex=-1;heading.classList.add('screenTitle');heading.focus({preventScroll:true})}
 }
 view.onclick=async e=>{
  const el=e.target.closest('button');if(!el)return;

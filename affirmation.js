@@ -44,7 +44,7 @@ export function renderAffirmation() {
   return `<section class="affirmation">
     <figure class="interviewer">
       <img src="${hostURL}" width="864" height="1152" fetchpriority="high"
-        alt="스튜디오에서 마이크를 들고 눈을 맞추며 미소 짓는 인터뷰 진행자">
+        alt="수첩과 펜을 앞에 두고 눈을 맞추는 인터뷰 진행자">
       <video muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true" preload="none" src="${nodURL}"></video>
       <figcaption>
         <span>자기긍정 훈련</span>
@@ -62,9 +62,9 @@ export function renderAffirmation() {
         <div class="interview-meta"><span class="time-icon" aria-hidden="true"></span>3분 <span>·</span> 질문 5개</div>
         <h2>${prompts[0][0]}</h2>
         <p>잘해 낸 일이 떠오르면 그때 뭘 했는지 적어 주세요. 다섯 가지 이야기를 모아, 당신이 잘하는 일을 목소리로 들려드릴게요.</p>
+        <a id="interview-why" href="#prepare/why">김주환 교수의 강점 훈련 설명 듣기 →</a>
         ${writingTip}
         <button type="button" id="affirmation-start">3분 시작하기 →</button>
-        <button type="button" id="interview-why" aria-controls="reflection">왜 강점을 떠올리나요? ↓</button>
         <a class="together-direct" href="#together">주변 사람의 강점 찾기 →</a>
       </section>
       <form id="affirmation-form" hidden autocomplete="off">
@@ -167,6 +167,7 @@ export function bindAffirmation(view, openGuide = false) {
   const exampleWrite = element('affirmation-example-write');
   const sourcePlayer = element('affirmation-source-player');
   const section = view.querySelector('.affirmation');
+  const work = section.querySelector('.affirmation-work');
   const skip = section.querySelector('.affirmation-skip');
   const portrait = section.querySelector('.affirmation-listener');
   const refine = new AbortController();
@@ -182,7 +183,7 @@ export function bindAffirmation(view, openGuide = false) {
 
   preparePraiseVoice();
 
-  // The interviewer reacts only to deliberate actions, never to individual keystrokes.
+  // Play once on entry and after an answer. Never restart mid-gesture while typing.
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function still() {
     video.pause();
@@ -305,6 +306,10 @@ export function bindAffirmation(view, openGuide = false) {
     endPlayback();
     closeClip();
     reflection.reset();
+    if (work.hidden) {
+      work.hidden = false;
+      history.replaceState(history.state, '', '#prepare');
+    }
     reviewed = false;
     ready.hidden = true;
     showResult(false);
@@ -334,14 +339,13 @@ export function bindAffirmation(view, openGuide = false) {
 
   element('affirmation-start').onclick = start;
   element('reflection-start').onclick = start;
-  function showGuide() {
-    if (ready.hidden || !ready.isConnected) return;
-    closeClip();
+  if (openGuide) {
+    // Direct links start at the lecture, without relying on scroll restoration.
+    interviewer.hidden = work.hidden = true;
     reflection.show();
-    reflection.focus();
+  } else {
+    nod();
   }
-  element('interview-why').onclick = showGuide;
-  if (openGuide) requestAnimationFrame(showGuide);
   element('affirmation-reflect').onclick = () => {
     endPlayback();
     closeClip();

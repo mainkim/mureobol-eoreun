@@ -99,7 +99,7 @@ test('Giddens citations keep the Korean translation distinct from lecture termin
 });
 test('reading notes identify the origin and supply bibliography and usable links',()=>{
  const annotated=records.filter(r=>r.reading);
- assert.equal(annotated.length,10);
+ assert.deepEqual(annotated.map(r=>r.id).sort(),['p13','p15','p20','p22','p33','p38','p6']);
  for (const r of annotated) {
   const note=readings[r.reading];
   assert.ok(note.kind && note.intro && note.entries.some(s=>s.url));
@@ -109,8 +109,12 @@ test('reading notes identify the origin and supply bibliography and usable links
   }
   if(r.sources.length>1)assert.ok(practiceClips(r).every(c=>c.evidence));
  }
- assert.match(readings.compassion.kind,/사례와 일치/);
- assert.match(readings.seligman.intro,/별도로/);
+ // These examples identify a speaker or a task, not an individual paper.
+ for (const id of ['p11','p16','p28']) {
+  assert.ok(practiceClips(find(id)).length);
+  assert.equal(find(id).reading,undefined);
+ }
+ assert.deepEqual(Object.keys(readings).sort(),['acceptance','giddens','grant','gratitude','witness']);
  assert.ok(readings.witness.entries[0].url.endsWith('10.3389/fpsyg.2015.01491'));
 });
 test('home title uses the original Korean type and lets the second line wrap on phones',()=>{

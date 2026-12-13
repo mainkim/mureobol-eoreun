@@ -84,8 +84,9 @@ function researchNote({research, support}) {
  const result = research.sources.find(source => source.year === 2000);
  const link = (href, label) => `<a href="${esc(href)}" target="_blank" rel="noreferrer">${esc(label)} ↗</a>`;
  return `<aside class="study-note" aria-label="관련 연구 해설">
-  <span class="eyebrow">관련 연구 · 물어볼어른 해설</span>
+  <span class="eyebrow">가트맨 연구 원문 대조 · 물어볼어른 해설</span>
   <h3>${esc(research.heading)}</h3>
+  <p class="hint">김주환 교수는 가트맨의 연구를 소개합니다. 아래 논문과 저서의 서지와 수치는 물어볼어른이 원문에서 확인한 내용입니다.</p>
   <p>${esc(research.example)}</p>
   <p>${esc(research.method)}</p>
   <p>${esc(research.finding)}</p>
@@ -131,7 +132,7 @@ function card(record, open = false) {
    ${record.reflection ? `<div class="practice-reflection"><span class="eyebrow">내게 묻는 질문</span><p>${esc(record.reflection)}</p></div>` : ''}
    <button class="quiet" data-inner="${record.id}">내 질문으로 가져가기</button>
    ${['p16','p19'].includes(record.id) ? '<a class="practice-training" href="#together">존중 고백 연습하기 →</a>' : ''}
-   ${['p17','p18'].includes(record.id) ? '<a class="practice-training" href="#prepare/why">강점 훈련의 원리와 연구 보기 →</a>' : ''}
+   ${['p17','p18'].includes(record.id) ? '<a class="practice-training" href="#prepare/why">김주환 교수의 강점 발견 인터뷰 해설 보기 →</a>' : ''}
   </div>
  </details>`;
 }

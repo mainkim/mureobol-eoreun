@@ -9,7 +9,7 @@ export const innerEntry=id=>entries.find(e=>e.id===id);
 const stamp=clipTime;
 const sources=e=>e.sources.map(s=>'<a href="'+s.url+'" target="_blank" rel="noreferrer">'+s.lecture+'강 · '+stamp(s.seconds)+'부터 ↗</a>').join(' · ');
 function trainingLink(id) {
- if ([14,37,38].includes(id)) return '<a class="practice-training" href="#prepare/why">강점 훈련의 원리와 연구 보기 →</a>';
+ if ([14,37,38].includes(id)) return '<a class="practice-training" href="#prepare/why">김주환 교수의 강점 발견 인터뷰 해설 보기 →</a>';
  if ([35,36].includes(id)) return '<a class="practice-training" href="#together">주변 사람의 강점 찾기 →</a>';
  return '';
 }

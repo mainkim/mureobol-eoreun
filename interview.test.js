@@ -62,20 +62,23 @@ test('editing a previous answer retains the active draft, even on timeout', () =
   assert.deepEqual(task.answers, ['새 답', '쓰던 글']);
 });
 
-test('strength guide connects the interview with self-reference, two separate studies and limits',()=>{
+test('strength guide uses only the respect lecture and distinguishes the app exercise',()=>{
   const guide=strengthGuide();
-  assert.match(guide,/장면을 떠올려요[\s\S]*내가 한 일[\s\S]*내 강점을 찾아요/);
-  assert.match(guide,/자기참조 처리/);
+  assert.match(guide,/김치찌개[\s\S]*내 입으로 직접 말해요[\s\S]*받아 적는 모습[\s\S]*짝의 목소리/);
+  assert.match(guide,/mPFC[\s\S]*나에 대한 긍정적인 정보[\s\S]*자기긍정/);
   assert.match(guide,/개인의 뇌 활동을 측정하지 않아요/);
-  assert.match(guide,/별도로 찾아본 연구/);
-  for(const doi of ['10.1162/jocn.2006.18.9.1586','10.1016/j.neuron.2014.09.028']){
-    assert.ok(guide.includes('https://doi.org/'+doi));
-  }
+  assert.deepEqual([...guide.matchAll(/data-excerpt="([^"]+)"/g)].map(m=>m[1]),
+    ['interview','network','brain','task','recognition']);
+  const links=[...guide.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(links.length,6);
+  assert.ok(links.every(link=>link.startsWith('https://www.youtube.com/watch?v=kLizfh-5vuE&amp;t=') ||
+    link==='https://inzeum.com/lectures/kLizfh-5vuE'));
+  assert.doesNotMatch(guide,/자기참조|긍정적 기억|연구진|뇌영상 실험/);
   assert.doesNotMatch(guide,/당신의 뇌|활성화됐어요|활성화되었습니다/);
 });
 test('every training excerpt uses the named video and the same interval on the button and player',()=>{
   const intervals={
-    task:[4833,4881],brain:[103,137],interview:[5106,5181],recognition:[6663,6760],
+    task:[4833,4881],network:[39,53],brain:[103,137],interview:[5106,5181],recognition:[6663,6760],
     practice:[5355,5444],pair:[5017,5090],respect:[6124,6147],love:[5756,5783],check:[6481,6504]
   };
   assert.deepEqual(Object.keys(excerpts).sort(),Object.keys(intervals).sort());

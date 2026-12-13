@@ -33,15 +33,16 @@
 .reflection p, .together p { margin: 10px 0; }
 .reflection-insight, .reflection-why, .reflection-now, .reflection-next, .together-work { padding: var(--inset); }
 .reflection-why { border-left: 1px solid #ddd5c7; }
-.reflection-why strong, .reflection-evidence strong { color: #804828; }
-.reflection-why p, .reflection-now p, .reflection-evidence p { line-height: 1.7; }
+.reflection-insight strong, .reflection-evidence strong { color: #804828; }
+.reflection-insight p, .reflection-now p, .reflection-evidence p { line-height: 1.7; }
 .reflection-insight, .reflection-why {
   display: flex;
   flex-direction: column;
   min-width: 0;
   padding-bottom: 20px;
 }
-.reflection-insight > .respect-lesson, .reflection-why > .respect-lesson { margin-top: auto; }
+.reflection:not([hidden]) + .affirmation-source { display: none; }
+.strength-story + .respect-lesson { margin-top: auto; }
 .strength-story { list-style: none; padding: 0; margin: 10px 0 4px; counter-reset: moment; }
 .strength-story li {
   position: relative;
@@ -78,22 +79,12 @@
   background: #f6efe4;
   font-size: 16px;
 }
-.reflection-evidence .evidence-summary { max-width: 100%; margin: 0 0 14px; }
-.reflection-evidence .evidence-summary strong { margin-right: 6px; }
-.reflection-evidence details { border-top: 1px solid #d9cdbd; }
-.reflection-evidence summary { cursor: pointer; padding-block: 14px; font-weight: 620; }
-.reflection-evidence details[open] { padding-bottom: 14px; }
-.reflection-evidence details p { margin: 0 0 12px; max-width: 82ch; }
+.reflection h3 { font-size: 20px; line-height: 1.4; margin: 14px 0 2px; }
+.reflection-evidence h3 { margin-top: 0; }
+.reflection-evidence p { max-width: 82ch; }
 .reflection-evidence a { color: #704122; }
-.reflection-evidence .guide-sources { font-size: 14px; margin: 8px 0 0; }
-.strength-studies {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0,1fr));
-  gap: 24px;
-  margin-block: 18px 6px;
-}
-.strength-studies h3 { font-size: 20px; margin: 0 0 8px; line-height: 1.35; }
-.strength-studies cite { display: block; font: 14px/1.5 var(--app-font); color: #65594f; margin-top: 6px; }
+.reflection-evidence .guide-sources { font-size: 14px; margin: 8px 0 16px; }
+.reflection-evidence .hint { max-width: none; padding-top: 14px; border-top: 1px solid #d9cdbd; }
 .reflection-choice { border-left: 3px solid #a06a44; padding: 0 0 0 16px; margin-block: 18px; }
 .reflection-choice #my-strength { white-space: pre-wrap; margin: 0; font-weight: 580; }
 #another-strength, #interview-why {
@@ -106,8 +97,7 @@
   text-underline-offset: 3px;
   font-size: 15px;
 }
-#interview-why { margin-top: 8px; }
-#affirmation-ready #interview-why + .together-direct { margin-top: 4px; }
+#interview-why { width: fit-content; margin: -12px 0 12px; font-weight: 600; }
 #reflection-start { margin-top: 12px; }
 .reflection-next .respect-example { border-left: 2px solid #f8d4a9; padding-left: 14px; color: #ffe5c1; }
 
@@ -252,8 +242,7 @@
 @media (max-width: 760px) {
   .reflection, .together { --inset: 24px; grid-template-columns: minmax(0, 1fr); }
   .reflection-why { border-left: none; border-top: 1px solid #ddd5c7; }
-  .strength-studies { grid-template-columns: minmax(0,1fr); gap: 18px; }
-  .reflection-insight > .respect-lesson, .reflection-why > .respect-lesson { margin-top: 4px; }
+  .strength-story + .respect-lesson { margin-top: 4px; }
   .respect-lesson .lesson-play { flex: 1 1 160px; }
   .lesson-play small { display: block; margin: 4px 0 0; }
   .together-scene { min-height: clamp(270px, 88vw, 410px); }
