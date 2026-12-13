@@ -130,7 +130,8 @@ function card(record, open = false) {
    </div>
    ${record.reflection ? `<div class="practice-reflection"><span class="eyebrow">내게 묻는 질문</span><p>${esc(record.reflection)}</p></div>` : ''}
    <button class="quiet" data-inner="${record.id}">내 질문으로 가져가기</button>
-   ${record.id==='p19' ? '<a class="practice-training" href="#together">존중 고백 연습하기 →</a>' : ''}
+   ${['p16','p19'].includes(record.id) ? '<a class="practice-training" href="#together">존중 고백 연습하기 →</a>' : ''}
+   ${['p17','p18'].includes(record.id) ? '<a class="practice-training" href="#prepare/why">강점 훈련의 원리와 연구 보기 →</a>' : ''}
   </div>
  </details>`;
 }

@@ -4,6 +4,8 @@ import {makeAIPraise,makePraise,preparePraiseVoice,speakPraise,stopPraise} from 
 import {isWarmVoiceCached,playWarmVoice} from './warm-voice.js';
 import {bindReflection, renderReflection} from './respect.js';
 
+import {excerpts} from './strength-guide.js';
+import {clipTime} from './clip-policy.js';
 import {createInterview,prompts} from './interview.js';
 import hostURL from './interview-teacher.webp';
 import listenerURL from './interview-listener.webp';
@@ -19,12 +21,7 @@ const writingTip = `<div class="affirmation-example">
   <strong>구체적으로 쓸수록 좋아요.</strong>
   <p>“요리를 잘한다” <span aria-hidden="true">→</span> <span class="affirmation-sr">예를 들면 </span>“김치볶음밥을 정말 맛있게 만들 수 있다.”</p>
 </div>`;
-const source = {
-  videoId: 'kLizfh-5vuE',
-  startSeconds: 4833,
-  endSeconds: 4881,
-  lectureTitle: '김주환 교수의 존중 강의 · 강점 발견 인터뷰',
-};
+const source = excerpts.task;
 
 function playExample({signal,onStart}) {
   const audio = new Audio(import.meta.env.BASE_URL+'audio/affirmation-example.mp3');
@@ -64,9 +61,10 @@ export function renderAffirmation() {
       <section id="affirmation-ready">
         <div class="interview-meta"><span class="time-icon" aria-hidden="true"></span>3분 <span>·</span> 질문 5개</div>
         <h2>${prompts[0][0]}</h2>
-        <p>제가 한 가지씩 여쭤볼게요. 편하게 답해 주세요. 다섯 가지 이야기를 모아, 당신이 잘하는 일을 목소리로 들려드릴게요.</p>
+        <p>잘해 낸 일이 떠오르면 그때 뭘 했는지 적어 주세요. 다섯 가지 이야기를 모아, 당신이 잘하는 일을 목소리로 들려드릴게요.</p>
         ${writingTip}
         <button type="button" id="affirmation-start">3분 시작하기 →</button>
+        <button type="button" id="interview-why" aria-controls="reflection">왜 강점을 떠올리나요? ↓</button>
         <a class="together-direct" href="#together">주변 사람의 강점 찾기 →</a>
       </section>
       <form id="affirmation-form" hidden autocomplete="off">
@@ -126,9 +124,9 @@ export function renderAffirmation() {
     </div>
     ${renderReflection()}
     <div class="affirmation-source">
-      <p>김주환 교수의 존중 강의에 나오는 ‘강점 발견 인터뷰’를 바탕으로 물어볼어른이 만든 3분 연습이에요. 질문과 음성은 이 연습을 위해 따로 준비했어요.</p>
+      <p>김주환 교수의 존중 강의에서는 두 사람이 짝을 이뤄 서로의 강점을 받아 적고 소개해요. 물어볼어른에서는 혼자서도 해 볼 수 있게 3분 동안 답을 적고 연습용 음성으로 다시 듣도록 구성했어요.</p>
       <div class="actions">
-        <button type="button" class="quiet" id="affirmation-source-play">강의에서 듣기 · 1:20:33</button>
+        <button type="button" class="quiet" id="affirmation-source-play">강의에서 듣기 · ${clipTime(source.startSeconds)}–${clipTime(source.endSeconds)}</button>
         <a href="https://www.youtube.com/watch?v=${source.videoId}&amp;t=${source.startSeconds}s" target="_blank" rel="noreferrer">원본 영상 ↗</a>
       </div>
       <div id="affirmation-source-player"></div>
@@ -136,7 +134,7 @@ export function renderAffirmation() {
   </section>`;
 }
 
-export function bindAffirmation(view) {
+export function bindAffirmation(view, openGuide = false) {
   const element = id=>view.querySelector('#'+id);
   const form = element('affirmation-form');
   const ready = element('affirmation-ready');
@@ -335,6 +333,15 @@ export function bindAffirmation(view) {
   }
 
   element('affirmation-start').onclick = start;
+  element('reflection-start').onclick = start;
+  function showGuide() {
+    if (ready.hidden || !ready.isConnected) return;
+    closeClip();
+    reflection.show();
+    reflection.focus();
+  }
+  element('interview-why').onclick = showGuide;
+  if (openGuide) requestAnimationFrame(showGuide);
   element('affirmation-reflect').onclick = () => {
     endPlayback();
     closeClip();
@@ -384,14 +391,14 @@ export function bindAffirmation(view) {
     still();
     exampleMode = entered.length===0;
     closeClip();
-    reflection.show(exampleMode);
+    reflection.show(entered);
     exampleWrite.hidden = !exampleMode;
     downloadNote.hidden = exampleMode;
     transcript.open = false;
     playLabel.textContent = '눌러주세요';
     resultKind.textContent = exampleMode ? '존중 고백 훈련 · 예시' : '존중 고백 훈련';
     resultTitle.textContent = exampleMode ? '예시로 들어보는 존중 고백' : '내 장점을 다시 듣는 시간';
-    guidance.textContent = exampleMode ? '예시 장점을 바탕으로 만든 존중 고백이에요.' : '내가 적은 장점을 바탕으로 만든 연습용 음성이에요. 편하게 눈을 맞추고 들어보세요.';
+    guidance.textContent = exampleMode ? '예시 장점을 바탕으로 만든 존중 고백이에요.' : '내가 적은 답을 바탕으로 만든 연습용 음성이에요. 듣다가 ‘그래, 이건 내가 잘해’ 싶은 말이 있는지 살펴보세요.';
     status.textContent = '';
     praiseText.textContent = exampleMode ? demoPraise : makePraise(entered);
     showResult(true);

@@ -63,7 +63,7 @@ function show(){
  clearHomeMusic=bindHomeMusic($('.hero'));
  }else if(page==='prepare'){
  view.innerHTML=renderAffirmation();
- clearAffirmation=bindAffirmation(view);
+ clearAffirmation=bindAffirmation(view,topicId==='why');
  }else if(page==='together'){
  view.innerHTML=renderTogether();
  bindTogether(view);

@@ -1,29 +1,11 @@
 import './respect.css';
 import {closeClip, openClip} from './clip-player.js';
-import {clipTime} from './clip-policy.js';
-
-// The lecture excerpts are separate from the prompts written for this exercise.
-const respectVideo = 'kLizfh-5vuE';
-const excerpts = {
-  brain: {videoId: respectVideo, startSeconds: 5106, endSeconds: 5119, lectureTitle: '존중 강의 · 자기긍정과 전전두피질'},
-  respect: {videoId: respectVideo, startSeconds: 6124, endSeconds: 6147, lectureTitle: '존중 강의 · 마음속으로 건네는 존중 고백'},
-  love: {videoId: 'vNqK0GhTP6s', startSeconds: 5756, endSeconds: 5783, lectureTitle: '사랑 강의 · 나와 주변 사람의 건강과 행복'},
-  check: {videoId: respectVideo, startSeconds: 6481, endSeconds: 6504, lectureTitle: '존중 강의 · 내면소통의 변화 살피기'},
-};
-
-function lesson(key, label) {
-  const clip = excerpts[key];
-  return `<div class="respect-lesson">
-    <button type="button" class="lesson-play" data-excerpt="${key}">
-      <span aria-hidden="true">▶</span> ${label} · ${clipTime(clip.startSeconds)}
-    </button>
-    <a href="https://www.youtube.com/watch?v=${clip.videoId}&amp;t=${clip.startSeconds}s"
-       aria-label="${clip.lectureTitle} 원본 영상" target="_blank" rel="noreferrer">원본 ↗</a>
-    <div class="lesson-player lecture-page"></div>
-  </div>`;
-}
+import {excerpts, lesson, strengthGuide} from './strength-guide.js';
 
 function bindLessons(container, stopVoice) {
+  container.addEventListener('toggle', event => {
+    if (event.target.matches('details:not([open])') && event.target.querySelector('.player-shell')) closeClip();
+  }, true);
   for (const button of container.querySelectorAll('[data-excerpt]')) {
     button.onclick = () => {
       stopVoice?.();
@@ -42,12 +24,23 @@ const responses = [
 
 export function renderReflection() {
   return `<section class="reflection" id="reflection" aria-labelledby="reflection-heading" hidden>
-    <div class="reflection-insight">
-      <div class="eyebrow">김주환 교수의 존중 강의에서</div>
-      <h2 id="reflection-heading" tabindex="-1">내 강점을 떠올릴 때</h2>
-      <p>김주환 교수는 내가 잘하는 일을 떠올리는 것도 자기긍정의 한 방법이며, 이때 <strong>내측 전전두피질(mPFC)</strong>이 활성화된다고 설명해요.</p>
-      <p class="hint">이 연습에서는 개인의 뇌 활동을 측정하지 않아요.</p>
-      ${lesson('brain', '강의에서 듣기')}
+    ${strengthGuide()}
+    <div class="reflection-now">
+      <div id="reflection-practice">
+        <div class="eyebrow">내가 쓴 답에서 찾기</div>
+        <h2>어떤 점이 내 강점일까요?</h2>
+        <div class="reflection-choice">
+          <p id="my-strength" dir="auto" aria-live="polite"></p>
+          <button type="button" id="another-strength"></button>
+        </div>
+        <p>그때 내가 특별히 신경 쓴 건 무엇인가요? ‘나는 이런 걸 잘하는 사람이구나’ 하고 내 말로 한 번 들려주세요.</p>
+      </div>
+      <div id="reflection-try">
+        <div class="eyebrow">내 이야기로 연습하기</div>
+        <h2>최근에 잘해 낸 일이 있나요?</h2>
+        <p>별일 아니라고 넘긴 일도 좋아요. 그때 내가 뭘 했는지 한 장면씩 적고, 그 안에 담긴 내 강점을 다시 들어 보세요.</p>
+        <button type="button" id="reflection-start">내 강점 인터뷰 시작하기 →</button>
+      </div>
       <fieldset id="reflection-feeling">
         <legend>시작할 때와 비교해 보세요. 지금은 내 장점을 말하기가 어떤가요?</legend>
         <div class="feeling-options">
@@ -59,7 +52,8 @@ export function renderReflection() {
     <div class="reflection-next">
       <div class="eyebrow">다음 연습 · 사랑과 존중</div>
       <h2>이번엔 내 곁의 <br>한 사람을 떠올려요</h2>
-      <p>내 강점을 찾았듯이 그 사람이 잘하는 일도 하나 찾아보세요. 존중하는 모습과 그 사람을 위한 바람을 적어 보세요.</p>
+      <p>이번에는 내 말을 기다려 준 친구를 떠올려 볼까요? 그 친구에게서 존중하는 점과 친구가 어떻게 지내길 바라는지 한 문장씩 건네 보세요.</p>
+      <p class="respect-example">“내가 천천히 말해도 끝까지 기다려 주는 네 마음을 존중해. 너도 오늘은 마음 편히 쉬었으면 좋겠어.”</p>
       <a class="btn" href="#together">주변 사람의 강점 찾기 →</a>
       <a href="#ask">이제 내 고민 살펴보기 →</a>
     </div>
@@ -70,6 +64,10 @@ export function bindReflection(view, stopVoice) {
   const panel = view.querySelector('#reflection');
   const feeling = panel.querySelector('#reflection-feeling');
   const reply = panel.querySelector('#reflection-reply');
+  const answer = panel.querySelector('#my-strength');
+  const another = panel.querySelector('#another-strength');
+  const practice = panel.querySelector('#reflection-practice');
+  const trial = panel.querySelector('#reflection-try');
   feeling.onchange = event => {
     reply.textContent = responses[event.target.value][1];
   };
@@ -77,12 +75,28 @@ export function bindReflection(view, stopVoice) {
   return {
     reset() {
       panel.hidden = true;
+      answer.textContent = '';
+      another.onclick = null;
+      for (const detail of panel.querySelectorAll('details')) detail.open = false;
       for (const input of feeling.querySelectorAll('input')) input.checked = false;
       reply.textContent = '';
     },
-    show(example) {
+    show(answers = []) {
       panel.hidden = false;
-      feeling.hidden = example;
+      trial.hidden = answers.length > 0;
+      practice.hidden = feeling.hidden = !answers.length;
+      if (!answers.length) return;
+      let index = 0;
+      const display = () => {
+        answer.textContent = answers[index];
+        another.textContent = '다른 답 보기 · ' + (index + 1) + ' / ' + answers.length;
+      };
+      another.hidden = answers.length < 2;
+      another.onclick = () => {
+        index = (index + 1) % answers.length;
+        display();
+      };
+      display();
     },
     focus() {
       panel.querySelector('h2').focus({preventScroll: true});
@@ -99,7 +113,7 @@ export function renderTogether() {
       <div>
         <div class="eyebrow">사랑과 존중</div>
         <h1 id="together-heading">주변 사람의<br>강점 찾기</h1>
-        <p>평소에는 지나쳤던 좋은 점을<br>오늘은 말로 건네 보세요.</p>
+        <p>그 사람이 해 준 일에서<br>내가 존중하는 점을 찾아보세요.</p>
       </div>
     </div>
     <div class="together-work">
@@ -108,7 +122,7 @@ export function renderTogether() {
       <form id="together-form" autocomplete="off">
         <p class="eyebrow" id="person-count"></p>
         <h2 tabindex="-1">누가 떠오르나요?</h2>
-        <p id="person-guide">오늘은 한 사람부터 시작해요. 가까운 다섯 사람까지 차례로 써 볼 수 있어요.</p>
+        <p id="person-guide">내 이야기를 기다려 준 사람처럼, 구체적인 장면이 떠오르는 한 사람부터 시작해요. 다섯 명까지 적을 수 있어요.</p>
         <label for="person-name">이름이나 부르는 말 <small>선택</small></label>
         <input id="person-name" maxlength="25" placeholder="예) 언니">
         <label for="person-moment">어떤 모습이 기억에 남았나요?</label>
@@ -138,23 +152,26 @@ export function renderTogether() {
     <aside class="together-lessons" aria-label="김주환 교수의 사랑과 존중 강의">
       <div>
         <h3>존중을 건네는 연습</h3>
-        <p>상대의 구체적인 강점을 발견하고, 어떤 점을 존중하는지 마음속으로 말해 보세요.</p>
+        <p>김주환 교수는 가까운 사람의 흠부터 보일 때, 그 사람이 잘하는 일에도 의식적으로 눈을 돌려 보라고 권해요. 기억에 남은 행동을 먼저 짚고, 그 행동에서 어떤 점을 존중하는지 말해 보세요.</p>
+        ${lesson('practice', '강점에 주의를 돌리는 이유')}
+        <p>직접 말하기가 쑥스럽다면 마음속으로 먼저 건네도 좋아요.</p>
         ${lesson('respect', '존중 강의 듣기')}
       </div>
       <div>
         <h3>사랑을 담는 연습</h3>
-        <p>김주환 교수는 나와 주변 사람들이 건강하고 행복하게 지내기를 바라는 마음을 사랑이라고 설명해요.</p>
+        <p>김주환 교수는 나와 주변 사람이 건강하고 행복하기를 바라는 마음을 사랑이라고 설명해요. 이 연습의 마지막 문장에는 그 사람이 요즘 어떤 하루를 보냈으면 하는지 담아 보세요.</p>
         ${lesson('love', '사랑 강의 듣기')}
       </div>
     </aside>
     <div class="together-guide">
       <details>
         <summary>둘이서 강점 발견 인터뷰를 하려면</summary>
-        <p>마주 앉아 “당신은 무엇을 잘하나요?”라고 물어보세요. 상대가 직접 꼽은 강점 다섯 가지를 그대로 받아 적어요. 역할을 바꾼 다음 서로의 강점을 소개하고, 어떤 점을 존중하는지 전해 보세요.</p>
+        <p>마주 앉아 “당신은 무엇을 잘하나요?”라고 물어보세요. 상대가 직접 꼽은 강점 다섯 가지를 그대로 받아 적어요. 역할을 바꾼 다음에는 방금 받아 적은 내용을 읽어 주며 서로의 강점을 소개해 보세요. 내가 말한 강점을 상대의 목소리로 들을 때 어떤 느낌이 드는지도 살펴보세요.</p>
+        ${lesson('pair', '서로의 강점을 소개하는 방법')}
       </details>
       <details>
         <summary>며칠 뒤, 내게 하는 말도 돌아보세요</summary>
-        <p>최근에 내린 결정 하나를 떠올려 보세요. 아무도 묻지 않았는데 마음속으로 해명하거나 누군가의 허락을 구하는 일이 예전보다 줄었나요?</p>
+        <p>최근에 내린 결정 하나를 떠올려 보세요. 아무도 묻지 않았는데 마음속으로 누군가에게 내 선택을 해명하고 있었나요? 김 교수는 스스로를 존중하는 마음이 자라는지 살펴보려면, 그런 해명이나 다른 사람의 인정을 구하는 일이 전보다 잦아졌는지 줄었는지 돌아보라고 권해요.</p>
         ${lesson('check', '내면소통 점검하기')}
       </details>
     </div>
@@ -236,8 +253,5 @@ export function bindTogether(view) {
   };
   next.onclick = () => write(letters.length);
   view.querySelector('#edit-letter').onclick = () => write(current);
-  view.querySelector('.together-guide').addEventListener('toggle', event => {
-    if (!event.target.open && event.target.querySelector('.player-shell')) closeClip();
-  }, true);
   write(0, false);
 }

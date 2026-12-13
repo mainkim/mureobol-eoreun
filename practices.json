@@ -637,7 +637,7 @@
     "category": "감사",
     "question": "친구가 다른 사람에게 고맙다고 하는데 듣고 있던 제가 다 뭉클했어요.",
     "answer": "김주환 교수는 누군가 나에게 고마움을 전할 때와 다른 두 사람이 감사를 주고받는 모습을 지켜볼 때를 함께 이야기합니다. 그 말이 누구를 향했느냐보다 그 안에 진심으로 고마워하는 마음이 있느냐가 중요하다고 설명합니다.",
-    "keywords": "감사|친구|고마움|지켜보다|뭉클함|진심|Fox|폭스|Neural correlates of gratitude|홀로코스트|10.3389/fpsyg.2015.01491",
+    "keywords": "감사|친구|고마움|지켜보다|뭉클함|진심|Fox|폭스|Neural correlates of gratitude|홀로코스트|10.3389/fpsyg.2015.01491|내측 전전두피질|mPFC|감사 연구",
     "reflection": "그때 들은 말이나 보았던 표정 중 무엇이 마음에 남았나요?",
     "practice": "감사",
     "videoId": "2VTv6WW8Kn8",
@@ -1390,7 +1390,7 @@
     "videoId": "kLizfh-5vuE",
     "lectureTitle": "존중 - 모든 마음근력의 근원",
     "question": "배우자와 오래 살다 보니 존중하는 마음이 예전 같지 않아요.",
-    "answer": "배우자를 어떻게 존중할 수 있는지 이야기하면서 교수는 존중을 연습으로 기를 수 있는 능력으로 설명합니다. 상대에게 멋진 점이 보여야만 존중할 수 있다고 생각하기 쉽지만, 존중하는 힘은 스스로 기를 수 있다는 관점입니다.",
+    "answer": "김주환 교수는 배우자가 뭔가 대단한 일을 해야 존중하는 마음이 저절로 생긴다고 생각하기 쉽다고 말합니다. 그런데 매일 보는 사람에게서 좋은 점을 알아보는 일도 연습할 수 있습니다.\n\n배우자가 잘하는 일을 하나 떠올리고, 그중 내가 어떤 점을 존중하는지 구체적으로 말해 보라고 권합니다. 입 밖으로 꺼내기 어렵다면 마음속으로 먼저 전해 보세요.",
     "keywords": "존중|배우자|부부|오래|습관|연습|가족|마틴 셀리그만|긍정심리학|PERMA|Martin Seligman",
     "startSeconds": 631,
     "endSeconds": 682,
@@ -1420,6 +1420,26 @@
           "endCue": "[10:25] 사람이 얘기했어요. 그래서 어 뭐를",
           "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
         }
+      },
+      {
+        "practice": "존중",
+        "videoId": "kLizfh-5vuE",
+        "lectureTitle": "존중 - 모든 마음근력의 근원",
+        "evidence": "배우자의 구체적인 장점을 떠올리며 존중 고백하기",
+        "startSeconds": 6124,
+        "endSeconds": 6147,
+        "startLabel": "1:42:04",
+        "endLabel": "1:42:27",
+        "citation": "존중 - 모든 마음근력의 근원 · 1:42:04–1:42:27",
+        "url": "https://www.youtube.com/watch?v=kLizfh-5vuE&t=6124s",
+        "outlineUrl": "https://inzeum.com/lectures/kLizfh-5vuE",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[1:42:04] 여러분은 마음속으로라도 하세요.",
+          "endCue": "[1:42:23] 이러한 점을 내가 진짜 존중한다.",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
       }
     ],
     "outlineUrl": "https://inzeum.com/lectures/kLizfh-5vuE",
@@ -1432,7 +1452,8 @@
       "audioReview": "별도 음원 추출·재배포 없음; 자동자막에는 인식 오류가 있을 수 있음"
     },
     "reading": "seligman",
-    "evidence": "배우자를 존중하는 힘을 기르는 연습"
+    "evidence": "배우자를 존중하는 힘을 기르는 연습",
+    "reflection": "배우자가 늘 해 와서 당연하게 여겼지만, 생각해 보면 참 잘하는 일은 무엇인가요?"
   },
   {
     "id": "p17",
@@ -1441,8 +1462,8 @@
     "videoId": "kLizfh-5vuE",
     "lectureTitle": "존중 - 모든 마음근력의 근원",
     "question": "뭘 정할 때마다 남들이 저를 어떻게 볼지부터 신경 쓰여요.",
-    "answer": "교수는 내가 일을 시작하거나 선택을 할 때 칭찬과 인정을 기대하는 마음이 얼마나 앞서는지, 비난이나 무시를 피하고 싶은 마음이 얼마나 영향을 주는지 스스로 물어보게 합니다.",
-    "keywords": "존중|인정|칭찬|평가|선택|비난|눈치|신경",
+    "answer": "김주환 교수는 무언가를 선택할 때 남의 칭찬을 기대하는 마음과 비난을 피하고 싶은 마음이 각각 얼마나 작용했는지 돌아보라고 합니다.\n\n다른 사람에게 인정을 받아 기쁜 것과 내가 잘해 낸 일을 스스로 알아보고 뿌듯한 것은 어떻게 다를까요? 김 교수는 회사에서 상을 받는 예를 듭니다. 상을 받은 기쁨에 이어 내가 어떤 일을 해냈는지 떠올리고 자부심을 느낀다면, 남의 인정이 자기긍정으로 이어질 수 있다는 겁니다.",
+    "keywords": "존중|인정|칭찬|평가|선택|비난|눈치|신경|인정|칭찬|자기긍정|자부심|강점|내측 전전두피질|mPFC",
     "startSeconds": 2610,
     "endSeconds": 2641,
     "startLabel": "43:30",
@@ -1451,6 +1472,26 @@
     "sources": [
       {
         "url": "https://www.youtube.com/watch?v=kLizfh-5vuE&t=2610s"
+      },
+      {
+        "practice": "존중",
+        "videoId": "kLizfh-5vuE",
+        "lectureTitle": "존중 - 모든 마음근력의 근원",
+        "evidence": "인정받을 때의 기쁨과 스스로 강점을 알아볼 때의 차이",
+        "startSeconds": 6663,
+        "endSeconds": 6760,
+        "startLabel": "1:51:03",
+        "endLabel": "1:52:40",
+        "citation": "존중 - 모든 마음근력의 근원 · 1:51:03–1:52:40",
+        "url": "https://www.youtube.com/watch?v=kLizfh-5vuE&t=6663s",
+        "outlineUrl": "https://inzeum.com/lectures/kLizfh-5vuE",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[1:51:03] 여기 아주 좋은 질문 하나 또",
+          "endCue": "[1:52:36] 인정은 어 전두여 활성화하는인 그게",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
       }
     ],
     "outlineUrl": "https://inzeum.com/lectures/kLizfh-5vuE",
@@ -1461,7 +1502,9 @@
       "startCue": "[43:30] 말고 여러분 여러분 자신이 인정",
       "endCue": "[43:58] 어 가능성이 있죠. 그래서 이거는",
       "audioReview": "별도 음원 추출·재배포 없음; 자동자막에는 인식 오류가 있을 수 있음"
-    }
+    },
+    "evidence": "선택하는 순간 누구의 평가를 의식했는지 살펴보기",
+    "reflection": "아무도 알아주지 않더라도 내가 잘했다고 말해 주고 싶은 선택이 있나요?"
   },
   {
     "id": "p18",
@@ -1470,8 +1513,8 @@
     "videoId": "kLizfh-5vuE",
     "lectureTitle": "존중 - 모든 마음근력의 근원",
     "question": "가까운 사람한테는 좋은 점보다 못마땅한 점부터 보여요.",
-    "answer": "교수는 자기 자신과 가까운 사람의 장점을 눈여겨보는 연습을 제안합니다. 단점을 먼저 보는 습관이 오래됐다면, 좋은 점에도 일부러 시선을 두는 연습이 균형 잡힌 시각을 갖는 데 도움이 된다는 설명입니다.",
-    "keywords": "존중|단점|장점|강점|가족|비판|못마땅",
+    "answer": "김주환 교수는 평소에 내 단점과 상대의 단점부터 찾아왔다면, 균형을 잡기 위해서라도 한동안은 장점을 의식적으로 찾아보라고 권합니다. 익숙한 사람을 만났을 때 그 사람이 뭘 잘하는지 스스로에게 묻는 겁니다.\n\n같은 질문을 자신에게도 해 볼 수 있습니다. 강점 발견 인터뷰에서는 자기가 잘하는 일을 직접 말하고, 짝이 그걸 받아 적었다가 소개해 줍니다. 내가 먼저 찾은 좋은 점을 다른 사람의 목소리로 다시 듣는 과정입니다.",
+    "keywords": "존중|단점|장점|강점|가족|비판|못마땅|강점 발견 인터뷰|자기긍정|자기존중|타인긍정|내측 전전두피질|mPFC",
     "startSeconds": 5355,
     "endSeconds": 5443,
     "startLabel": "1:29:15",
@@ -1480,6 +1523,26 @@
     "sources": [
       {
         "url": "https://www.youtube.com/watch?v=kLizfh-5vuE&t=5355s"
+      },
+      {
+        "practice": "존중",
+        "videoId": "kLizfh-5vuE",
+        "lectureTitle": "존중 - 모든 마음근력의 근원",
+        "evidence": "강점을 떠올리고 직접 말한 뒤 짝에게 다시 듣는 과정",
+        "startSeconds": 5106,
+        "endSeconds": 5181,
+        "startLabel": "1:25:06",
+        "endLabel": "1:26:21",
+        "citation": "존중 - 모든 마음근력의 근원 · 1:25:06–1:26:21",
+        "url": "https://www.youtube.com/watch?v=kLizfh-5vuE&t=5106s",
+        "outlineUrl": "https://inzeum.com/lectures/kLizfh-5vuE",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[1:25:06] 단계별로 어떻게 되냐면 내가 뭘",
+          "endCue": "[1:26:18] 좋아지죠. 여러분",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
       }
     ],
     "outlineUrl": "https://inzeum.com/lectures/kLizfh-5vuE",
@@ -1490,6 +1553,8 @@
       "startCue": "[1:29:15] 그래서 존중력 회복이 다시 이제 우리",
       "endCue": "[1:30:41] 봐도 균형이 잡힐까 말까 할거요.",
       "audioReview": "별도 음원 추출·재배포 없음; 자동자막에는 인식 오류가 있을 수 있음"
-    }
+    },
+    "evidence": "자신과 주변 사람의 장점을 습관적으로 찾는 이유",
+    "reflection": "그 사람이 어제 한 일 중에, 낯선 사람이 했다면 감탄했을 만한 일은 없었나요?"
   }
 ]

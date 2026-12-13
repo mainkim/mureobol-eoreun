@@ -21,10 +21,10 @@ test('the earlier 18 and 38 entries remain distinct from the 20 additions',()=>{
   assert.ok(r.answer && r.provenance && r.evidence);
  }
 });
-test('all 52 links cover 50 verified intervals on the correct official videos',()=>{
+test('all 55 links cover 53 verified intervals on the correct official videos',()=>{
  const all=records.flatMap(practiceClips);
- assert.equal(all.length,52);
- assert.equal(new Set(all.map(c=>JSON.stringify(clipParameters(c)))).size,50);
+ assert.equal(all.length,55);
+ assert.equal(new Set(all.map(c=>JSON.stringify(clipParameters(c)))).size,53);
  for(const clip of all){
   const {videoId,startSeconds,endSeconds}=clipParameters(clip);
   assert.equal(videoId,videos[clip.practice]);
