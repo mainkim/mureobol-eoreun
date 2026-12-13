@@ -263,3 +263,5 @@
   .clip-option a { font-size: 13px; }
   .practice-training { display: block; margin: 16px 0 0; }
 }
+.lecture-page .book-note { border-color: #547578; }
+.lecture-page .book-note .eyebrow { color: #354e50; font-weight: 650; }

@@ -61,8 +61,8 @@ export function renderAffirmation() {
       <section id="affirmation-ready">
         <div class="interview-meta"><span class="time-icon" aria-hidden="true"></span>3분 <span>·</span> 질문 5개</div>
         <h2>${prompts[0][0]}</h2>
-        <p>잘해 낸 일이 떠오르면 그때 뭘 했는지 적어 주세요. 다섯 가지 이야기를 모아, 당신이 잘하는 일을 목소리로 들려드릴게요.</p>
-        <a id="interview-why" href="#prepare/why">김주환 교수의 강점 훈련 설명 듣기 →</a>
+        <p>늘 하던 일이라 대수롭지 않게 넘긴 일도 좋아요. 그때 내가 뭘 잘했는지 다섯 가지 적어 보세요. 적은 이야기를 목소리로 다시 들려드릴게요.</p>
+        <a id="interview-why" href="#prepare/why">왜 강점을 떠올릴까요? 책과 강의로 보기 →</a>
         ${writingTip}
         <button type="button" id="affirmation-start">3분 시작하기 →</button>
         <a class="together-direct" href="#together">주변 사람의 강점 찾기 →</a>

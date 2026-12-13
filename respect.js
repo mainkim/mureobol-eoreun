@@ -33,12 +33,12 @@ export function renderReflection() {
           <p id="my-strength" dir="auto" aria-live="polite"></p>
           <button type="button" id="another-strength"></button>
         </div>
-        <p>그때 내가 특별히 신경 쓴 건 무엇인가요? ‘나는 이런 걸 잘하는 사람이구나’ 하고 내 말로 한 번 들려주세요.</p>
+        <p>그때 나는 무엇을 알아차렸고, 어떤 선택을 했나요? 다른 사람이 알아주지 않아도 스스로 잘했다고 느끼는 부분을 내 말로 짚어 보세요.</p>
       </div>
       <div id="reflection-try">
         <div class="eyebrow">내 이야기로 연습하기</div>
         <h2>최근에 잘해 낸 일이 있나요?</h2>
-        <p>별일 아니라고 넘긴 일도 좋아요. 그때 내가 뭘 했는지 한 장면씩 적고, 그 안에 담긴 내 강점을 다시 들어 보세요.</p>
+        <p>그때 나는 무엇을 눈여겨봤나요? 어떤 선택을 했나요? 그 장면을 떠올리며 “나는 이런 걸 잘하는구나” 하고 내 말로 들려주세요.</p>
         <button type="button" id="reflection-start">내 강점 인터뷰 시작하기 →</button>
       </div>
       <fieldset id="reflection-feeling">
@@ -52,7 +52,10 @@ export function renderReflection() {
     <div class="reflection-next">
       <div class="eyebrow">다음 연습 · 사랑과 존중</div>
       <h2>이번엔 내 곁의 <br>한 사람을 떠올려요</h2>
-      <p>이번에는 내 말을 기다려 준 친구를 떠올려 볼까요? 그 친구에게서 존중하는 점과 친구가 어떻게 지내길 바라는지 한 문장씩 건네 보세요.</p>
+      <p>김 교수는 존중을 ‘다시 보기’로 풀어요. 나와 타인에 관한 정보를 처리할 때 거의 같은 신경망이 관여한다고 설명해요. 내 강점을 발견할 때처럼, 가까운 사람에게서도 그동안 당연하게 여겼던 모습을 다시 살펴보세요.</p>
+      <blockquote>“나에 대한 존중과 타인에 대한 존중은 같은 마음작용이다.”<cite>김주환 『내면소통』 617쪽</cite></blockquote>
+      ${lesson('care', '연민 · 나와 타인을 보살피는 마음')}
+      <p class="eyebrow">물어볼어른 연습 예시</p>
       <p class="respect-example">“내가 천천히 말해도 끝까지 기다려 주는 네 마음을 존중해. 너도 오늘은 마음 편히 쉬었으면 좋겠어.”</p>
       <a class="btn" href="#together">주변 사람의 강점 찾기 →</a>
       <a href="#ask">이제 내 고민 살펴보기 →</a>
@@ -68,6 +71,15 @@ export function bindReflection(view, stopVoice) {
   const another = panel.querySelector('#another-strength');
   const practice = panel.querySelector('#reflection-practice');
   const trial = panel.querySelector('#reflection-try');
+  const jump = panel.querySelector('#to-reflection');
+  jump.onclick = () => {
+    stopVoice?.();
+    closeClip();
+    const target = (trial.hidden ? practice : trial).querySelector('h2');
+    target.tabIndex = -1;
+    target.focus({preventScroll: true});
+    target.scrollIntoView({block: 'start'});
+  };
   feeling.onchange = event => {
     reply.textContent = responses[event.target.value][1];
   };
@@ -84,6 +96,7 @@ export function bindReflection(view, stopVoice) {
     show(answers = []) {
       panel.hidden = false;
       trial.hidden = answers.length > 0;
+      jump.textContent = answers.length ? '내가 쓴 답 돌아보기 ↓' : '내 강점으로 연습해 보기 ↓';
       practice.hidden = feeling.hidden = !answers.length;
       if (!answers.length) return;
       let index = 0;
@@ -113,7 +126,7 @@ export function renderTogether() {
       <div>
         <div class="eyebrow">사랑과 존중</div>
         <h1 id="together-heading">주변 사람의<br>강점 찾기</h1>
-        <p>그 사람이 해 준 일에서<br>내가 존중하는 점을 찾아보세요.</p>
+        <p>당연하게 여겼던 모습에서<br>그 사람의 강점을 찾아보세요.</p>
       </div>
     </div>
     <div class="together-work">
@@ -122,7 +135,7 @@ export function renderTogether() {
       <form id="together-form" autocomplete="off">
         <p class="eyebrow" id="person-count"></p>
         <h2 tabindex="-1">누가 떠오르나요?</h2>
-        <p id="person-guide">내 이야기를 기다려 준 사람처럼, 구체적인 장면이 떠오르는 한 사람부터 시작해요. 다섯 명까지 적을 수 있어요.</p>
+        <p id="person-guide">말이 느린 동료의 이야기를 끝까지 듣는 친구처럼, 그 사람다운 모습이 떠오르는 한 명부터 시작해요. 다섯 명까지 적을 수 있어요.</p>
         <label for="person-name">이름이나 부르는 말 <small>선택</small></label>
         <input id="person-name" maxlength="25" placeholder="예) 언니">
         <label for="person-moment">어떤 모습이 기억에 남았나요?</label>
@@ -165,13 +178,20 @@ export function renderTogether() {
     </aside>
     <div class="together-guide">
       <details>
+        <summary>하늘을 바라보는 일과 사람을 존중하는 일이 어떻게 이어질까요?</summary>
+        <p>저녁노을을 보면 곧장 사진을 찍고 싶어질 때가 있죠. 오늘은 잠시 휴대폰을 내려놓고 하늘의 빛깔을 그대로 바라보세요. 김 교수는 자연을 내 목적에 쓰려는 마음을 내려놓을 때 느끼는 경외심을 사람에게도 넓혀 보라고 권해요.</p>
+        <p>그 사람이 내게 어떤 도움을 주는지 따지기 전에, 그 사람 자체로 귀하게 느껴지는 모습을 찾아보세요. <small class="book-page">『내면소통』 621~622쪽, 626쪽</small></p>
+        ${lesson('awe', '존중 · 자연에서 느낀 경외심을 사람에게')}
+      </details>
+      <details>
         <summary>둘이서 강점 발견 인터뷰를 하려면</summary>
         <p>마주 앉아 “당신은 무엇을 잘하나요?”라고 물어보세요. 상대가 직접 꼽은 강점 다섯 가지를 그대로 받아 적어요. 역할을 바꾼 다음에는 방금 받아 적은 내용을 읽어 주며 서로의 강점을 소개해 보세요. 내가 말한 강점을 상대의 목소리로 들을 때 어떤 느낌이 드는지도 살펴보세요.</p>
         ${lesson('pair', '서로의 강점을 소개하는 방법')}
       </details>
       <details>
         <summary>며칠 뒤, 내게 하는 말도 돌아보세요</summary>
-        <p>최근에 내린 결정 하나를 떠올려 보세요. 아무도 묻지 않았는데 마음속으로 누군가에게 내 선택을 해명하고 있었나요? 김 교수는 스스로를 존중하는 마음이 자라는지 살펴보려면, 그런 해명이나 다른 사람의 인정을 구하는 일이 전보다 잦아졌는지 줄었는지 돌아보라고 권해요.</p>
+        <p>최근에 내린 결정 하나를 떠올려 보세요. 누군가에게 칭찬받고 싶어서, 혹은 비난받을까 봐 한 선택이었나요? 아무도 묻지 않았는데 마음속으로 누군가에게 내 선택을 해명하고 있었나요? <small class="book-page">『내면소통』 619~620쪽</small></p>
+        <p> 김 교수는 스스로를 존중하는 마음이 자라는지 살펴보려면, 그런 해명이나 다른 사람의 인정을 구하는 일이 전보다 잦아졌는지 줄었는지 돌아보라고 권해요.</p>
         ${lesson('check', '내면소통 점검하기')}
       </details>
     </div>

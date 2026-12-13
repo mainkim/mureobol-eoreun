@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createInterview, duration, prompts} from './interview.js';
 
+import {bookNotes,bookCitation,renderBookNote} from './book-notes.js';
+import {matchesPractice} from './clip-policy.js';
 import {excerpts,lesson,strengthGuide} from './strength-guide.js';
 import {clipParameters,clipTime} from './clip-policy.js';
 import {readFileSync} from 'node:fs';
@@ -62,28 +64,46 @@ test('editing a previous answer retains the active draft, even on timeout', () =
   assert.deepEqual(task.answers, ['새 답', '쓰던 글']);
 });
 
-test('strength guide uses only the respect lecture and distinguishes the app exercise',()=>{
+test('strength guide distinguishes book, lecture, training and measured neurofeedback',()=>{
   const guide=strengthGuide();
   assert.match(guide,/김치찌개[\s\S]*내 입으로 직접 말해요[\s\S]*받아 적는 모습[\s\S]*짝의 목소리/);
   assert.match(guide,/mPFC[\s\S]*나에 대한 긍정적인 정보[\s\S]*자기긍정/);
+  assert.match(guide,/물어볼어른 예시[\s\S]*김치볶음밥/);
+  assert.match(guide,/그림 1-1[\s\S]*기능적 연결성[\s\S]*49쪽[\s\S]*뉴로피드백[\s\S]*50~51쪽/);
   assert.match(guide,/개인의 뇌 활동을 측정하지 않아요/);
-  assert.deepEqual([...guide.matchAll(/data-excerpt="([^"]+)"/g)].map(m=>m[1]),
-    ['interview','network','brain','task','recognition']);
+  assert.doesNotMatch(guide,/Moran|Speer|doi\.org|pubmed|당신의 뇌|활성화됐어요|활성화되었습니다/);
+  const keys=[...guide.matchAll(/data-excerpt="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(keys,['interview','minds','brain','network','caution','task','recognition','blind']);
   const links=[...guide.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(links.length,6);
-  assert.ok(links.every(link=>link.startsWith('https://www.youtube.com/watch?v=kLizfh-5vuE&amp;t=') ||
-    link==='https://inzeum.com/lectures/kLizfh-5vuE'));
-  assert.doesNotMatch(guide,/자기참조|긍정적 기억|연구진|뇌영상 실험/);
-  assert.doesNotMatch(guide,/당신의 뇌|활성화됐어요|활성화되었습니다/);
+  assert.deepEqual(links,[
+    ...keys.map(key=>'https://www.youtube.com/watch?v='+excerpts[key].videoId+'&amp;t='+excerpts[key].startSeconds+'s'),
+    ...['kLizfh-5vuE','2VTv6WW8Kn8','hw4_kLaHOMg','ENm40KZM1_g'].map(id=>'https://inzeum.com/lectures/'+id)
+  ]);
+});
+test('book summaries use only supplied pages and known IDs across both archives',()=>{
+  const records=['practices','inner'].flatMap(file=>JSON.parse(readFileSync(new URL('./'+file+'.json',import.meta.url))));
+  assert.equal(Object.keys(bookNotes).length,22);
+  for(const [id,note] of Object.entries(bookNotes)){
+    const record=records.find(row=>String(row.id)===id);
+    assert.ok(record);
+    assert.ok(note.pages.match(/\d+/g).every(n=>(n>=46&&n<=53)||(n>=616&&n<=626)));
+    assert.ok(note.text.length>50 && !/[<>]/.test(note.text));
+    assert.ok(renderBookNote(id).includes(bookCitation(id)) && renderBookNote(id).includes(note.text));
+    if(id.startsWith('p')) assert.ok(matchesPractice(record,note.text.substring(0,30),''));
+  }
+  assert.equal(renderBookNote('p19'),'');
+  assert.match(bookCitation(37),/48~51쪽/);
+  assert.match(bookCitation('p18'),/616~617쪽/);
 });
 test('every training excerpt uses the named video and the same interval on the button and player',()=>{
   const intervals={
-    task:[4833,4881],network:[39,53],brain:[103,137],interview:[5106,5181],recognition:[6663,6760],
+    task:[4833,4881],network:[39,80],brain:[103,137],interview:[5106,5181],recognition:[6663,6760],
+    minds:[3507,3568],care:[2871,2915],caution:[4548,4583],blind:[5254,5298],awe:[4378,4398],
     practice:[5355,5444],pair:[5017,5090],respect:[6124,6147],love:[5756,5783],check:[6481,6504]
   };
   assert.deepEqual(Object.keys(excerpts).sort(),Object.keys(intervals).sort());
   for(const [key,[startSeconds,endSeconds]] of Object.entries(intervals)){
-    const videoId=key==='love'?'vNqK0GhTP6s':'kLizfh-5vuE';
+    const videoId={love:'vNqK0GhTP6s',minds:'2VTv6WW8Kn8',care:'ENm40KZM1_g',caution:'hw4_kLaHOMg'}[key]??'kLizfh-5vuE';
     assert.deepEqual(clipParameters(excerpts[key]),{videoId,startSeconds,endSeconds});
     const markup=lesson(key,'강의');
     assert.ok(markup.includes(videoId+'&amp;t='+startSeconds+'s'));

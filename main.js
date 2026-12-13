@@ -8,6 +8,7 @@ import {renderInner,bindInner,innerEntry} from './inner.js';
 import {requestMaterial} from './privacy.js';
 import {renderPractices,bindPractices,practiceEntry,renderQuestionnaireLink,readingLinks} from './practices.js';
 import {clipTime,practiceClips} from './clip-policy.js';
+import {bookCitation} from './book-notes.js';
 import {closeClip} from './clip-player.js';
 import {renderAffirmation,bindAffirmation} from './affirmation.js';
 import {renderTogether,bindTogether} from './respect.js';
@@ -31,10 +32,14 @@ function lectureReferences(record){
   ? practiceClips(record).map(c=>({url:c.url,label:c.practice+' · '+clipTime(c.startSeconds)+'–'+clipTime(c.endSeconds)}))
   : record.sources.map(c=>({url:c.url,label:c.lecture+'강 · '+clipTime(c.seconds)}));
  refs.push(...readingLinks(record));
- return refs.map(c=>'<a href="'+escape(c.url)+'" target="_blank" rel="noreferrer">'+escape(c.label)+' ↗</a>').join(' · ');
+ const citation=bookCitation(record.id);
+ const links=refs.map(c=>'<a href="'+escape(c.url)+'" target="_blank" rel="noreferrer">'+escape(c.label)+' ↗</a>').join(' · ');
+ if(!citation) return links;
+ const target=record.videoId?'listen':'inner';
+ return links+'<br><a href="#'+target+'/'+escape(record.id)+'">'+escape(citation)+' · 책 요약 보기</a>';
 }
 function savedLectureReferences(entry){
- const record=entry.practiceId && practiceEntry(entry.practiceId);
+ const record=entry.practiceId ? practiceEntry(entry.practiceId) : innerEntry(entry.innerId);
  if(record) return '<br>'+lectureReferences(record);
  return entry.sourceUrl?'<br><a target="_blank" rel="noreferrer" href="'+escape(entry.sourceUrl)+'">출처 확인 ↗</a>':'';
 }
@@ -130,7 +135,7 @@ function show(){
    field.readOnly=false;
   }
  };
- $('#save').onsubmit=e=>{e.preventDefault();draft=$('#action').value.trim();question=$('#question').value.trim();date=$('#date').value;if(!draft||!question){$('#status').textContent='저장하기 전에 질문과 다음 행동을 적어주세요.';return}packId=packId||crypto.randomUUID();const entry={id:packId,concern:lectureChoice?.question||concern||topic[1],name:people[id][0],question,action:draft,date};if(lectureChoice){entry.provenance=lectureChoice.provenance;entry.citation=lectureChoice.videoId&&lectureChoice.sources.length>1?lectureChoice.category:lectureChoice.citation;entry.sourceUrl=lectureChoice.sources[0].url;if(lectureChoice.videoId)entry.practiceId=lectureChoice.id}try{localStorage.setItem(storage,JSON.stringify([entry,...saved().filter(p=>p.id!==packId)]));notice='이 기기에 저장했습니다.';location.hash='shelf'}catch{$('#status').textContent='브라우저에 저장할 수 없습니다. 화면을 떠나기 전에 내용을 복사해주세요.'}};
+ $('#save').onsubmit=e=>{e.preventDefault();draft=$('#action').value.trim();question=$('#question').value.trim();date=$('#date').value;if(!draft||!question){$('#status').textContent='저장하기 전에 질문과 다음 행동을 적어주세요.';return}packId=packId||crypto.randomUUID();const entry={id:packId,concern:lectureChoice?.question||concern||topic[1],name:people[id][0],question,action:draft,date};if(lectureChoice){entry.provenance=lectureChoice.provenance;entry.citation=lectureChoice.videoId&&lectureChoice.sources.length>1?lectureChoice.category:lectureChoice.citation;entry.sourceUrl=lectureChoice.sources[0].url;if(lectureChoice.videoId)entry.practiceId=lectureChoice.id;else entry.innerId=lectureChoice.id}try{localStorage.setItem(storage,JSON.stringify([entry,...saved().filter(p=>p.id!==packId)]));notice='이 기기에 저장했습니다.';location.hash='shelf'}catch{$('#status').textContent='브라우저에 저장할 수 없습니다. 화면을 떠나기 전에 내용을 복사해주세요.'}};
  }else if(page==='shelf'){
  view.innerHTML='<div class="eyebrow">내 기기에 보관한 기록</div><h1>내 노트</h1><p role="status" id="status">'+escape(notice)+'</p>'+saved().map(p=>'<article class="sheet"><small>다시 볼 날 · '+escape(p.date)+' · '+escape(p.name)+'</small><h2>'+escape(p.concern)+'</h2>'+((p.name==='김주환'&&p.provenance)?'<p class="hint">'+escape(p.provenance)+' · '+escape(p.citation)+savedLectureReferences(p)+'</p>':'')+'<b>나의 질문</b><p>'+escape(p.question)+'</p><b>다음 행동</b><p>'+escape(p.action)+'</p><div class="actions">'+button('노트 복사','data-copy="'+escape(p.id)+'"')+button('달력 알림 받기','class="quiet" data-calendar="'+escape(p.id)+'"')+'</div></article>').join('')+(saved().length?'':'<p>아직 저장한 노트가 없습니다. 고민을 고르고 나만의 질문을 남겨보세요.</p>')+back('ask','다른 고민 살펴보기');
  }else{location.replace('#ask');return}

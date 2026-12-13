@@ -1,3 +1,4 @@
+import {renderBookNote} from './book-notes.js';
 import records from './practices.json';
 import readings from './readings.json';
 import {openClip,closeClip} from './clip-player.js';
@@ -120,6 +121,7 @@ function card(record, open = false) {
    <p class="eyebrow">${esc(record.category)} · 김주환 교수 강의 요약</p>
    ${record.answer.split('\n\n').map((p,i)=>`<p>${esc(p)}</p>${i===0 && record.research ? researchNote(record)+'<span class="eyebrow">존중 · 김주환 교수 강의 요약</span>' : ''}`).join('')}
    ${record.support && !record.research ? `<a class="source-links" href="${esc(record.support.url)}" target="_blank" rel="noreferrer">${esc(record.support.label)} ↗</a>` : ''}
+   ${renderBookNote(record.id)}
    ${readingNote(record)}
    <div class="clip-card">
     ${multiple ? clipPlaylist(clips,record.id) : clipPoster(clips[0],record.id)}
@@ -148,7 +150,7 @@ export function renderPractices(selected) {
   ${cover}
  </section>
  <div class="provenance">
-  <p>물어볼어른이 일상의 고민에 맞춰 질문을 만들고, 김주환 교수의 강의를 한국어 자동자막과 공식 목차에 맞춰 요약했어요. 문답을 열면 교수님의 설명을 원본 영상으로 들을 수 있어요.</p>
+  <p>물어볼어른이 일상의 고민에 맞춰 질문을 만들고, 김주환 교수의 강의를 한국어 자동자막과 공식 목차에 맞춰 요약했어요. 문답을 열면 원본 강의를 들을 수 있어요. 『내면소통』과 함께 읽을 수 있는 대목에는 책 요약과 쪽수도 표시했어요.</p>
   <a href="#inner">다른 두 강의 보기 · 소통과 관계 문답 38개</a>
  </div>
  <div class="inner-tools">

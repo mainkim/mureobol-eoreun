@@ -33,6 +33,16 @@
 .reflection p, .together p { margin: 10px 0; }
 .reflection-insight, .reflection-why, .reflection-now, .reflection-next, .together-work { padding: var(--inset); }
 .reflection-why { border-left: 1px solid #ddd5c7; }
+.reflection .guide-jump {
+  align-self: flex-start;
+  background: transparent;
+  color: #354e50;
+  font-weight: 650;
+  padding: 12px 0;
+  margin-top: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .reflection-insight strong, .reflection-evidence strong { color: #804828; }
 .reflection-insight p, .reflection-now p, .reflection-evidence p { line-height: 1.7; }
 .reflection-insight, .reflection-why {
@@ -42,7 +52,7 @@
   padding-bottom: 20px;
 }
 .reflection:not([hidden]) + .affirmation-source { display: none; }
-.strength-story + .respect-lesson { margin-top: auto; }
+
 .strength-story { list-style: none; padding: 0; margin: 10px 0 4px; counter-reset: moment; }
 .strength-story li {
   position: relative;
@@ -74,16 +84,15 @@
 .strength-story li:last-child p { font-weight: 560; color: #2c4547; }
 .reflection-evidence {
   grid-column: 1/-1;
-  padding: 20px var(--inset);
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   border-block: 1px solid #ded5c7;
   background: #f6efe4;
   font-size: 16px;
 }
 .reflection h3 { font-size: 20px; line-height: 1.4; margin: 14px 0 2px; }
-.reflection-evidence h3 { margin-top: 0; }
 .reflection-evidence p { max-width: 82ch; }
 .reflection-evidence a { color: #704122; }
-.reflection-evidence .guide-sources { font-size: 14px; margin: 8px 0 16px; }
 .reflection-evidence .hint { max-width: none; padding-top: 14px; border-top: 1px solid #d9cdbd; }
 .reflection-choice { border-left: 3px solid #a06a44; padding: 0 0 0 16px; margin-block: 18px; }
 .reflection-choice #my-strength { white-space: pre-wrap; margin: 0; font-weight: 580; }
@@ -242,7 +251,6 @@
 @media (max-width: 760px) {
   .reflection, .together { --inset: 24px; grid-template-columns: minmax(0, 1fr); }
   .reflection-why { border-left: none; border-top: 1px solid #ddd5c7; }
-  .strength-story + .respect-lesson { margin-top: 4px; }
   .respect-lesson .lesson-play { flex: 1 1 160px; }
   .lesson-play small { display: block; margin: 4px 0 0; }
   .together-scene { min-height: clamp(270px, 88vw, 410px); }
@@ -251,4 +259,48 @@
   .together-lessons { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .together-work .together-skip { margin-bottom: 14px; }
   .feeling-options span { padding: 10px 12px; font-size: 14px; }
+}
+
+/* Book passages and lecture excerpts keep separate labels and reading order. */
+.reflection-why p { line-height: 1.7; }
+.reflection-why strong { color: #354e50; }
+.reflection .strength-example, .regulation-figure {
+  padding: 16px 18px;
+  margin: 12px 0;
+  background: #f6efe4;
+}
+.strength-example p { margin: 6px 0 0; line-height: 1.55; }
+.strength-example p + p { border-top: 1px solid #ded5c7; padding-top: 8px; }
+.book-page { font-size: 14px; color: #805034; letter-spacing: 0; }
+.regulation-figure { color: #354e50; background: #edf1ec; }
+.regulation-figure svg, .balance-labels { width: 100%; max-width: 320px; margin: 0 auto; display: block; }
+.balance-labels { display: flex; justify-content: space-between; text-align: center; font-size: 14px; line-height: 1.4; }
+.balance-labels b { flex: 0 0 34%; }
+.balance-labels b:first-child { color: #86452a; padding-top: 10px; }
+.balance-labels b span { font-size: 18px; }
+.regulation-figure figcaption { font-size: 13px; margin-top: 10px; text-align: center; }
+.guide-detail { border-top: 1px solid #ded5c7; font-size: 16px; }
+.guide-detail summary { cursor: pointer; font-weight: 620; padding: 13px 0; }
+.guide-detail p { margin: 0 0 14px; }
+.reflection-evidence > div { padding: var(--inset) var(--inset) 10px; min-width: 0; }
+.reflection-evidence > div + div { border-left: 1px solid #ded5c7; }
+.reflection-evidence h3 { margin: 10px 0 22px; font-size: clamp(22px, 2vw, 26px); }
+.reflection-evidence .guide-sources {
+  font-size: 14px; max-width: none; grid-column: 1/-1; display: flex; flex-wrap: wrap;
+  align-items: center; gap: 8px 16px; margin: 0 var(--inset);
+  padding-block: 16px; border-top: 1px solid #ded5c7;
+}
+.reflection-next blockquote { margin: 16px 0 0; color: #ffe5c1; font-size: 20px; line-height: 1.5; font-weight: 620; }
+.reflection-next cite { display: block; margin-top: 8px; font-style: normal; font-weight: 450; font-size: 14px; }
+.reflection-next .respect-lesson { color: #fff6e7; width: 100%; margin-bottom: 18px; }
+.reflection-next .lesson-player { background: #fffcf6; }
+.reflection-next .respect-example { margin-top: 0; }
+@media (max-width: 760px) {
+  .reflection-evidence { grid-template-columns: minmax(0,1fr); }
+  .reflection-evidence > div + div { border-left: none; border-top: 1px solid #ded5c7; }
+  .reflection-why p, .reflection-insight p { font-size: 16px; line-height: 1.65; }
+  .reflection-why .hint { font-size: 14px; }
+  .reflection .strength-example, .regulation-figure { padding: 14px; }
+  .balance-labels b { flex-basis: 40%; }
+  .reflection-evidence .guide-sources { gap: 8px 12px; }
 }
