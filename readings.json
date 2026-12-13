@@ -1,0 +1,148 @@
+{
+  "giddens": {
+    "kind": "강의에서 소개한 책",
+    "heading": "앤서니 기든스가 말한 두 가지 사랑",
+    "intro": "기든스는 사랑의 초점이 ‘운명처럼 만날 단 한 사람’에서 ‘두 사람이 함께 만들어 가는 관계’로 옮겨 가는 과정을 살폈습니다. 『친밀성의 구조변동』 한국어판 109쪽은 confluent love를 ‘합류적 사랑’으로 옮겼습니다. ‘합리적 사랑’은 김주환 교수가 강의에서 쓴 표현입니다.",
+    "details": "원서 3·4장과 김주환 교수의 해석 비교하기",
+    "entries": [
+      {
+        "name": "3장 · 낭만적 사랑(romantic love) · 원서 39–40쪽",
+        "text": "기든스는 서구에서 18세기 말부터 낭만적 사랑이 확산된 시기와 소설이 인기를 얻은 시기가 겹친다는 점에 주목합니다. 누군가와의 만남을 시작으로, 두 사람의 앞날을 한 편의 이야기처럼 그리게 된다는 겁니다.",
+        "citation": "Anthony Giddens (1992). The Transformation of Intimacy: Sexuality, Love, and Eroticism in Modern Societies. Stanford University Press. Ch. 3, Romantic Love and Other Attachments.",
+        "label": "기든스 영문 원서 정보",
+        "url": "https://books.google.com/books/about/The_Transformation_of_Intimacy.html?id=ibsjC8DtgpgC"
+      },
+      {
+        "name": "4장 · 합류적 사랑(confluent love) · 원서 61–62쪽",
+        "text": "두 사람이 한 번 만나면 사랑이 영원히 보장된다는 전제는 사라집니다. 각자 무엇을 바라고 어디에서 상처받는지 드러내고, 상대의 이야기에 귀 기울이며 감정을 대등하게 주고받을 때 친밀감이 자라납니다.",
+        "citation": "앤소니 기든스 지음, 배은경·황정미 옮김. 『현대사회의 성·사랑·에로티시즘: 친밀성의 구조변동』. 새물결, 2판, 2001. 제4장 「사랑, 헌신 그리고 순수한 관계」, 109쪽.",
+        "label": "한국어판 109쪽 발췌",
+        "url": "https://www.yes24.com/Product/Goods/116557"
+      },
+      {
+        "name": "김주환 교수는 이 개념을 어떻게 풀었을까요?",
+        "text": "영화나 드라마에서 본 연애를 내 삶의 기준으로 삼는다는 설명과, 연락을 기다리며 불안해하는 사연은 김 교수가 강의에서 다룬 사례입니다. 두 물줄기가 만나 한 강을 이룬다는 비유도 김 교수가 각자의 자율성을 설명하며 든 예입니다.",
+        "citation": "김주환, 「사랑」 26:51, 37:08, 1:03:20, 1:33:35. 아래 재생 목록에서 이 문답과 관련된 대목을 들을 수 있습니다."
+      }
+    ]
+  },
+  "grant": {
+    "kind": "강의에서 추천한 책",
+    "heading": "다른 사람에게 쓴 시간은 내게 손해일까요?",
+    "intro": "김주환 교수는 남을 돕느라 시간을 낭비하는 것 같다는 사연에 애덤 그랜트의 『기브 앤 테이크』를 추천합니다. 상대를 존중하면서 거리를 두는 방법은 김 교수가 이 사연에 덧붙인 조언입니다.",
+    "details": "책의 주제와 출처 보기",
+    "entries": [
+      {
+        "name": "애덤 그랜트 · 기브 앤 테이크",
+        "text": "그랜트는 일터에서 다른 사람을 돕는 이들이 어떤 경우에는 지치고, 어떤 경우에는 자신도 좋은 성과를 내는지 살펴봅니다. 도움을 주는 방식과 상황에 따라 결과가 달라질 수 있습니다.",
+        "citation": "Adam Grant (2013). Give and Take: A Revolutionary Approach to Success. Viking.",
+        "label": "그랜트의 책 · 출판사 소개",
+        "url": "https://www.penguinrandomhouse.com/books/312425/give-and-take-by-adam-grant/"
+      }
+    ]
+  },
+  "seligman": {
+    "kind": "강의에서 언급한 학자",
+    "heading": "마틴 셀리그만의 긍정심리학과 관계",
+    "intro": "김주환 교수는 부부 사이의 존중을 이야기하며 긍정심리학자 마틴 셀리그만을 언급합니다. 이 대목에서는 특정 저서나 논문을 지목하지 않아, 셀리그만이 관계를 어떻게 설명하는지 확인할 수 있는 글을 별도로 골랐습니다.",
+    "details": "관련 연구의 범위와 출처 보기",
+    "entries": [
+      {
+        "name": "관련 문헌 · 긍정적 관계와 웰빙",
+        "text": "셀리그만은 웰빙을 이루는 다섯 요소를 설명하는 PERMA 모형에 긍정적 관계를 포함합니다. 배우자를 존중하는 힘을 연습으로 기르자는 제안은 김 교수의 강의에서 나옵니다.",
+        "citation": "Martin E. P. Seligman (2018). PERMA and the building blocks of well-being. The Journal of Positive Psychology, 13(4), 333–335.",
+        "label": "셀리그만의 PERMA 논문",
+        "url": "https://doi.org/10.1080/17439760.2018.1437466"
+      }
+    ]
+  },
+  "acceptance": {
+    "kind": "강의에서 소개한 개념과 책",
+    "heading": "‘근본적 수용’에서 받아들인다는 말의 뜻",
+    "intro": "김주환 교수는 변증법적 행동치료(DBT)에서 고통을 견디는 기술의 하나로 근본적 수용을 소개합니다. 이어 같은 표현을 책 제목으로 쓴 명상 지도자 타라 브랙을 소개합니다.",
+    "details": "두 자료에서 말하는 수용 살펴보기",
+    "entries": [
+      {
+        "name": "개념을 확인한 자료 · 마샤 리네한",
+        "text": "리네한은 이미 일어난 일을 있는 그대로 인정하는 것과 그 일이 옳다고 동의하는 것을 구분합니다. 강의에 나온 DBT 개념을 확인할 수 있는 교재입니다.",
+        "citation": "Marsha M. Linehan (2015). DBT Skills Training Handouts and Worksheets, 2nd ed. Guilford Press. Distress Tolerance Handout 11, Radical Acceptance.",
+        "label": "DBT 교재 · 자료 11",
+        "url": "https://www.guilford.com/add/linehan6_old/lin-c-4.pdf?t=1#page=23"
+      },
+      {
+        "name": "강의에서 소개한 책 · 타라 브랙",
+        "text": "타라 브랙은 자신을 부족하다고 여길 때의 수치심과 두려움을 알아차리고 따뜻하게 대하는 연습을 소개합니다.",
+        "citation": "Tara Brach (2003). Radical Acceptance: Embracing Your Life with the Heart of a Buddha. Bantam.",
+        "label": "타라 브랙의 책 소개",
+        "url": "https://www.tarabrach.com/books/radical-acceptance/"
+      }
+    ]
+  },
+  "compassion": {
+    "kind": "강의 사례와 일치하는 연구",
+    "heading": "다시 공부하는 데 얼마나 시간을 썼을까요?",
+    "intro": "김주환 교수가 들려준 단어 시험 사례와 연구 방법이 일치하는 브라이니스와 첸의 실험을 찾아봤습니다. 이 대목에서 김 교수가 논문 제목을 직접 밝히지는 않습니다.",
+    "details": "실험 3의 비교 집단과 결과 보기",
+    "entries": [
+      {
+        "name": "줄리아나 브라이니스와 세리나 첸 · 실험 3",
+        "text": "대학생 86명 중 자기연민을 안내받은 집단은 평균 약 307초, 자존감을 북돋는 격려를 받은 집단은 약 230초, 별도 안내가 없던 집단은 약 203초를 공부했습니다. 자기연민 집단과 별도 안내가 없던 집단 사이에서만 공부 시간의 차이가 통계적으로 유의했습니다. 재시험 점수에서는 유의한 차이가 없었습니다.",
+        "citation": "Juliana G. Breines & Serena Chen (2012). Self-Compassion Increases Self-Improvement Motivation. Personality and Social Psychology Bulletin, 38(9), 1133–1143. Experiment 3.",
+        "label": "자기연민 실험 논문",
+        "url": "https://doi.org/10.1177/0146167212445599"
+      }
+    ]
+  },
+  "coworker": {
+    "kind": "강의에서 소개한 연구",
+    "heading": "동료에게 감사 편지를 직접 들려준 실험",
+    "intro": "김주환 교수는 앤드루 휴버먼이 소개한 직장 동료 연구를 예로 듭니다. 휴버먼이 연결한 호리 연구팀의 논문을 보면, 연구진은 편지를 듣는 사람이 어떤 말을 들었을 때 반응이 달라지는지 살폈습니다.",
+    "details": "연구진이 비교한 두 상황과 출처 보기",
+    "entries": [
+      {
+        "name": "원 논문 · 호리 연구팀",
+        "text": "직장 동료 10쌍이 참여했습니다. 동료가 감사 편지를 읽어 줄 때와 일상적인 이야기를 할 때 듣는 사람의 전전두부 혈류 변화를 비교했습니다. 감사를 표현하는 쪽과 받는 쪽 중 누가 더 큰 효과를 얻는지는 이 실험으로 판단하기 어렵습니다.",
+        "citation": "Hori et al. (2020). Prefrontal activation while listening to a letter of gratitude read aloud by a coworker face-to-face: A NIRS study. PLOS ONE, 15(9), e0238715.",
+        "label": "감사 편지 연구 원문",
+        "url": "https://doi.org/10.1371/journal.pone.0238715"
+      },
+      {
+        "name": "김 교수가 언급한 앤드루 휴버먼의 설명",
+        "text": "휴버먼은 감사의 말을 듣는 경험을 다룬 연구를 소개하면서 일상에서 실천할 수 있는 감사 훈련을 제안했습니다.",
+        "citation": "Andrew Huberman (2021). The Science of Gratitude & How to Build a Gratitude Practice. Huberman Lab.",
+        "label": "휴버먼의 설명과 참고 논문",
+        "url": "https://www.hubermanlab.com/episode/the-science-of-gratitude-and-how-to-build-a-gratitude-practice"
+      }
+    ]
+  },
+  "witness": {
+    "kind": "강의에서 제목을 밝힌 논문",
+    "heading": "다른 사람의 이야기를 내 일처럼 상상할 때",
+    "intro": "김주환 교수는 폭스 연구팀의 논문을 소개하고, 누군가 진심으로 감사하는 모습을 본 사람도 그 마음을 느낄 수 있다고 설명합니다. 이때 다른 사람이 주고받는 감사를 지켜보는 일까지 연결한 부분은 김 교수의 해석입니다.",
+    "details": "실험에서 참가자들이 실제로 한 일 보기",
+    "entries": [
+      {
+        "name": "글렌 폭스 연구팀 · 감사와 뇌 활동",
+        "text": "연구진은 홀로코스트 생존자들이 도움받은 경험을 바탕으로 짧은 이야기를 만들었습니다. 참가자들은 자신이 그 도움을 받았다고 상상하고 얼마나 감사한지 평가했습니다. 연구진은 이때 느낀 감사의 정도와 뇌 활동의 관련성을 살폈습니다.",
+        "citation": "Fox, Kaplan, Damasio & Damasio (2015). Neural correlates of gratitude. Frontiers in Psychology, 6, 1491.",
+        "label": "폭스 연구팀의 논문",
+        "url": "https://doi.org/10.3389/fpsyg.2015.01491"
+      }
+    ]
+  },
+  "gratitude": {
+    "kind": "김주환 교수가 참여한 연구",
+    "heading": "어머니를 떠올리는 감사 명상에서 무엇을 살폈을까요?",
+    "intro": "김주환 교수는 세브란스 연구진과 명상 실험을 설계한 과정을 소개합니다. 연구진은 어머니에 대한 감사를 떠올릴 때와 화가 났던 일을 떠올릴 때 심박수와 뇌의 여러 영역이 함께 활동하는 양상을 살폈습니다.",
+    "details": "참여자와 연구 결과, 논문 정보 보기",
+    "entries": [
+      {
+        "name": "김주환 교수 공동저자 · 2017년 발표",
+        "text": "명상 경험이 없는 건강한 성인 32명이 참여했습니다. 감사 명상 때 평균 심박수가 더 낮았고 뇌 영역 사이의 기능적 연결성도 달랐습니다. 어머니의 목소리만 따로 들려주고 그 효과를 측정한 실험은 아닙니다.",
+        "citation": "Kyeong, S., Kim, J., Kim, D. J., Kim, H. E., & Kim, J.-J. (2017). Effects of gratitude meditation on neural network functional connectivity and brain-heart coupling. Scientific Reports, 7, 5058.",
+        "label": "감사 명상 공동 연구 원문",
+        "url": "https://doi.org/10.1038/s41598-017-05520-9"
+      }
+    ]
+  }
+}

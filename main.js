@@ -6,13 +6,14 @@ import {people,topics,suggest} from './catalog.js';
 import {configured,reflect} from './ai.js';
 import {renderInner,bindInner,innerEntry} from './inner.js';
 import {requestMaterial} from './privacy.js';
-import {renderPractices,bindPractices,practiceEntry,renderQuestionnaireLink} from './practices.js';
+import {renderPractices,bindPractices,practiceEntry,renderQuestionnaireLink,readingLinks} from './practices.js';
 import {clipTime,practiceClips} from './clip-policy.js';
 import {closeClip} from './clip-player.js';
 import {renderAffirmation,bindAffirmation} from './affirmation.js';
 import {renderTogether,bindTogether} from './respect.js';
 import {bindHomeMusic} from './home-music.js';
 import homeTrack from './god-road.mp3';
+import {drawTitle} from './title-drawing.js';
 const view=document.querySelector('main');
 const storage='mureobol-eoreun.notebook.v1';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,6 +30,7 @@ function lectureReferences(record){
  const refs=record.videoId
   ? practiceClips(record).map(c=>({url:c.url,label:c.practice+' · '+clipTime(c.startSeconds)+'–'+clipTime(c.endSeconds)}))
   : record.sources.map(c=>({url:c.url,label:c.lecture+'강 · '+clipTime(c.seconds)}));
+ refs.push(...readingLinks(record));
  return refs.map(c=>'<a href="'+escape(c.url)+'" target="_blank" rel="noreferrer">'+escape(c.label)+' ↗</a>').join(' · ');
 }
 function savedLectureReferences(entry){
@@ -55,7 +57,7 @@ function show(){
    <span class="music-action">재생</span>
   </button>
   <p class="hero-purpose">어디로 가고 있는지 불안하다면,</p>
-  <h1>내면소통으로<br>두려움에서 자유로워지기</h1>
+  ${drawTitle()}
   <a class="btn" href="#prepare">강점 발견 인터뷰 시작하기 →</a>
  </section>`;
  clearHomeMusic=bindHomeMusic($('.hero'));

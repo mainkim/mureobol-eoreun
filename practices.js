@@ -1,4 +1,5 @@
 import records from './practices.json';
+import readings from './readings.json';
 import {openClip,closeClip} from './clip-player.js';
 import {clipTime,practiceClips,matchesPractice} from './clip-policy.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -53,6 +54,32 @@ function clipPlaylist(clips, id) {
   </div>`;
 }
 
+export function readingLinks(record) {
+ const sources = readings[record.reading]?.entries ?? record.research?.sources ?? [];
+ return sources.filter(s=>s.url).map(({url,label,year})=>({url,label: year ? '가트맨 '+year+' · '+label : label}));
+}
+
+function readingNote(record) {
+ const note = readings[record.reading];
+ if (!note) return '';
+ return `<aside class="study-note" aria-label="${esc(note.kind)}">
+  <span class="eyebrow">${esc(note.kind)} · 물어볼어른 해설</span>
+  <h3>${esc(note.heading)}</h3>
+  <p>${esc(note.intro)}</p>
+  <div class="study-links">${readingLinks(record).map(({url,label})=>
+   `<a href="${esc(url)}" target="_blank" rel="noreferrer">${esc(label)} ↗</a>`).join('')}
+  </div>
+  <details class="study-library">
+   <summary>${esc(note.details)}</summary>
+   <ol>${note.entries.map(entry=>`<li>
+    <strong>${esc(entry.name)}</strong>
+    <p>${esc(entry.text)}</p>
+    <cite>${esc(entry.citation)}</cite>
+   </li>`).join('')}</ol>
+  </details>
+ </aside>`;
+}
+
 function researchNote({research, support}) {
  const result = research.sources.find(source => source.year === 2000);
  const link = (href, label) => `<a href="${esc(href)}" target="_blank" rel="noreferrer">${esc(label)} ↗</a>`;
@@ -92,6 +119,7 @@ function card(record, open = false) {
    <p class="eyebrow">${esc(record.category)} · 김주환 교수 강의 요약</p>
    ${record.answer.split('\n\n').map((p,i)=>`<p>${esc(p)}</p>${i===0 && record.research ? researchNote(record)+'<span class="eyebrow">존중 · 김주환 교수 강의 요약</span>' : ''}`).join('')}
    ${record.support && !record.research ? `<a class="source-links" href="${esc(record.support.url)}" target="_blank" rel="noreferrer">${esc(record.support.label)} ↗</a>` : ''}
+   ${readingNote(record)}
    <div class="clip-card">
     ${multiple ? clipPlaylist(clips,record.id) : clipPoster(clips[0],record.id)}
     <div class="clip-mount" data-mount="${record.id}"></div>
@@ -122,7 +150,7 @@ export function renderPractices(selected) {
   <a href="#inner">다른 두 강의 보기 · 소통과 관계 문답 38개</a>
  </div>
  <div class="inner-tools">
-  <label>고민 검색<input type="search" id="practice-search" placeholder="부부, 존중 고백, 답장, 성적표, 감사일기"></label>
+  <label>고민이나 저자 검색<input type="search" id="practice-search" placeholder="부부, 답장, 기든스, 가트맨, 감사일기"></label>
   <label>강의 주제<select id="practice-category"><option value="">여섯 주제 모두</option>${topics.map(topic => `<option>${esc(topic)}</option>`).join('')}</select></label>
  </div>
  <p id="practice-count" role="status">${records.length}개 문답 · 여섯 강의</p>

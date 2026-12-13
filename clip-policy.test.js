@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {clipParameters,clipTime,practiceClips,matchesPractice} from './clip-policy.js';
+import {drawTitle} from './title-drawing.js';
+const readings=JSON.parse(readFileSync(new URL('./readings.json',import.meta.url)));
 const records=JSON.parse(readFileSync(new URL('./practices.json',import.meta.url)));
 const original=JSON.parse(readFileSync(new URL('./inner.json',import.meta.url)));
 const find=id=>records.find(r=>r.id===id);
@@ -19,9 +21,10 @@ test('the earlier 18 and 38 entries remain distinct from the 20 additions',()=>{
   assert.ok(r.answer && r.provenance && r.evidence);
  }
 });
-test('all 41 source intervals point to the correct official outline and video at the stated time',()=>{
+test('all 52 links cover 50 verified intervals on the correct official videos',()=>{
  const all=records.flatMap(practiceClips);
- assert.equal(all.length,41);
+ assert.equal(all.length,52);
+ assert.equal(new Set(all.map(c=>JSON.stringify(clipParameters(c)))).size,50);
  for(const clip of all){
   const {videoId,startSeconds,endSeconds}=clipParameters(clip);
   assert.equal(videoId,videos[clip.practice]);
@@ -70,10 +73,53 @@ test('the relationship anxiety entry links both the actual question and the expl
  const record=find('p22');
  assert.deepEqual(practiceClips(record).map(clipParameters),[
   {videoId:videos.사랑,startSeconds:5615,endSeconds:5657},
+  {videoId:videos.사랑,startSeconds:388,endSeconds:408},
+  {videoId:videos.사랑,startSeconds:1556,endSeconds:1627},
+  {videoId:videos.사랑,startSeconds:2228,endSeconds:2263},
   {videoId:videos.사랑,startSeconds:3713,endSeconds:3823}
  ]);
  assert.match(record.answer,/로맨틱 러브.*집착.*\n\n.*컨플루언트 러브.*합리적 사랑/);
  for(const term of ['연락 불안','로맨틱러브','집착','컨플루언트 러브','합리적 사랑']) assert.ok(matchesPractice(record,term,'사랑'));
+});
+test('Giddens citations keep the Korean translation distinct from lecture terminology',()=>{
+ for (const term of ['기든스','앤소니 기든스','Anthony Giddens','합류적 사랑','confluent love','친밀성의 구조변동']) {
+  const matches=records.filter(r=>matchesPractice(r,term,'사랑'));
+  assert.deepEqual(matches.map(r=>r.id).sort(),['p13','p20','p22']);
+  for (const record of matches) {
+   assert.equal(record.reading,'giddens');
+   assert.match(record.answer,/기든스/);
+   assert.ok(practiceClips(record).some(c=>c.startSeconds<=2228 && c.endSeconds>=2263));
+  }
+ }
+ const book=readings.giddens;
+ assert.match(book.intro,/109쪽.*합류적 사랑.*합리적 사랑.*김주환/);
+ assert.match(book.entries[0].name,/3장.*39–40/);
+ assert.match(book.entries[1].name,/4장.*61–62/);
+ assert.match(book.entries[2].text,/김 교수.*사례/);
+});
+test('reading notes identify the origin and supply bibliography and usable links',()=>{
+ const annotated=records.filter(r=>r.reading);
+ assert.equal(annotated.length,10);
+ for (const r of annotated) {
+  const note=readings[r.reading];
+  assert.ok(note.kind && note.intro && note.entries.some(s=>s.url));
+  for(const source of note.entries) {
+   assert.ok(source.name && source.text && source.citation);
+   if(source.url)assert.ok(source.label && new URL(source.url).protocol==='https:');
+  }
+  if(r.sources.length>1)assert.ok(practiceClips(r).every(c=>c.evidence));
+ }
+ assert.match(readings.compassion.kind,/사례와 일치/);
+ assert.match(readings.seligman.intro,/별도로/);
+ assert.ok(readings.witness.entries[0].url.endsWith('10.3389/fpsyg.2015.01491'));
+});
+test('home title draws strokes in order and exposes the three text lines only once',()=>{
+ const html=drawTitle();
+ assert.ok(html.includes('<span>내면소통으로<br>두려움에서<br>자유로워지기</span>'));
+ assert.ok(html.includes('<svg aria-hidden="true"'));
+ assert.equal(html.match(/--ink-at:/g).length,17);
+ const times=[...html.matchAll(/--draw-at:(\d+)ms/g)].map(m=>Number(m[1]));
+ assert.ok(times.length>60 && times.every((t,i)=>!i || t>times[i-1]));
 });
 test('YouTube requests include an absolute end time and reject incomplete ranges',()=>{
  const first=find('p1');

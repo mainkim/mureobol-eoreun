@@ -126,8 +126,8 @@
     "id": "p20",
     "category": "사랑",
     "question": "결혼하고 나니 같이 있으면 편한데 예전처럼 설레지는 않아요. 사랑이 식은 걸까요?",
-    "answer": "김주환 교수는 사이좋게 지내는 부부가 서로에게 느끼는 편안함을 집에 돌아와 소파에 앉아 쉴 때의 느낌에 빗댑니다. 드라마처럼 처음의 열정이 계속돼야 한다고 기대하면, 함께 있을 때 마음 놓고 쉴 수 있다는 걸 놓치기 쉽습니다.",
-    "keywords": "결혼|배우자|권태기|설렘|편안함|부부|사랑이 식다|남편|아내",
+    "answer": "김주환 교수는 사이좋은 부부가 서로에게 느끼는 편안함을 집에 돌아와 소파에 앉아 쉴 때의 느낌에 빗댑니다. 드라마처럼 처음의 설렘이 계속돼야 한다고 기대하다 보면, 둘이 있을 때 마음 놓고 쉴 수 있다는 걸 놓치기 쉽다는 겁니다.\n\n김 교수는 서로에게 편안한 사람이 되도록 노력해 보라고 권하면서, 앤서니 기든스가 말한 ‘컨플루언트 러브’를 소개합니다.",
+    "keywords": "결혼|배우자|권태기|설렘|편안함|부부|사랑이 식다|남편|아내|앤서니 기든스|앤소니 기든스|Anthony Giddens|The Transformation of Intimacy|친밀성의 구조변동|로맨틱 러브|낭만적 사랑|romantic love|컨플루언트 러브|합류적 사랑|합리적 사랑|confluent love|환상",
     "reflection": "최근에 배우자와 함께 있어서 마음이 놓였던 순간은 언제였나요?",
     "practice": "사랑",
     "videoId": "vNqK0GhTP6s",
@@ -149,9 +149,30 @@
     "sources": [
       {
         "url": "https://www.youtube.com/watch?v=vNqK0GhTP6s&t=2100s"
+      },
+      {
+        "practice": "사랑",
+        "videoId": "vNqK0GhTP6s",
+        "lectureTitle": "사랑 - 연애하면 불행하고, 사랑해야 행복하다",
+        "evidence": "부부의 편안함과 기든스의 컨플루언트 러브",
+        "startSeconds": 2194,
+        "endSeconds": 2263,
+        "startLabel": "36:34",
+        "endLabel": "37:43",
+        "citation": "사랑 - 연애하면 불행하고, 사랑해야 행복하다 · 36:34–37:43",
+        "url": "https://www.youtube.com/watch?v=vNqK0GhTP6s&t=2194s",
+        "outlineUrl": "https://inzeum.com/lectures/vNqK0GhTP6s",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[36:34] 그러나 그게",
+          "endCue": "[37:41] 조금 설명해 드리도록 하겠습니다",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
       }
     ],
-    "provenance": "김주환 교수 강의를 바탕으로 물어볼어른이 재구성한 문답입니다."
+    "provenance": "김주환 교수 강의를 바탕으로 물어볼어른이 재구성한 문답입니다.",
+    "reading": "giddens"
   },
   {
     "id": "p21",
@@ -188,9 +209,9 @@
     "id": "p22",
     "category": "사랑",
     "question": "애인한테 답장이 조금만 늦게 와도 불안해요.",
-    "answer": "김주환 교수는 ‘로맨틱 러브’에 대한 환상이 어디서 오는지 짚습니다. 영화나 드라마를 보면서 우리도 모르게 연애란 이래야 한다고 믿게 된다는 겁니다. 김 교수는 연인과 연락이 닿지 않으면 몹시 불안하다는 사연을 로맨틱 러브에 흔히 따르는 집착의 한 예로 듭니다.\n\n김 교수가 권하는 사랑은 ‘컨플루언트 러브’입니다. 강의에서는 이를 ‘합리적 사랑’이라고 부릅니다. 혼자서도 행복한 두 사람이 각자의 삶을 지키면서 서로에게 힘이 되고, 함께 있을 때 더 행복해지는 관계입니다.",
-    "keywords": "애인|연인|연애|연락|불안|답장|카톡|문자|집착|남자친구|여자친구|로맨틱 러브|낭만적 사랑|컨플루언트 러브|합리적 사랑|연락 불안",
-    "reflection": "답장을 기다릴 때 어떤 생각이 나를 불안하게 하나요? 혼자 있을 때도 나를 즐겁게 하는 일은 무엇인가요?",
+    "answer": "김주환 교수는 사회학자 앤서니 기든스의 논의를 빌려 ‘로맨틱 러브’에 대한 환상을 짚습니다. 영화나 드라마에서 본 사랑이 내 삶에서도 그대로 펼쳐져야 한다고 믿게 된다는 거예요. 김 교수는 연인과 연락이 닿지 않으면 몹시 불안하다는 사연을 이런 사랑에 따르는 집착의 한 예로 듭니다.\n\n김 교수가 대안으로 소개하는 건 기든스의 ‘컨플루언트 러브’입니다. 김 교수는 이를 ‘합리적 사랑’이라고 풀어 설명합니다. 혼자서도 잘 지내는 두 사람이 각자의 삶을 지키면서 함께 있을 때 더 행복해지는 관계를 두 물줄기가 만나 큰 강을 이루는 모습에 빗댑니다.",
+    "keywords": "애인|연인|연애|연락|불안|답장|카톡|문자|집착|남자친구|여자친구|로맨틱 러브|낭만적 사랑|컨플루언트 러브|합리적 사랑|연락 불안|앤서니 기든스|앤소니 기든스|Anthony Giddens|The Transformation of Intimacy|친밀성의 구조변동|romantic love|합류적 사랑|confluent love|환상",
+    "reflection": "답장이 늦어질 때, 연인이라면 당연히 이렇게 해야 한다고 기대하는 게 있나요? 그 기대는 어디에서 왔을까요?",
     "practice": "사랑",
     "videoId": "vNqK0GhTP6s",
     "lectureTitle": "사랑 - 연애하면 불행하고, 사랑해야 행복하다",
@@ -216,6 +237,66 @@
         "practice": "사랑",
         "videoId": "vNqK0GhTP6s",
         "lectureTitle": "사랑 - 연애하면 불행하고, 사랑해야 행복하다",
+        "evidence": "김주환 교수가 소개한 앤서니 기든스의 책",
+        "startSeconds": 388,
+        "endSeconds": 408,
+        "startLabel": "6:28",
+        "endLabel": "6:48",
+        "citation": "사랑 - 연애하면 불행하고, 사랑해야 행복하다 · 6:28–6:48",
+        "url": "https://www.youtube.com/watch?v=vNqK0GhTP6s&t=388s",
+        "outlineUrl": "https://inzeum.com/lectures/vNqK0GhTP6s",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[6:28] 이거 누가 쓴 거냐",
+          "endCue": "[6:44] 정말 대가죠 사회학의 대가예요 이분은",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
+      },
+      {
+        "practice": "사랑",
+        "videoId": "vNqK0GhTP6s",
+        "lectureTitle": "사랑 - 연애하면 불행하고, 사랑해야 행복하다",
+        "evidence": "영화 속 사랑을 내 삶의 기준으로 삼는 이유",
+        "startSeconds": 1556,
+        "endSeconds": 1627,
+        "startLabel": "25:56",
+        "endLabel": "27:07",
+        "citation": "사랑 - 연애하면 불행하고, 사랑해야 행복하다 · 25:56–27:07",
+        "url": "https://www.youtube.com/watch?v=vNqK0GhTP6s&t=1556s",
+        "outlineUrl": "https://inzeum.com/lectures/vNqK0GhTP6s",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[25:56] 뭐 도깨비 나오고 외계인 나오고",
+          "endCue": "[27:03] 착각을 해요",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
+      },
+      {
+        "practice": "사랑",
+        "videoId": "vNqK0GhTP6s",
+        "lectureTitle": "사랑 - 연애하면 불행하고, 사랑해야 행복하다",
+        "evidence": "기든스의 컨플루언트 러브와 김 교수의 풀이",
+        "startSeconds": 2228,
+        "endSeconds": 2263,
+        "startLabel": "37:08",
+        "endLabel": "37:43",
+        "citation": "사랑 - 연애하면 불행하고, 사랑해야 행복하다 · 37:08–37:43",
+        "url": "https://www.youtube.com/watch?v=vNqK0GhTP6s&t=2228s",
+        "outlineUrl": "https://inzeum.com/lectures/vNqK0GhTP6s",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[37:08] 앤소닉이든스는",
+          "endCue": "[37:41] 조금 설명해 드리도록 하겠습니다",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
+      },
+      {
+        "practice": "사랑",
+        "videoId": "vNqK0GhTP6s",
+        "lectureTitle": "사랑 - 연애하면 불행하고, 사랑해야 행복하다",
         "evidence": "각자의 삶을 지키며 함께하는 컨플루언트 러브",
         "startSeconds": 3713,
         "endSeconds": 3823,
@@ -233,7 +314,8 @@
         }
       }
     ],
-    "provenance": "김주환 교수 강의를 바탕으로 물어볼어른이 재구성한 문답입니다."
+    "provenance": "김주환 교수 강의를 바탕으로 물어볼어른이 재구성한 문답입니다.",
+    "reading": "giddens"
   },
   {
     "id": "p23",
@@ -399,31 +481,32 @@
     "category": "감사",
     "question": "일이 몰렸을 때 동료가 정말 많이 도와줬어요. 고맙다는 한마디로는 부족한데 어떻게 전할까요?",
     "answer": "김주환 교수는 직장에서 동료에게 감사 편지를 직접 읽어 주는 장면을 예로 듭니다. 언제 어떤 일로 도움을 받았는지, 그때 무엇이 고마웠는지 기억나는 일을 하나씩 짚어 상대에게 들려주는 겁니다.",
-    "keywords": "감사|직장|팀원|동료|도움|고맙다는 말|감사 편지",
+    "keywords": "감사|직장|팀원|동료|도움|고맙다는 말|감사 편지|휴버먼|후버만|Huberman|Hori|10.1371/journal.pone.0238715",
     "reflection": "동료가 도와준 날을 떠올려 보세요. 그날 그 사람이 해 준 일 중 무엇이 가장 고마웠나요?",
     "practice": "감사",
     "videoId": "2VTv6WW8Kn8",
     "lectureTitle": "감사 - 인생을 바꾸는 강력한 감사의 힘",
-    "evidence": "동료에게 구체적으로 전하는 감사",
-    "startSeconds": 1807,
+    "evidence": "휴버먼이 소개한 동료의 감사 편지 연구",
+    "startSeconds": 1790,
     "endSeconds": 1847,
-    "startLabel": "30:07",
+    "startLabel": "29:50",
     "endLabel": "30:47",
-    "citation": "감사 - 인생을 바꾸는 강력한 감사의 힘 · 30:07–30:47",
+    "citation": "감사 - 인생을 바꾸는 강력한 감사의 힘 · 29:50–30:47",
     "outlineUrl": "https://inzeum.com/lectures/2VTv6WW8Kn8",
     "verification": {
       "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
-      "reviewedAt": "2026-12-13",
-      "startCue": "[30:07] 직장 동료들이 같이 일하는 직장",
+      "reviewedAt": "2026-12-14",
+      "startCue": "[29:50] 하는 거고 앤드류 후보만은 또 그런",
       "endCue": "[30:46] 드릴게요",
       "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
     },
     "sources": [
       {
-        "url": "https://www.youtube.com/watch?v=2VTv6WW8Kn8&t=1807s"
+        "url": "https://www.youtube.com/watch?v=2VTv6WW8Kn8&t=1790s"
       }
     ],
-    "provenance": "김주환 교수 강의를 바탕으로 물어볼어른이 재구성한 문답입니다."
+    "provenance": "김주환 교수 강의를 바탕으로 물어볼어른이 재구성한 문답입니다.",
+    "reading": "coworker"
   },
   {
     "id": "p29",
@@ -554,31 +637,52 @@
     "category": "감사",
     "question": "친구가 다른 사람에게 고맙다고 하는데 듣고 있던 제가 다 뭉클했어요.",
     "answer": "김주환 교수는 누군가 나에게 고마움을 전할 때와 다른 두 사람이 감사를 주고받는 모습을 지켜볼 때를 함께 이야기합니다. 그 말이 누구를 향했느냐보다 그 안에 진심으로 고마워하는 마음이 있느냐가 중요하다고 설명합니다.",
-    "keywords": "감사|친구|고마움|지켜보다|뭉클함|진심",
+    "keywords": "감사|친구|고마움|지켜보다|뭉클함|진심|Fox|폭스|Neural correlates of gratitude|홀로코스트|10.3389/fpsyg.2015.01491",
     "reflection": "그때 들은 말이나 보았던 표정 중 무엇이 마음에 남았나요?",
     "practice": "감사",
     "videoId": "2VTv6WW8Kn8",
     "lectureTitle": "감사 - 인생을 바꾸는 강력한 감사의 힘",
-    "evidence": "다른 이의 감사를 지켜보는 경험",
-    "startSeconds": 4578,
+    "evidence": "다른 사람이 감사를 전할 때 나도 느끼는 마음",
+    "startSeconds": 4550,
     "endSeconds": 4604,
-    "startLabel": "1:16:18",
+    "startLabel": "1:15:50",
     "endLabel": "1:16:44",
-    "citation": "감사 - 인생을 바꾸는 강력한 감사의 힘 · 1:16:18–1:16:44",
+    "citation": "감사 - 인생을 바꾸는 강력한 감사의 힘 · 1:15:50–1:16:44",
     "outlineUrl": "https://inzeum.com/lectures/2VTv6WW8Kn8",
     "verification": {
       "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
-      "reviewedAt": "2026-12-13",
-      "startCue": "[1:16:18] 어떤 동료가 누가 나한테 감사해도 내",
+      "reviewedAt": "2026-12-14",
+      "startCue": "[1:15:50] 이 감사하기와 감사 받기 이게 더",
       "endCue": "[1:16:42] 진짜로",
       "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
     },
     "sources": [
       {
-        "url": "https://www.youtube.com/watch?v=2VTv6WW8Kn8&t=4578s"
+        "url": "https://www.youtube.com/watch?v=2VTv6WW8Kn8&t=4550s"
+      },
+      {
+        "practice": "감사",
+        "videoId": "2VTv6WW8Kn8",
+        "lectureTitle": "감사 - 인생을 바꾸는 강력한 감사의 힘",
+        "evidence": "감사 연구의 논문 제목과 생존자들의 이야기",
+        "startSeconds": 1567,
+        "endSeconds": 1674,
+        "startLabel": "26:07",
+        "endLabel": "27:54",
+        "citation": "감사 - 인생을 바꾸는 강력한 감사의 힘 · 26:07–27:54",
+        "url": "https://www.youtube.com/watch?v=2VTv6WW8Kn8&t=1567s",
+        "outlineUrl": "https://inzeum.com/lectures/2VTv6WW8Kn8",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[26:07] 논문입니다이 논문",
+          "endCue": "[27:51] 활성화된 거고이 논문의 해석에 따르면",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
       }
     ],
-    "provenance": "김주환 교수 강의를 바탕으로 물어볼어른이 재구성한 문답입니다."
+    "provenance": "김주환 교수 강의를 바탕으로 물어볼어른이 재구성한 문답입니다.",
+    "reading": "witness"
   },
   {
     "id": "p34",
@@ -709,23 +813,23 @@
     "category": "감사",
     "question": "힘든 날이면 어릴 때 엄마가 다정하게 불러 주던 목소리가 생각나요.",
     "answer": "김주환 교수는 어린 시절의 내 모습과 그때 나를 예뻐해 주던 어머니를 함께 떠올리는 감사 명상을 소개합니다. 그 시절 어머니에게서 들었던 따뜻한 말을 이제는 내가 나에게 들려줄 수 있다는 이야기입니다.",
-    "keywords": "감사|엄마|어머니|어린 시절|기억|다정함|감사 명상",
+    "keywords": "감사|엄마|어머니|어린 시절|기억|다정함|감사 명상|Kyeong|김주환|심박수|기능적 연결성|뇌 연구|10.1038/s41598-017-05520-9",
     "reflection": "어릴 때 들었던 말 중에 오늘의 나에게 다시 들려주고 싶은 말은 무엇인가요?",
     "practice": "감사",
     "videoId": "2VTv6WW8Kn8",
     "lectureTitle": "감사 - 인생을 바꾸는 강력한 감사의 힘",
-    "evidence": "어린 시절의 다정함을 떠올리기",
+    "evidence": "어린 시절을 떠올리는 명상과 김 교수가 참여한 연구",
     "startSeconds": 5409,
-    "endSeconds": 5472,
+    "endSeconds": 5512,
     "startLabel": "1:30:09",
-    "endLabel": "1:31:12",
-    "citation": "감사 - 인생을 바꾸는 강력한 감사의 힘 · 1:30:09–1:31:12",
+    "endLabel": "1:31:52",
+    "citation": "감사 - 인생을 바꾸는 강력한 감사의 힘 · 1:30:09–1:31:52",
     "outlineUrl": "https://inzeum.com/lectures/2VTv6WW8Kn8",
     "verification": {
       "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
-      "reviewedAt": "2026-12-13",
+      "reviewedAt": "2026-12-14",
       "startCue": "[1:30:09] 자아가치감을 살리는 길이 뭐예요",
-      "endCue": "[1:31:11] 수도 있고",
+      "endCue": "[1:31:51] 한 거예요",
       "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
     },
     "sources": [
@@ -733,7 +837,8 @@
         "url": "https://www.youtube.com/watch?v=2VTv6WW8Kn8&t=5409s"
       }
     ],
-    "provenance": "김주환 교수 강의를 바탕으로 물어볼어른이 재구성한 문답입니다."
+    "provenance": "김주환 교수 강의를 바탕으로 물어볼어른이 재구성한 문답입니다.",
+    "reading": "gratitude"
   },
   {
     "id": "p1",
@@ -888,7 +993,7 @@
     "lectureTitle": "수용 - 무슨 일이 일어나든",
     "question": "이미 지난 일인데, 자꾸 생각나서 더 힘들어요.",
     "answer": "김주환 교수는 사건 자체에서 오는 아픔과 이미 일어난 일에 마음으로 저항하면서 더해지는 괴로움을 구분합니다. 수용해도 아픔은 남을 수 있다고 설명합니다. 아픔을 인정한 상태에서 그 아픔을 덜 수 있는 방법도 찾을 수 있다고 말합니다.",
-    "keywords": "수용|아픔|고통|저항|힘든|지난 일|생각나",
+    "keywords": "수용|아픔|고통|저항|힘든|지난 일|생각나|타라 브랙|타라 브라흐|Tara Brach|DBT|Marsha Linehan|마샤 리네한|근본적 수용|radical acceptance",
     "startSeconds": 1435,
     "endSeconds": 1528,
     "startLabel": "23:55",
@@ -897,6 +1002,46 @@
     "sources": [
       {
         "url": "https://www.youtube.com/watch?v=ZCty0wvogDo&t=1435s"
+      },
+      {
+        "practice": "수용",
+        "videoId": "ZCty0wvogDo",
+        "lectureTitle": "수용 - 무슨 일이 일어나든",
+        "evidence": "변증법적 행동치료에서 말하는 근본적 수용",
+        "startSeconds": 1375,
+        "endSeconds": 1428,
+        "startLabel": "22:55",
+        "endLabel": "23:48",
+        "citation": "수용 - 무슨 일이 일어나든 · 22:55–23:48",
+        "url": "https://www.youtube.com/watch?v=ZCty0wvogDo&t=1375s",
+        "outlineUrl": "https://inzeum.com/lectures/ZCty0wvogDo",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[22:55] 그중에서도 정말 중요한게요",
+          "endCue": "[23:47] acceptance스라는 거예요.",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
+      },
+      {
+        "practice": "수용",
+        "videoId": "ZCty0wvogDo",
+        "lectureTitle": "수용 - 무슨 일이 일어나든",
+        "evidence": "타라 브랙과 근본적 수용을 소개하는 대목",
+        "startSeconds": 1530,
+        "endSeconds": 1574,
+        "startLabel": "25:30",
+        "endLabel": "26:14",
+        "citation": "수용 - 무슨 일이 일어나든 · 25:30–26:14",
+        "url": "https://www.youtube.com/watch?v=ZCty0wvogDo&t=1530s",
+        "outlineUrl": "https://inzeum.com/lectures/ZCty0wvogDo",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[25:30] 자, 어, 그런 핵심 아이디어 갖고",
+          "endCue": "[26:10] 아주 마음이 차분해지고 좋습니다. 그",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
       }
     ],
     "outlineUrl": "https://inzeum.com/lectures/ZCty0wvogDo",
@@ -907,7 +1052,9 @@
       "startCue": "[23:55] 우리가 인생을 살다 보면",
       "endCue": "[25:27] 아이디어가 됩니다.",
       "audioReview": "별도 음원 추출·재배포 없음; 자동자막에는 인식 오류가 있을 수 있음"
-    }
+    },
+    "reading": "acceptance",
+    "evidence": "아픔과 저항이 더하는 괴로움"
   },
   {
     "id": "p7",
@@ -1032,8 +1179,8 @@
     "videoId": "ENm40KZM1_g",
     "lectureTitle": "연민 - 친절하고 따뜻해야 마음근력이 강해진다",
     "question": "시험을 망쳤어요. 스스로에게 괜찮다고 하면 또 느슨해질까 봐 걱정돼요.",
-    "answer": "강의에서는 어려운 시험을 치른 뒤 자기연민을 연습한 참가자들이 자신감을 북돋우는 격려를 받은 참가자들보다 다음 시험을 더 열심히 준비한 실험을 소개합니다. 실패한 자신을 다정하게 대하는 태도가 다시 시도할 동기로 이어질 수 있다는 설명입니다.",
-    "keywords": "연민|시험|실패|자책|느슨|나태|게으|동기|노력",
+    "answer": "김주환 교수는 어려운 단어 시험을 치른 학생들이 다음 시험을 어떻게 준비했는지 살펴본 실험을 소개합니다. 실패한 자신을 다정하게 대하도록 안내받은 학생들이 다음 시험을 준비하는 데 평균적으로 더 긴 시간을 썼습니다. 자신에게 너그러워지는 일이 다시 도전할 힘이 될 수 있다는 설명입니다.",
+    "keywords": "연민|시험|실패|자책|느슨|나태|게으|동기|노력|자기연민|자기자비|Breines|Chen|재시험|10.1177/0146167212445599",
     "startSeconds": 2283,
     "endSeconds": 2386,
     "startLabel": "38:03",
@@ -1052,7 +1199,8 @@
       "startCue": "[38:03] 과연 셀프 컴패션하면 동기부여가",
       "endCue": "[39:44] 스트레스 없는 상태에서 더 돼요",
       "audioReview": "별도 음원 추출·재배포 없음; 자동자막에는 인식 오류가 있을 수 있음"
-    }
+    },
+    "reading": "compassion"
   },
   {
     "id": "p12",
@@ -1090,27 +1238,70 @@
     "videoId": "vNqK0GhTP6s",
     "lectureTitle": "사랑 - 연애하면 불행하고, 사랑해야 행복하다",
     "question": "그 사람 없이는 못 살 것 같아요.",
-    "answer": "교수는 각자 자기 삶을 꾸려 갈 수 있는 두 사람이 만나 함께할 때 더 행복해지는 관계를 이야기합니다. 서로의 자율성을 지키면서 상대의 삶에 보탬이 되는 모습입니다.",
-    "keywords": "사랑|의존|연애|혼자|외로|이별|자율|못 살",
-    "startSeconds": 3713,
-    "endSeconds": 3798,
-    "startLabel": "1:01:53",
-    "endLabel": "1:03:18",
-    "citation": "사랑 - 연애하면 불행하고, 사랑해야 행복하다 · 1:01:53–1:03:18",
+    "answer": "김주환 교수는 그 사람이 없으면 못 산다는 말을 왜 사랑 고백으로 여기는지 묻습니다. 내 행복이 전적으로 상대에게 달렸다고 느끼면, 상대가 내 뜻대로 해 줘야 한다는 요구로 이어지기 쉽다는 겁니다.\n\n김 교수는 두 물줄기가 만나 큰 강을 이루는 모습으로 앤서니 기든스의 ‘컨플루언트 러브’를 설명합니다. 혼자서도 잘 지내는 두 사람이 각자 자기 삶을 꾸려 가면서 서로에게 힘이 되는 관계입니다.",
+    "keywords": "사랑|의존|연애|혼자|외로|이별|자율|못 살|앤서니 기든스|앤소니 기든스|Anthony Giddens|The Transformation of Intimacy|친밀성의 구조변동|로맨틱 러브|낭만적 사랑|romantic love|컨플루언트 러브|합류적 사랑|합리적 사랑|confluent love|환상",
+    "startSeconds": 3610,
+    "endSeconds": 3672,
+    "startLabel": "1:00:10",
+    "endLabel": "1:01:12",
+    "citation": "사랑 - 연애하면 불행하고, 사랑해야 행복하다 · 1:00:10–1:01:12",
     "sources": [
       {
-        "url": "https://www.youtube.com/watch?v=vNqK0GhTP6s&t=3713s"
+        "url": "https://www.youtube.com/watch?v=vNqK0GhTP6s&t=3610s"
+      },
+      {
+        "practice": "사랑",
+        "videoId": "vNqK0GhTP6s",
+        "lectureTitle": "사랑 - 연애하면 불행하고, 사랑해야 행복하다",
+        "evidence": "두 물줄기에 빗댄 컨플루언트 러브",
+        "startSeconds": 3713,
+        "endSeconds": 3823,
+        "startLabel": "1:01:53",
+        "endLabel": "1:03:43",
+        "citation": "사랑 - 연애하면 불행하고, 사랑해야 행복하다 · 1:01:53–1:03:43",
+        "url": "https://www.youtube.com/watch?v=vNqK0GhTP6s&t=3713s",
+        "outlineUrl": "https://inzeum.com/lectures/vNqK0GhTP6s",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[1:01:53] 그러면 어떻게 해야 돼요 사랑할 수",
+          "endCue": "[1:03:40] 원료는 사라지지 않는 그런 거예요",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
+      },
+      {
+        "practice": "사랑",
+        "videoId": "vNqK0GhTP6s",
+        "lectureTitle": "사랑 - 연애하면 불행하고, 사랑해야 행복하다",
+        "evidence": "기든스의 개념을 소개하는 대목",
+        "startSeconds": 2228,
+        "endSeconds": 2263,
+        "startLabel": "37:08",
+        "endLabel": "37:43",
+        "citation": "사랑 - 연애하면 불행하고, 사랑해야 행복하다 · 37:08–37:43",
+        "url": "https://www.youtube.com/watch?v=vNqK0GhTP6s&t=2228s",
+        "outlineUrl": "https://inzeum.com/lectures/vNqK0GhTP6s",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[37:08] 앤소닉이든스는",
+          "endCue": "[37:41] 조금 설명해 드리도록 하겠습니다",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
       }
     ],
     "outlineUrl": "https://inzeum.com/lectures/vNqK0GhTP6s",
     "provenance": "김주환 교수 강의의 재서술 · 직접 상담 답변이 아닙니다.",
     "verification": {
-      "method": "공식 강의 목차·한국어 자동자막 대조",
-      "reviewedAt": "2026-12-07",
-      "startCue": "[1:01:53] 그러면 어떻게 해야 돼요 사랑할 수",
-      "endCue": "[1:03:16] 서로 상대방에게 도움이 되는 거가",
-      "audioReview": "별도 음원 추출·재배포 없음; 자동자막에는 인식 오류가 있을 수 있음"
-    }
+      "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+      "reviewedAt": "2026-12-14",
+      "startCue": "[1:00:10] 그 다음에 또 이로맨틱 러브가 가르쳐",
+      "endCue": "[1:01:10] 넌 내 말 들어야 돼",
+      "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+    },
+    "reading": "giddens",
+    "reflection": "함께할 때의 기쁨과 별개로, 혼자 있을 때 내가 누리는 즐거움은 무엇인가요?",
+    "evidence": "상대가 없으면 못 산다는 고백에 담긴 기대"
   },
   {
     "id": "p14",
@@ -1148,8 +1339,8 @@
     "videoId": "vNqK0GhTP6s",
     "lectureTitle": "사랑 - 연애하면 불행하고, 사랑해야 행복하다",
     "question": "좋아하는 사람인데, 만나고 오면 늘 지쳐요.",
-    "answer": "질의응답에서 교수는 자신의 시간과 자신을 아끼기 위해 거리를 둘 수 있다고 이야기합니다. 때로는 적절한 거리를 두는 것도 상대를 아끼는 방식이 될 수 있다고 설명합니다.",
-    "keywords": "사랑|거리|관계|무례|갈등|지쳐|희생",
+    "answer": "김주환 교수는 내 시간과 나 자신을 아끼기 위해 거리를 두는 것도 상대를 아끼는 한 방법이 될 수 있다고 말합니다. 상대를 바꾸려고 애쓰기 전에 어떤 행동이 나를 힘들게 하는지, 그 사람에게서 여전히 존중할 만한 점은 무엇인지 돌아보라고 권합니다.",
+    "keywords": "사랑|거리|관계|무례|갈등|지쳐|희생|애덤 그랜트|아담 그랜트|기브 앤 테이크|Adam Grant|give and take",
     "startSeconds": 4545,
     "endSeconds": 4619,
     "startLabel": "1:15:45",
@@ -1158,6 +1349,26 @@
     "sources": [
       {
         "url": "https://www.youtube.com/watch?v=vNqK0GhTP6s&t=4545s"
+      },
+      {
+        "practice": "사랑",
+        "videoId": "vNqK0GhTP6s",
+        "lectureTitle": "사랑 - 연애하면 불행하고, 사랑해야 행복하다",
+        "evidence": "남에게 쓴 시간이 아깝게 느껴질 때 김 교수가 추천한 책",
+        "startSeconds": 4621,
+        "endSeconds": 4656,
+        "startLabel": "1:17:01",
+        "endLabel": "1:17:36",
+        "citation": "사랑 - 연애하면 불행하고, 사랑해야 행복하다 · 1:17:01–1:17:36",
+        "url": "https://www.youtube.com/watch?v=vNqK0GhTP6s&t=4621s",
+        "outlineUrl": "https://inzeum.com/lectures/vNqK0GhTP6s",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[1:17:01] 퍼주는게 나를 희생한다고 하지만",
+          "endCue": "[1:17:33] 드리도록 하겠습니다",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
       }
     ],
     "outlineUrl": "https://inzeum.com/lectures/vNqK0GhTP6s",
@@ -1168,7 +1379,9 @@
       "startCue": "[1:15:45] 자신과 시간을 아끼기 위해서 거리",
       "endCue": "[1:16:58] 노력하면 됩니다 그리고",
       "audioReview": "별도 음원 추출·재배포 없음; 자동자막에는 인식 오류가 있을 수 있음"
-    }
+    },
+    "reading": "grant",
+    "evidence": "거리를 두면서도 상대를 존중하는 방법"
   },
   {
     "id": "p16",
@@ -1178,7 +1391,7 @@
     "lectureTitle": "존중 - 모든 마음근력의 근원",
     "question": "배우자와 오래 살다 보니 존중하는 마음이 예전 같지 않아요.",
     "answer": "배우자를 어떻게 존중할 수 있는지 이야기하면서 교수는 존중을 연습으로 기를 수 있는 능력으로 설명합니다. 상대에게 멋진 점이 보여야만 존중할 수 있다고 생각하기 쉽지만, 존중하는 힘은 스스로 기를 수 있다는 관점입니다.",
-    "keywords": "존중|배우자|부부|오래|습관|연습|가족",
+    "keywords": "존중|배우자|부부|오래|습관|연습|가족|마틴 셀리그만|긍정심리학|PERMA|Martin Seligman",
     "startSeconds": 631,
     "endSeconds": 682,
     "startLabel": "10:31",
@@ -1187,6 +1400,26 @@
     "sources": [
       {
         "url": "https://www.youtube.com/watch?v=kLizfh-5vuE&t=631s"
+      },
+      {
+        "practice": "존중",
+        "videoId": "kLizfh-5vuE",
+        "lectureTitle": "존중 - 모든 마음근력의 근원",
+        "evidence": "배우자 간의 존중을 말하며 셀리그만을 언급한 대목",
+        "startSeconds": 601,
+        "endSeconds": 628,
+        "startLabel": "10:01",
+        "endLabel": "10:28",
+        "citation": "존중 - 모든 마음근력의 근원 · 10:01–10:28",
+        "url": "https://www.youtube.com/watch?v=kLizfh-5vuE&t=601s",
+        "outlineUrl": "https://inzeum.com/lectures/kLizfh-5vuE",
+        "verification": {
+          "method": "내면소통연구소 공식 강의 목차 및 원본 영상 한국어 자동자막 대조",
+          "reviewedAt": "2026-12-14",
+          "startCue": "[10:01] 진짜. 그럼 뭐가 중요할까?",
+          "endCue": "[10:25] 사람이 얘기했어요. 그래서 어 뭐를",
+          "audioReview": "한국어 자동자막 기준. 별도 음원 추출이나 재배포 없음."
+        }
       }
     ],
     "outlineUrl": "https://inzeum.com/lectures/kLizfh-5vuE",
@@ -1197,7 +1430,9 @@
       "startCue": "[10:31] 그런 배우자 존중을 어떻게 하지?",
       "endCue": "[11:21] 팔림 세지는 거랑 비슷해요. 만약에",
       "audioReview": "별도 음원 추출·재배포 없음; 자동자막에는 인식 오류가 있을 수 있음"
-    }
+    },
+    "reading": "seligman",
+    "evidence": "배우자를 존중하는 힘을 기르는 연습"
   },
   {
     "id": "p17",
