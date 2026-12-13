@@ -174,3 +174,75 @@
   .lecture-page .provenance { padding: 18px; }
   .lecture-page .lecture-sheet h3 { font-size: 25px; }
 }
+
+.practice-feature {
+  display: grid;
+  gap: 6px;
+  background: #fffcf6;
+  border-bottom: 1px solid #b5a99b;
+  padding: 21px clamp(18px, 3vw, 42px);
+  color: #2e2730;
+  text-decoration: none;
+  word-break: keep-all;
+}
+.practice-feature strong { font-size: clamp(17px, 1.8vw, 22px); line-height: 1.45; }
+.practice-feature strong span { white-space: nowrap; }
+.practice-feature:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.lecture-page .clip-playlist {
+  padding: clamp(20px, 3.4vw, 40px);
+  background: #252538;
+  --practice-ink: #f5d5a8;
+  --practice-base: #202238;
+  --practice-shade: #202238ce;
+}
+.lecture-page .clip-playlist::before {
+  background-image: linear-gradient(95deg,#201e32 4%,#22213adc 59%,#1623318f),var(--inner-landscape);
+}
+.clip-option {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #ffffff52;
+}
+.lecture-page .clip-option button, .lecture-page .clip-option button:hover {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 0;
+  padding: 16px 0;
+  border-radius: 0;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  line-height: 1.4;
+}
+.lecture-page .clip-option button span { margin: 0; font-size: 17px; }
+.lecture-page .clip-option button .segment-icon {
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: #f8efde;
+  color: #29283b;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+  padding-left: 2px;
+  flex-shrink: 0;
+}
+.clip-option button:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.clip-option small { display: block; margin-top: 5px; font-weight: 500; color: #f5d5a8; letter-spacing: .01em; }
+.clip-option a { font-size: 14px; padding: 12px 0; white-space: nowrap; }
+.practice-reflection { margin: 22px 0 8px; padding-top: 18px; border-top: 1px solid #cec3b6; }
+.lecture-page .practice-reflection p { margin: 4px 0; line-height: 1.55; font-weight: 600; }
+.practice-training { display: inline-block; margin: 12px 0 0 16px; font-size: 15px; }
+@media (max-width: 560px) {
+  .lecture-page .clip-playlist { padding: 18px 13px 6px; }
+  .lecture-page .clip-option button { gap: 9px; }
+  .lecture-page .clip-option button span { font-size: 15px; }
+  .lecture-page .clip-option button .segment-icon { width: 26px; height: 26px; font-size: 10px; }
+  .clip-option small { font-size: 12px; }
+  .clip-option a { font-size: 13px; }
+  .practice-training { display: block; margin: 16px 0 0; }
+}

@@ -1,15 +1,55 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {clipParameters,clipTime} from './clip-policy.js';
+import {clipParameters,clipTime,practiceClips,matchesPractice} from './clip-policy.js';
 const records=JSON.parse(readFileSync(new URL('./practices.json',import.meta.url)));
-test('all six practices have three fixed Q&A and explicitly reviewed source ranges',()=>{
- assert.equal(records.length,18);for(const name of ['감사','수용','용서','연민','사랑','존중'])assert.equal(records.filter(r=>r.practice===name).length,3);
- assert.equal(new Set(records.map(r=>r.id)).size,18);
- for(const r of records){const clip=clipParameters(r);assert.ok(clip.endSeconds-clip.startSeconds>=20);assert.ok(clip.endSeconds-clip.startSeconds<=120);assert.ok(r.answer&&r.question&&r.verification.method.includes('자막'));assert.equal(new URL(r.sources[0].url).searchParams.get('t'),r.startSeconds+'s');assert.equal(new URL(r.outlineUrl).pathname,'/lectures/'+r.videoId)}
+const original=JSON.parse(readFileSync(new URL('./inner.json',import.meta.url)));
+const find=id=>records.find(r=>r.id===id);
+const videos={감사:'2VTv6WW8Kn8',수용:'ZCty0wvogDo',용서:'hw4_kLaHOMg',연민:'ENm40KZM1_g',사랑:'vNqK0GhTP6s',존중:'kLizfh-5vuE'};
+const durations={감사:7081,수용:6138,용서:5737,연민:6506,사랑:5793,존중:7144};
+
+test('the earlier 18 and 38 entries remain distinct from the 20 additions',()=>{
+ assert.equal(records.length,38);
+ assert.equal(new Set([...records,...original].map(r=>r.question)).size,76);
+ for(let i=1;i<=38;i++)assert.ok(find('p'+i));
+ const added=records.filter(r=>Number(r.id.slice(1))>18);
+ for(const topic of Object.keys(videos))assert.ok(added.filter(r=>r.practice===topic).length>=3);
+ for(const r of added){
+  assert.ok(r.reflection.endsWith('?'));
+  assert.ok(r.answer && r.provenance && r.evidence);
+ }
+});
+test('all 40 source intervals point to the correct official outline and video at the stated time',()=>{
+ const all=records.flatMap(practiceClips);
+ assert.equal(all.length,40);
+ for(const clip of all){
+  const {videoId,startSeconds,endSeconds}=clipParameters(clip);
+  assert.equal(videoId,videos[clip.practice]);
+  assert.ok(endSeconds-startSeconds>=20 && endSeconds-startSeconds<=120);
+  assert.ok(endSeconds<=durations[clip.practice]);
+  assert.equal(clip.startLabel,clipTime(startSeconds));
+  assert.equal(clip.endLabel,clipTime(endSeconds));
+  assert.ok(clip.verification.method.includes('자막') && clip.verification.startCue && clip.verification.endCue);
+  assert.equal(clip.url,'https://www.youtube.com/watch?v='+videoId+'&t='+startSeconds+'s');
+  assert.equal(clip.outlineUrl,'https://inzeum.com/lectures/'+videoId);
+ }
+});
+test('both lecture filters find the same marriage question with three independent clips',()=>{
+ const record=find('p19');
+ assert.deepEqual(practiceClips(record).map(clipParameters),[
+  {videoId:videos.사랑,startSeconds:3451,endSeconds:3497},
+  {videoId:videos.존중,startSeconds:6027,endSeconds:6060},
+  {videoId:videos.존중,startSeconds:6124,endSeconds:6155}
+ ]);
+ for(const topic of ['사랑','존중','']){
+  for(const term of ['부부','경멸','존중고백','존중 고백','사랑고백','부부 싸움']) assert.ok(matchesPractice(record,term,topic));
+ }
+ assert.equal(matchesPractice(record,'부부','연민'),false);
+ assert.equal(matchesPractice(find('p1'),'감사','감사'),true);
 });
 test('YouTube requests include an absolute end time and reject incomplete ranges',()=>{
- assert.deepEqual(clipParameters(records[0]),{videoId:'2VTv6WW8Kn8',startSeconds:1236,endSeconds:1276});
- assert.throws(()=>clipParameters({...records[0],endSeconds:null}));assert.throws(()=>clipParameters({...records[0],endSeconds:1}));assert.throws(()=>clipParameters({...records[0],videoId:'invalid'}));
+ const first=find('p1');
+ assert.deepEqual(clipParameters(first),{videoId:'2VTv6WW8Kn8',startSeconds:1236,endSeconds:1276});
+ for (const invalid of [{endSeconds:null},{endSeconds:1},{videoId:'invalid'}])assert.throws(()=>clipParameters({...first,...invalid}));
  assert.equal(clipTime(5980),'1:39:40');assert.equal(clipTime(66),'1:06');
 });

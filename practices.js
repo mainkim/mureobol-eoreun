@@ -1,8 +1,9 @@
 import records from './practices.json';
 import {openClip,closeClip} from './clip-player.js';
-import {clipTime} from './clip-policy.js';
+import {clipTime,practiceClips,matchesPractice} from './clip-policy.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const practiceEntry=id=>records.find(r=>r.id===id);
+export const practiceCount = records.length;
 const cover = `<img class="questionnaire-cover" src="${import.meta.env.BASE_URL}art/inner-communication-cover.png" width="957" height="1388" alt="김주환 지음, 『내면소통』 책 표지">`;
 const title = '내면소통:';
 const subtitleLead = '삶의 변화를 가져오는';
@@ -16,39 +17,68 @@ export function renderQuestionnaireLink() {
    <span class="questionnaire-link-text">
     <strong>${displayTitle}</strong>
     <span>감사·수용·용서·연민·사랑·존중</span>
-    <span class="questionnaire-link-action">살펴보기 →</span>
+    <span class="questionnaire-link-action">김주환 교수 강의로 듣는 고민 ${practiceCount}개 →</span>
    </span>
    ${cover}
   </a>
+  <a class="practice-feature" href="#listen/p19">
+   <span class="eyebrow">김주환 교수 편 · 사랑과 존중</span>
+   <strong>${esc(practiceEntry('p19').question)} <span aria-hidden="true">→</span></strong>
+  </a>
  </section>`;
 }
+function clipPoster(clip, id) {
+ const start = clipTime(clip.startSeconds);
+ const end = clipTime(clip.endSeconds);
+ return `<div class="clip-poster lecture-scene">
+   <p class="clip-poster-topic">${esc(clip.evidence ? clip.lectureTitle : clip.practice)}</p>
+   <p class="clip-poster-title">${esc(clip.evidence || clip.lectureTitle)}</p>
+   <p class="clip-poster-time">${start}–${end} · ${clip.endSeconds - clip.startSeconds}초</p>
+   <button data-play-clip="${id}" aria-label="이 구간 듣기">이 구간 듣기 <span aria-hidden="true">▶</span></button>
+  </div>`;
+}
+
+function clipPlaylist(clips, id) {
+ return `<div class="clip-poster lecture-scene clip-playlist">
+   <p class="clip-poster-topic">김주환 교수의 원본 강의 · 구간을 골라 들어보세요</p>
+   ${clips.map((clip,i)=>`<div class="clip-option">
+     <button type="button" data-play-clip="${id}" data-index="${i}">
+      <span class="segment-icon" aria-hidden="true">▶</span>
+      <span><strong>${esc(clip.evidence)}</strong>
+       <small>${esc(clip.practice)} · ${clipTime(clip.startSeconds)}–${clipTime(clip.endSeconds)}</small>
+      </span>
+     </button>
+     <a href="${esc(clip.url)}" aria-label="${esc(clip.evidence)} 원본 영상" target="_blank" rel="noreferrer">원본 ↗</a>
+    </div>`).join('')}
+  </div>`;
+}
+
 function card(record, open = false) {
- const start = clipTime(record.startSeconds);
- const end = clipTime(record.endSeconds);
+ const clips = practiceClips(record);
+ const multiple = clips.length > 1;
+ const outlines = [...new Map(clips.map(c => [c.videoId,c])).values()];
  return `<details class="qa listening-qa" id="listen-${record.id}" data-practice="${esc(record.practice)}" ${open ? 'open' : ''}>
   <summary>${esc(record.question)}</summary>
   <div class="qa-content">
-   <p class="eyebrow">${esc(record.practice)} · 김주환 교수 강의 요약</p>
-   <p>${esc(record.answer)}</p>
+   <p class="eyebrow">${esc(record.category)} · 김주환 교수 강의 요약</p>
+   ${record.answer.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')}
+   ${record.support ? `<a class="source-links" href="${esc(record.support.url)}" target="_blank" rel="noreferrer">${esc(record.support.label)} ↗</a>` : ''}
    <div class="clip-card">
-    <div class="clip-poster lecture-scene">
-     <p class="clip-poster-topic">${esc(record.practice)}</p>
-     <p class="clip-poster-title">${esc(record.lectureTitle)}</p>
-     <p class="clip-poster-time">${start}–${end} · ${record.endSeconds - record.startSeconds}초</p>
-     <button data-play-clip="${record.id}" aria-label="이 구간 듣기">이 구간 듣기 <span aria-hidden="true">▶</span></button>
-    </div>
+    ${multiple ? clipPlaylist(clips,record.id) : clipPoster(clips[0],record.id)}
     <div class="clip-mount" data-mount="${record.id}"></div>
     <p class="source-links">
-     <a href="${esc(record.sources[0].url)}" target="_blank" rel="noreferrer">원본 영상 · ${start}부터 ↗</a><br>
-     <a href="${esc(record.outlineUrl)}" target="_blank" rel="noreferrer">내면소통연구소 공식 강의 목차 ↗</a>
+     ${multiple ? '내면소통연구소 공식 강의 목차 · ' : `<a href="${esc(clips[0].url)}" target="_blank" rel="noreferrer">원본 영상 · ${clipTime(record.startSeconds)}부터 ↗</a><br>`}
+     ${outlines.map(c=>`<a href="${esc(c.outlineUrl)}" target="_blank" rel="noreferrer">${multiple ? esc(c.practice) : '내면소통연구소 공식 강의 목차'} ↗</a>`).join(' · ')}
     </p>
    </div>
+   ${record.reflection ? `<div class="practice-reflection"><span class="eyebrow">내게 묻는 질문</span><p>${esc(record.reflection)}</p></div>` : ''}
    <button class="quiet" data-inner="${record.id}">내 질문으로 가져가기</button>
+   ${record.id==='p19' ? '<a class="practice-training" href="#together">존중 고백 연습하기 →</a>' : ''}
   </div>
  </details>`;
 }
 export function renderPractices(selected) {
- const topics = [...new Set(records.map(record => record.practice))];
+ const topics = ['감사','수용','용서','연민','사랑','존중'];
  return `<section class="questionnaire-intro lecture-scene">
   <div>
    <div class="eyebrow">김주환의 내면소통</div>
@@ -59,11 +89,11 @@ export function renderPractices(selected) {
   ${cover}
  </section>
  <div class="provenance">
-  <p>고민은 일상에서 쓸 법한 말로 구성하고, 김주환 교수의 강의 내용은 해당 구간의 한국어 자막과 대조해 요약했습니다. 문답을 열면 교수의 발언을 원본 영상에서 들을 수 있습니다.</p>
-  <a href="#inner">소통·관계 38개 문답과 상세 정리</a>
+  <p>물어볼어른이 일상의 고민에 맞춰 질문을 만들고, 김주환 교수의 강의를 한국어 자동자막과 공식 목차에 맞춰 요약했어요. 문답을 열면 교수님의 설명을 원본 영상으로 들을 수 있어요.</p>
+  <a href="#inner">다른 두 강의 보기 · 소통과 관계 문답 38개</a>
  </div>
  <div class="inner-tools">
-  <label>고민 검색<input type="search" id="practice-search" placeholder="예: 자책, 화해, 감사일기, 타인의 평가"></label>
+  <label>고민 검색<input type="search" id="practice-search" placeholder="부부, 존중 고백, 답장, 성적표, 감사일기"></label>
   <label>강의 주제<select id="practice-category"><option value="">여섯 주제 모두</option>${topics.map(topic => `<option>${esc(topic)}</option>`).join('')}</select></label>
  </div>
  <p id="practice-count" role="status">${records.length}개 문답 · 여섯 강의</p>
@@ -77,9 +107,23 @@ export function bindPractices(view, selected){
   input.closest('.inner-tools').scrollIntoView({block:'start'});
   input.focus({preventScroll:true});
  };
- const filter=()=>{closeClip();const term=input.value.trim();const found=records.filter(r=>(!select.value||r.practice===select.value)&&(!term||(r.question+' '+r.answer+' '+r.keywords).includes(term)));list.innerHTML=found.length?found.map(r=>card(r)).join(''):'<p>일치하는 강의 구간이 없습니다. 다른 표현이나 주제로 찾아보세요.</p>';view.querySelector('#practice-count').textContent=found.length+'개 문답'};
- input.oninput=filter;select.onchange=filter;
- view.querySelector('#practice-list').onclick=event=>{const button=event.target.closest('[data-play-clip]');if(!button)return;const record=practiceEntry(button.dataset.playClip);openClip(record,view.querySelector('[data-mount="'+record.id+'"]'))};
- list.addEventListener('toggle',e=>{if(e.target.matches('details')&&!e.target.open&&e.target.querySelector('.clip-mount iframe'))closeClip()},true);
+ const filter=()=>{
+  closeClip();
+  const found=records.filter(r=>matchesPractice(r,input.value,select.value));
+  list.innerHTML=found.length ? found.map(r=>card(r)).join('') : '<p>일치하는 강의 구간이 없습니다. 다른 표현이나 주제로 찾아보세요.</p>';
+  view.querySelector('#practice-count').textContent=found.length+'개 문답';
+ };
+ input.oninput=filter;
+ select.onchange=filter;
+ list.onclick=event=>{
+  const button=event.target.closest('[data-play-clip]');
+  if (!button) return;
+  const record=practiceEntry(button.dataset.playClip);
+  const clip=practiceClips(record)[Number(button.dataset.index || 0)];
+  openClip(clip,button.closest('details').querySelector('.clip-mount'));
+ };
+ list.addEventListener('toggle',e=>{
+  if(e.target.matches('details')&&!e.target.open&&e.target.querySelector('.player-shell'))closeClip();
+ },true);
  if(practiceEntry(selected))requestAnimationFrame(()=>view.querySelector('#listen-'+selected)?.scrollIntoView({block:'start'}));
 }

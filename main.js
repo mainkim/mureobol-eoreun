@@ -7,6 +7,7 @@ import {configured,reflect} from './ai.js';
 import {renderInner,bindInner,innerEntry} from './inner.js';
 import {requestMaterial} from './privacy.js';
 import {renderPractices,bindPractices,practiceEntry,renderQuestionnaireLink} from './practices.js';
+import {clipTime,practiceClips} from './clip-policy.js';
 import {closeClip} from './clip-player.js';
 import {renderAffirmation,bindAffirmation} from './affirmation.js';
 import {renderTogether,bindTogether} from './respect.js';
@@ -21,6 +22,17 @@ function saved(){try{return JSON.parse(localStorage.getItem(storage)||'[]')}catc
 
 const button=(label,attrs)=>'<button '+attrs+'>'+escape(label)+'</button>';
 const back=(url,label)=>'<a class="back" href="#'+url+'">← '+label+'</a>';
+function lectureReferences(record){
+ const refs=record.videoId
+  ? practiceClips(record).map(c=>({url:c.url,label:c.practice+' · '+clipTime(c.startSeconds)+'–'+clipTime(c.endSeconds)}))
+  : record.sources.map(c=>({url:c.url,label:c.lecture+'강 · '+clipTime(c.seconds)}));
+ return refs.map(c=>'<a href="'+escape(c.url)+'" target="_blank" rel="noreferrer">'+escape(c.label)+' ↗</a>').join(' · ');
+}
+function savedLectureReferences(entry){
+ const record=entry.practiceId && practiceEntry(entry.practiceId);
+ if(record) return '<br>'+lectureReferences(record);
+ return entry.sourceUrl?'<br><a target="_blank" rel="noreferrer" href="'+escape(entry.sourceUrl)+'">출처 확인 ↗</a>':'';
+}
 function show(){
  generation++;
  clearAffirmation?.();
@@ -57,7 +69,7 @@ function show(){
  refreshWalk();
  }else if(page==='pack'&&choice){
  const [id,title,base,override]=choice;
- view.innerHTML='<div class="sheet"><div class="eyebrow">나의 선택 노트</div><h2>'+escape(title)+'</h2><p>기록에서 가져온 관점 · '+escape(people[id][0])+'</p>'+(lectureChoice?'<p class="hint">'+escape(lectureChoice.provenance)+'<br><a href="'+lectureChoice.sources[0].url+'" target="_blank" rel="noreferrer">원본 강의 확인 ↗</a></p>':'')+'<label><input type="checkbox" id="cloud"> 기기 내 AI를 사용할 수 없으면 클라우드 사용에 동의합니다</label><p class="hint">기기 전용 모드에서는 적어주신 고민을 사용할 수 있습니다. 클라우드에 동의하면 어느 경로에서 실행되든 공개 주제·기록·기본 질문만 전달하며, 개인 고민은 보내지 않습니다.</p><details><summary>AI에 전달할 내용 미리보기</summary><p id="preview"></p></details>'+button('AI로 질문 다듬기','id="ai" class="quiet"')+'<p id="status" role="status">'+escape(source||(!configured?'아카이브 모드 · AI 연결 준비 중입니다. 아래 질문을 직접 고치고 저장할 수 있습니다.':''))+'</p><section class="adviser-question"><label id="question-label" for="question">'+(source?'다듬은 질문':'나의 시작 질문')+'</label><textarea id="question" maxlength="900">'+escape(question||base)+'</textarea></section><form id="save"><label for="action">이번 주에 해볼 한 가지</label><textarea id="action" maxlength="350" required placeholder="학사 담당자에게 휴학 중 청강할 수 있는 수업을 물어보기.">'+escape(draft)+'</textarea><label for="date">언제 다시 살펴볼까요?</label><input id="date" type="date" required value="'+escape(date)+'"><div class="actions"><button>내 노트에 저장하기</button></div><p class="hint">이 브라우저에 저장됩니다. 내 노트에서 달력 알림 파일을 받을 수 있습니다.</p></form></div>'+back(lectureChoice?(lectureChoice.videoId?'listen':'inner'):'records/'+topic[0],lectureChoice?'내면소통 문답으로':'다른 두 관점 읽기');
+ view.innerHTML='<div class="sheet"><div class="eyebrow">나의 선택 노트</div><h2>'+escape(title)+'</h2><p>기록에서 가져온 관점 · '+escape(people[id][0])+'</p>'+(lectureChoice?'<p class="hint">'+escape(lectureChoice.provenance)+'<br>'+lectureReferences(lectureChoice)+'</p>':'')+'<label><input type="checkbox" id="cloud"> 기기 내 AI를 사용할 수 없으면 클라우드 사용에 동의합니다</label><p class="hint">기기 전용 모드에서는 적어주신 고민을 사용할 수 있습니다. 클라우드에 동의하면 어느 경로에서 실행되든 공개 주제·기록·기본 질문만 전달하며, 개인 고민은 보내지 않습니다.</p><details><summary>AI에 전달할 내용 미리보기</summary><p id="preview"></p></details>'+button('AI로 질문 다듬기','id="ai" class="quiet"')+'<p id="status" role="status">'+escape(source||(!configured?'아카이브 모드 · AI 연결 준비 중입니다. 아래 질문을 직접 고치고 저장할 수 있습니다.':''))+'</p><section class="adviser-question"><label id="question-label" for="question">'+(source?'다듬은 질문':'나의 시작 질문')+'</label><textarea id="question" maxlength="900">'+escape(question||base)+'</textarea></section><form id="save"><label for="action">이번 주에 해볼 한 가지</label><textarea id="action" maxlength="350" required placeholder="'+(lectureChoice?'언제, 어떤 일을 해볼지 적어 보세요.':'학사 담당자에게 휴학 중 청강할 수 있는 수업을 물어보기.')+'">'+escape(draft)+'</textarea><label for="date">언제 다시 살펴볼까요?</label><input id="date" type="date" required value="'+escape(date)+'"><div class="actions"><button>내 노트에 저장하기</button></div><p class="hint">이 브라우저에 저장됩니다. 내 노트에서 달력 알림 파일을 받을 수 있습니다.</p></form></div>'+back(lectureChoice?(lectureChoice.videoId?'listen/'+lectureChoice.id:'inner'):'records/'+topic[0],lectureChoice?'내면소통 문답으로':'다른 두 관점 읽기');
  const requestData=()=>requestMaterial({allowCloud:$('#cloud').checked,concern:lectureChoice?'':concern,topic:topic[1],record:override||people[id][1],question:base});
  const cloud=$('#cloud'), status=$('#status'), field=$('#question');
  const fitQuestion=()=>{
@@ -101,9 +113,9 @@ function show(){
    field.readOnly=false;
   }
  };
- $('#save').onsubmit=e=>{e.preventDefault();draft=$('#action').value.trim();question=$('#question').value.trim();date=$('#date').value;if(!draft||!question){$('#status').textContent='저장하기 전에 질문과 다음 행동을 적어주세요.';return}packId=packId||crypto.randomUUID();const entry={id:packId,concern:lectureChoice?.question||concern||topic[1],name:people[id][0],question,action:draft,date};if(lectureChoice){entry.provenance=lectureChoice.provenance;entry.citation=lectureChoice.citation;entry.sourceUrl=lectureChoice.sources[0].url}try{localStorage.setItem(storage,JSON.stringify([entry,...saved().filter(p=>p.id!==packId)]));notice='이 기기에 저장했습니다.';location.hash='shelf'}catch{$('#status').textContent='브라우저에 저장할 수 없습니다. 화면을 떠나기 전에 내용을 복사해주세요.'}};
+ $('#save').onsubmit=e=>{e.preventDefault();draft=$('#action').value.trim();question=$('#question').value.trim();date=$('#date').value;if(!draft||!question){$('#status').textContent='저장하기 전에 질문과 다음 행동을 적어주세요.';return}packId=packId||crypto.randomUUID();const entry={id:packId,concern:lectureChoice?.question||concern||topic[1],name:people[id][0],question,action:draft,date};if(lectureChoice){entry.provenance=lectureChoice.provenance;entry.citation=lectureChoice.videoId&&lectureChoice.sources.length>1?lectureChoice.category:lectureChoice.citation;entry.sourceUrl=lectureChoice.sources[0].url;if(lectureChoice.videoId)entry.practiceId=lectureChoice.id}try{localStorage.setItem(storage,JSON.stringify([entry,...saved().filter(p=>p.id!==packId)]));notice='이 기기에 저장했습니다.';location.hash='shelf'}catch{$('#status').textContent='브라우저에 저장할 수 없습니다. 화면을 떠나기 전에 내용을 복사해주세요.'}};
  }else if(page==='shelf'){
- view.innerHTML='<div class="eyebrow">내 기기에 보관한 기록</div><h1>내 노트</h1><p role="status" id="status">'+escape(notice)+'</p>'+saved().map(p=>'<article class="sheet"><small>다시 볼 날 · '+escape(p.date)+' · '+escape(p.name)+'</small><h2>'+escape(p.concern)+'</h2>'+((p.name==='김주환'&&p.provenance)?'<p class="hint">'+escape(p.provenance)+' · '+escape(p.citation)+(p.sourceUrl?'<br><a target="_blank" rel="noreferrer" href="'+escape(p.sourceUrl)+'">출처 확인 ↗</a>':'')+'</p>':'')+'<b>나의 질문</b><p>'+escape(p.question)+'</p><b>다음 행동</b><p>'+escape(p.action)+'</p><div class="actions">'+button('노트 복사','data-copy="'+escape(p.id)+'"')+button('달력 알림 받기','class="quiet" data-calendar="'+escape(p.id)+'"')+'</div></article>').join('')+(saved().length?'':'<p>아직 저장한 노트가 없습니다. 고민을 고르고 나만의 질문을 남겨보세요.</p>')+back('ask','다른 고민 살펴보기');
+ view.innerHTML='<div class="eyebrow">내 기기에 보관한 기록</div><h1>내 노트</h1><p role="status" id="status">'+escape(notice)+'</p>'+saved().map(p=>'<article class="sheet"><small>다시 볼 날 · '+escape(p.date)+' · '+escape(p.name)+'</small><h2>'+escape(p.concern)+'</h2>'+((p.name==='김주환'&&p.provenance)?'<p class="hint">'+escape(p.provenance)+' · '+escape(p.citation)+savedLectureReferences(p)+'</p>':'')+'<b>나의 질문</b><p>'+escape(p.question)+'</p><b>다음 행동</b><p>'+escape(p.action)+'</p><div class="actions">'+button('노트 복사','data-copy="'+escape(p.id)+'"')+button('달력 알림 받기','class="quiet" data-calendar="'+escape(p.id)+'"')+'</div></article>').join('')+(saved().length?'':'<p>아직 저장한 노트가 없습니다. 고민을 고르고 나만의 질문을 남겨보세요.</p>')+back('ask','다른 고민 살펴보기');
  }else{location.replace('#ask');return}
  window.scrollTo(0,0);
  const heading=$('h1,h2');if(heading){heading.tabIndex=-1;heading.classList.add('screenTitle');heading.focus({preventScroll:true})}
@@ -114,7 +126,7 @@ view.onclick=async e=>{
  if(el.dataset.inner){
   lectureChoice=practiceEntry(el.dataset.inner)||innerEntry(Number(el.dataset.inner));
   topic={0:'inner',1:lectureChoice.category};
-  choice=['joohan',lectureChoice.question,'이 관점을 내 상황에 비추어 볼 때, 내가 먼저 돌아볼 점은 무엇인가요?',lectureChoice.answer];
+  choice=['joohan',lectureChoice.question,lectureChoice.reflection||'이 관점을 내 상황에 비추어 볼 때, 내가 먼저 돌아볼 점은 무엇인가요?',lectureChoice.answer];
   question=choice[2];source='';draft='';date='';packId='';location.hash='pack';return;
  }
  if(el.dataset.topic){lectureChoice=null;concern=$('#concern')?.value.trim()||'';topic=topics.find(t=>t[0]===el.dataset.topic);location.hash='records/'+topic[0]}
