@@ -113,13 +113,8 @@ test('reading notes identify the origin and supply bibliography and usable links
  assert.match(readings.seligman.intro,/별도로/);
  assert.ok(readings.witness.entries[0].url.endsWith('10.3389/fpsyg.2015.01491'));
 });
-test('home title draws strokes in order and exposes the three text lines only once',()=>{
- const html=drawTitle();
- assert.ok(html.includes('<span>내면소통으로<br>두려움에서<br>자유로워지기</span>'));
- assert.ok(html.includes('<svg aria-hidden="true"'));
- assert.equal(html.match(/--ink-at:/g).length,17);
- const times=[...html.matchAll(/--draw-at:(\d+)ms/g)].map(m=>Number(m[1]));
- assert.ok(times.length>60 && times.every((t,i)=>!i || t>times[i-1]));
+test('home title uses the original Korean type and lets the second line wrap on phones',()=>{
+ assert.equal(drawTitle(),'<h1>내면소통으로<br>두려움에서 자유로워지기</h1>');
 });
 test('YouTube requests include an absolute end time and reject incomplete ranges',()=>{
  const first=find('p1');
