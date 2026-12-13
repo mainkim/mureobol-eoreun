@@ -1,9 +1,12 @@
 import {renderBookNote} from './book-notes.js';
-import records from './practices.json';
+import archive from './practices.json';
+import {topics,topicRows,orderPractices} from './practice-topics.js';
 import readings from './readings.json';
 import {openClip,closeClip} from './clip-player.js';
 import {clipTime,practiceClips,matchesPractice} from './clip-policy.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const records = orderPractices(archive);
+const topicLines = topicRows.map(row=>`<span>${row.join(' · ')}</span>`).join('');
 export const practiceEntry=id=>records.find(r=>r.id===id);
 export const practiceCount = records.length;
 const cover = `<img class="questionnaire-cover" src="${import.meta.env.BASE_URL}art/inner-communication-cover.png" width="957" height="1388" alt="김주환 지음, 『내면소통』 책 표지">`;
@@ -18,7 +21,7 @@ export function renderQuestionnaireLink() {
   <a class="questionnaire-link lecture-scene" href="#listen" aria-label="${title} ${subtitle} 열기">
    <span class="questionnaire-link-text">
     <strong>${displayTitle}</strong>
-    <span>감사·수용·용서·연민·사랑·존중</span>
+    <span class="practice-topics">${topicLines}</span>
     <span class="questionnaire-link-action">김주환 교수 강의로 듣는 고민 ${practiceCount}개 →</span>
    </span>
    ${cover}
@@ -138,13 +141,21 @@ function card(record, open = false) {
   </div>
  </details>`;
 }
+function renderCards(rows, selected, filterTopic) {
+ return rows.map((row,index)=>{
+  // A question with two lectures stays under its first one unless a filter is active.
+  const topic=filterTopic || row.practice;
+  const first=index===0 || (!filterTopic && rows[index-1].practice!==topic);
+  const label=first ? `<h2 class="practice-heading"><span aria-hidden="true">0${topics.indexOf(topic)+1}</span>${esc(topic)}</h2>` : '';
+  return label+card(row,row.id===selected);
+ }).join('');
+}
 export function renderPractices(selected) {
- const topics = ['감사','수용','용서','연민','사랑','존중'];
  return `<section class="questionnaire-intro lecture-scene">
   <div>
    <div class="eyebrow">김주환의 내면소통</div>
    <h1>${displayTitle}</h1>
-   <p class="collection-intro">감사 · 수용 · 용서 · 연민 · 사랑 · 존중</p>
+   <p class="collection-intro practice-topics">${topicLines}</p>
    <button type="button" id="practice-browse">고민 살펴보기 ↓</button>
   </div>
   ${cover}
@@ -158,7 +169,7 @@ export function renderPractices(selected) {
   <label>강의 주제<select id="practice-category"><option value="">여섯 주제 모두</option>${topics.map(topic => `<option>${esc(topic)}</option>`).join('')}</select></label>
  </div>
  <p id="practice-count" role="status">${records.length}개 문답 · 여섯 강의</p>
- <section id="practice-list">${records.map(record => card(record, record.id === selected)).join('')}</section>
+ <section id="practice-list">${renderCards(records,selected)}</section>
  <a class="back" href="#ask">← 기존 고민 질문지</a>`;
 }
 
@@ -171,7 +182,7 @@ export function bindPractices(view, selected){
  const filter=()=>{
   closeClip();
   const found=records.filter(r=>matchesPractice(r,input.value,select.value));
-  list.innerHTML=found.length ? found.map(r=>card(r)).join('') : '<p>일치하는 강의 구간이 없습니다. 다른 표현이나 주제로 찾아보세요.</p>';
+  list.innerHTML=found.length ? renderCards(found,null,select.value) : '<p>일치하는 강의 구간이 없습니다. 다른 표현이나 주제로 찾아보세요.</p>';
   view.querySelector('#practice-count').textContent=found.length+'개 문답';
  };
  input.oninput=filter;

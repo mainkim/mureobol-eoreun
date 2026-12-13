@@ -1,3 +1,5 @@
+import {topics} from './practice-topics.js';
+
 // Paraphrases of the supplied pages of 김주환, 『내면소통』.
 // Keys starting with p refer to practices.json. Numeric keys refer to inner.json.
 export const bookNotes = {
@@ -17,9 +19,19 @@ export const bookNotes = {
     pages: '621',
     text: '김주환 교수는 마음을 내려놓는다는 말을 지금 눈앞에 펼쳐진 일에 저항하지 않고 그대로 받아들인다는 뜻으로 풉니다. 여기서 살펴볼 것은 어떻게 해서든 현재 상황을 내 뜻대로 바꾸고 싶어 하는 마음입니다.',
   },
+  p5: {
+    pages: '17',
+    text: '지금 음악을 들으며 좋다고 느끼는 나를 경험자아라고 합니다. 예전에 누구와 어디서 이 곡을 들었는지 떠올리는 나는 기억자아입니다. 김주환 교수는 지금 느끼는 나와 지난 일을 떠올리는 나를 모두 알아차리는 주체를 배경자아라고 설명합니다.',
+    prompt: '실수한 순간에는 어떤 느낌이 들었나요? “나는 늘 이래”라는 생각이 들 때 함께 떠오르는 예전 일이 있나요?',
+  },
   p6: {
     pages: '621',
     text: '이미 겪은 일을 두고도 마음은 어떤 경험은 붙잡고 싶어 하고 어떤 경험은 밀어내고 싶어 합니다. 책에서는 그런 반응까지 한 걸음 물러서서 가만히 지켜보는 자리를 ‘배경자아’라고 설명합니다.',
+  },
+  p12: {
+    pages: '19~20',
+    text: '김주환 교수는 사회 구조에서 비롯된 문제를 개인의 탓으로만 돌릴 때 무엇을 놓치는지 짚습니다. 개인이 환경의 영향을 받는다는 점과, 개인이 자신이 속한 환경을 바꿀 수도 있다는 점을 함께 보자고 제안합니다.',
+    prompt: '같은 일을 맡은 사람이라면 누구나 겪었을 어려움은 무엇이었나요? 함께 바꿔야 할 조건이 있나요?',
   },
   p13: {
     pages: '625',
@@ -45,6 +57,10 @@ export const bookNotes = {
     pages: '617~618',
     text: '아이가 공부를 잘해야만 사랑받을 수 있다고 느끼면, 성적이 떨어졌을 때 부모의 사랑까지 잃을까 봐 불안해질 수 있습니다. 책에서는 아이가 성적과 상관없이 자신이 소중한 존재라고 느끼는 경험을 자기존중의 뿌리로 봅니다.',
   },
+  p31: {
+    pages: '18~19',
+    text: '김주환 교수는 산길에 놓인 무거운 돌을 예로 듭니다. 그냥 지나치면 그 무게를 느끼지 않지만, 돌을 들어 올린 채 내려놓지 못하면 괴로워집니다. 내가 지금 어떤 돌을 들고 있는지, 꼭 들어야 한다는 생각이 어디에서 왔는지 스스로 물어보라고 권합니다.',
+  },
   p38: {
     pages: '618',
     text: '어린 시절 자신을 돌봐 주는 사람에게 조건 없이 사랑받는 경험은 스스로를 소중히 여기는 마음이 자라는 바탕이 됩니다. 김주환 교수는 이렇게 자리 잡은 자기가치감이 어려움을 겪을 때도 쉽게 포기하지 않도록 돕는다고 설명합니다.',
@@ -57,6 +73,11 @@ export const bookNotes = {
     pages: '619',
     text: '다른 사람에게 인정받으면 한동안 기쁠 수 있습니다. 그런데 행복이 그 평가에 달려 있으면, 이미 성공한 뒤에도 지금 누리는 인정을 잃을까 봐 불안해질 수 있다고 설명합니다.',
   },
+  5: {
+    pages: '16',
+    text: '김주환 교수는 다른 사람과 대화하는 동안에도 내면소통이 이어진다고 설명합니다. 상대가 어떤 뜻으로 말하는지, 그 말에 어떤 감정이 담겨 있는지 내 안에서 헤아리는 일도 그 일부입니다.',
+    prompt: '최근 대화에서 상대가 어떤 마음으로 한 말인지 궁금했던 순간이 있었나요?',
+  },
   14: {
     pages: '617~618',
     text: '책에서는 자기존중의 출발점을 자신이 소중한 존재라는 감각, 곧 자기가치감에서 찾습니다. 자신을 귀하게 여기면 남을 낮추게 될까 걱정할 수 있지만, 저자는 오히려 그 마음이 다른 사람을 존중하는 태도로 드러난다고 설명합니다.',
@@ -64,6 +85,11 @@ export const bookNotes = {
   18: {
     pages: '46~48',
     text: '갑자기 멧돼지를 만나면 차분히 따져 보기보다 재빨리 몸을 움직이는 편이 유리합니다. 그런데 면접에서도 몸이 그만큼 긴장하면, 정작 그 자리에서 필요한 집중력과 판단력을 발휘하기 어려워질 수 있습니다. 책에서는 이 두 상황을 비교해 긴장을 가라앉히는 연습이 필요한 이유를 설명합니다.',
+  },
+  30: {
+    pages: '19쪽, 21',
+    text: '김주환 교수는 함께 변화를 만들어 갈 때 필요한 힘을 세 가지로 나눕니다. 내 감정을 다루는 자기조절력, 다른 사람과 협력하고 설득하는 대인관계력, 하려는 일에 스스로 열정을 불러일으키는 자기동기력입니다.',
+    prompt: '지난 회의에서 의견이 엇갈렸을 때 내 감정을 어떻게 다뤘나요? 팀원에게는 어떤 협력을 요청했나요?',
   },
   32: {
     pages: '52~53',
@@ -76,6 +102,11 @@ export const bookNotes = {
   34: {
     pages: '47~48쪽, 53',
     text: '스트레스를 받으면 나도 모르게 턱에 힘이 들어가거나 목과 어깨가 굳을 수 있습니다. 김주환 교수는 가정이나 직장에서 한 사람이 드러내는 불안과 짜증이 곁에 있는 사람의 긴장에도 영향을 줄 수 있다고 설명합니다.',
+  },
+  35: {
+    pages: '23~24',
+    text: `김주환 교수는 자신과 다른 사람을 긍정하는 연습을 자타긍정이라고 부릅니다. 책에서 소개하는 여섯 가지 방법은 ${topics.join(', ')}입니다. 그중 사랑은 나 자신과 다른 사람 모두를 향하는 연습입니다.`,
+    prompt: '오늘 가까운 사람에게 바라는 좋은 일 한 가지를 나 자신에게도 바라 줄 수 있을까요?',
   },
   36: {
     pages: '621~622쪽, 626',
@@ -94,7 +125,14 @@ export const bookNotes = {
 // Keep editorial book summaries separate from the time-coded lecture answers.
 export function bookCitation(id) {
   const note = bookNotes[id];
-  return note ? `김주환 『내면소통』 · ${note.pages}쪽` : '';
+  if (!note) return '';
+  const section = parseInt(note.pages,10) <= 25 ? '서문 ' : '';
+  return `김주환 『내면소통』 · ${section}${note.pages}쪽`;
+}
+
+export function bookSearchText(id) {
+  const note = bookNotes[id];
+  return note ? [bookCitation(id),note.text,note.prompt].filter(Boolean).join(' ') : '';
 }
 
 export function renderBookNote(id) {
@@ -103,5 +141,8 @@ export function renderBookNote(id) {
   return `<aside class="study-note book-note" aria-label="책 요약">
     <span class="eyebrow">책 요약 · ${bookCitation(id)}</span>
     <p>${note.text}</p>
-  </aside>`;
+  </aside>${note.prompt ? `<div class="book-question">
+    <span class="eyebrow">물어볼어른이 건네는 질문</span>
+    <p>${note.prompt}</p>
+  </div>` : ''}`;
 }

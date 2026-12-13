@@ -33,7 +33,8 @@ export function renderReflection() {
           <p id="my-strength" dir="auto" aria-live="polite"></p>
           <button type="button" id="another-strength"></button>
         </div>
-        <p>그때 나는 무엇을 알아차렸고, 어떤 선택을 했나요? 다른 사람이 알아주지 않아도 스스로 잘했다고 느끼는 부분을 내 말로 짚어 보세요.</p>
+        <p>이 장면에서 내가 무엇을 보고 어떤 선택을 했는지 짚어 보세요. 내 이야기를 다시 읽거나 들을 때 지금은 어떤 느낌이 드나요?</p>
+        <p class="hint">『내면소통』 서문 17~18쪽의 알아차림을 바탕으로 물어볼어른이 구성한 질문이에요.</p>
       </div>
       <div id="reflection-try">
         <div class="eyebrow">내 이야기로 연습하기</div>

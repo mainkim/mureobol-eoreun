@@ -1,4 +1,4 @@
-import {bookNotes,renderBookNote} from './book-notes.js';
+import {bookSearchText,renderBookNote} from './book-notes.js';
 import {clipTime} from './clip-policy.js';
 import {practiceCount} from './practices.js';
 import entries from './inner.json';
@@ -21,7 +21,7 @@ export function renderInner(selected){
 }
 export function bindInner(view){
  const input=view.querySelector('#inner-search'),select=view.querySelector('#inner-category');
- const filter=()=>{const term=input.value.trim().toLocaleLowerCase('ko');const found=entries.filter(e=>(!select.value||e.category===select.value)&&(!term||(e.question+' '+e.answer+' '+e.category+' '+(bookNotes[e.id]?.text??'')).toLocaleLowerCase('ko').includes(term)));view.querySelector('#qa-list').innerHTML=found.length?found.map(e=>card(e)).join(''):'<p>일치하는 문답이 없습니다. 검색어를 줄이거나 다른 주제를 골라보세요.</p>';view.querySelector('#inner-count').textContent=found.length+'개 문답'};
+ const filter=()=>{const term=input.value.trim().toLocaleLowerCase('ko');const found=entries.filter(e=>(!select.value||e.category===select.value)&&(!term||(e.question+' '+e.answer+' '+e.category+' '+bookSearchText(e.id)).toLocaleLowerCase('ko').includes(term)));view.querySelector('#qa-list').innerHTML=found.length?found.map(e=>card(e)).join(''):'<p>일치하는 문답이 없습니다. 검색어를 줄이거나 다른 주제를 골라보세요.</p>';view.querySelector('#inner-count').textContent=found.length+'개 문답'};
  input.addEventListener('input',filter);select.addEventListener('change',filter);
  const id=location.hash.split('/')[1];if(id)requestAnimationFrame(()=>view.querySelector(id==='summary'?'#inner-summaries':'#qa-'+Number(id))?.scrollIntoView({block:'start'}));
 }

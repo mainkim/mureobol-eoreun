@@ -304,3 +304,27 @@
   .balance-labels b { flex-basis: 40%; }
   .reflection-evidence .guide-sources { gap: 8px 12px; }
 }
+
+.preface-practice {
+  grid-column: 1/-1;
+  border-top: 1px solid #ded5c7;
+  padding: clamp(24px, 3vw, 38px) var(--inset);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.preface-practice h3 { margin-top: 6px; font-size: clamp(22px, 2vw, 26px); text-wrap: balance; }
+.listening-selves { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 22px 0; }
+.listening-selves > div { padding: 0 20px; border-left: 1px solid #dacdbe; }
+.listening-selves > div:first-child { padding-left: 0; border: 0; }
+.listening-selves > div:last-child { padding-right: 0; }
+.listening-selves dt { color: #354e50; font-size: 19px; font-weight: 700; }
+.listening-selves dd { margin: 5px 0 0; }
+.listening-application { background: #edf1ec; padding: 16px 20px; }
+.listening-application strong { display: block; color: #354e50; margin-bottom: 3px; }
+@media (max-width:760px) {
+  .listening-selves { grid-template-columns: minmax(0,1fr); gap: 12px; margin: 16px 0; }
+  .listening-selves > div { padding: 0; border: none; }
+  .listening-selves dd { margin-top: 2px; }
+  .listening-application { padding: 14px; }
+}
+.guide-sources > span { display: inline-flex; gap: 12px; }

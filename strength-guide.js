@@ -1,14 +1,17 @@
+import {lectureIds,topics,topicRows} from './practice-topics.js';
 import {clipTime} from './clip-policy.js';
 
 // Boundaries follow the Korean caption cues of the original public lectures.
-const respectVideo = 'kLizfh-5vuE';
+const respectVideo = lectureIds.존중;
 export const excerpts = {
   task: {videoId: respectVideo, startSeconds: 4833, endSeconds: 4881, lectureTitle: '존중 강의 · 강점 다섯 가지 떠올리기'},
   network: {videoId: respectVideo, startSeconds: 39, endSeconds: 80, lectureTitle: '존중 강의 · 편도체 안정화와 전전두피질 활성화'},
   brain: {videoId: respectVideo, startSeconds: 103, endSeconds: 137, lectureTitle: '존중 강의 · 나와 타인에 관한 정보 처리'},
-  minds: {videoId: '2VTv6WW8Kn8', startSeconds: 3507, endSeconds: 3568, lectureTitle: '감사 강의 · 내 생각과 상대의 마음을 헤아릴 때'},
-  care: {videoId: 'ENm40KZM1_g', startSeconds: 2871, endSeconds: 2915, lectureTitle: '연민 강의 · 나와 타인을 보살피는 마음'},
-  caution: {videoId: 'hw4_kLaHOMg', startSeconds: 4548, endSeconds: 4583, lectureTitle: '용서 강의 · 편도체 안정화라는 비유'},
+  minds: {videoId: lectureIds.감사, startSeconds: 3507, endSeconds: 3568, lectureTitle: '감사 강의 · 내 생각과 상대의 마음을 헤아릴 때'},
+  story: {videoId: lectureIds.감사, startSeconds: 3740, endSeconds: 3789, lectureTitle: '감사 강의 · 경험을 나에 관한 이야기로 엮는 과정'},
+  positive: {videoId: lectureIds.사랑, startSeconds: 192, endSeconds: 227, lectureTitle: '사랑 강의 · 자기참조과정과 긍정적 정보처리'},
+  care: {videoId: lectureIds.연민, startSeconds: 2871, endSeconds: 2915, lectureTitle: '연민 강의 · 나와 타인을 보살피는 마음'},
+  caution: {videoId: lectureIds.용서, startSeconds: 4548, endSeconds: 4583, lectureTitle: '용서 강의 · 편도체 안정화라는 비유'},
   blind: {videoId: respectVideo, startSeconds: 5254, endSeconds: 5298, lectureTitle: '존중 강의 · 내 장점이 잘 보이지 않는 이유'},
   awe: {videoId: respectVideo, startSeconds: 4378, endSeconds: 4398, lectureTitle: '존중 강의 · 자연에서 느낀 경외심을 사람에게'},
   interview: {videoId: respectVideo, startSeconds: 5106, endSeconds: 5181, lectureTitle: '존중 강의 · 강점을 떠올리고 말하고 다시 듣는 과정'},
@@ -16,7 +19,7 @@ export const excerpts = {
   practice: {videoId: respectVideo, startSeconds: 5355, endSeconds: 5444, lectureTitle: '존중 강의 · 나와 주변 사람의 장점을 찾는 습관'},
   pair: {videoId: respectVideo, startSeconds: 5017, endSeconds: 5090, lectureTitle: '존중 강의 · 짝이 말한 강점을 대신 소개하는 방법'},
   respect: {videoId: respectVideo, startSeconds: 6124, endSeconds: 6147, lectureTitle: '존중 강의 · 마음속으로 건네는 존중 고백'},
-  love: {videoId: 'vNqK0GhTP6s', startSeconds: 5756, endSeconds: 5783, lectureTitle: '사랑 강의 · 나와 주변 사람의 건강과 행복'},
+  love: {videoId: lectureIds.사랑, startSeconds: 5756, endSeconds: 5783, lectureTitle: '사랑 강의 · 나와 주변 사람의 건강과 행복'},
   check: {videoId: respectVideo, startSeconds: 6481, endSeconds: 6504, lectureTitle: '존중 강의 · 내면소통의 변화 살피기'},
 };
 
@@ -33,18 +36,38 @@ export function lesson(key, label) {
 }
 
 function lectureOutlines() {
-  return ['interview', 'minds', 'caution', 'care'].map(key => {
-    const {videoId, lectureTitle} = excerpts[key];
-    return `<a href="https://inzeum.com/lectures/${videoId}" target="_blank" rel="noreferrer">${lectureTitle.split(' ')[0]} ↗</a>`;
-  }).join(' ');
+  return topicRows.map(row => `<span>${row.map(name =>
+    `<a href="https://inzeum.com/lectures/${lectureIds[name]}" target="_blank" rel="noreferrer">${name} ↗</a>`
+  ).join(' ')}</span>`).join(' ');
+}
+
+function prefacePractice() {
+  return `<section class="preface-practice" aria-labelledby="listening-self">
+    <div class="eyebrow">김주환 『내면소통』 · 서문 17쪽</div>
+    <h3 id="listening-self">익숙한 노래를 들을 때, 나는 무엇을 알아차릴까요?</h3>
+    <p>김 교수는 음악을 듣는 한 장면에서 경험자아, 기억자아, 배경자아를 구분해요.</p>
+    <dl class="listening-selves">
+      <div><dt>경험자아</dt>
+        <dd>지금 음악을 들으며 이 곡이 참 좋다고 느끼는 나예요.</dd></div>
+      <div><dt>기억자아</dt>
+        <dd>이 곡을 예전에 어디서 누구와 들었는지 떠올리는 나예요. 지나온 경험을 내 이야기로 엮어요.</dd></div>
+      <div><dt>배경자아</dt>
+        <dd>지금 음악을 느끼는 나와 예전 일을 떠올리는 나를 모두 알아차리는 주체예요.</dd></div>
+    </dl>
+    <p class="listening-application"><strong>물어볼어른에서 해 보기</strong> 존중 고백을 들을 때 어떤 느낌이 드나요? 그 말을 들으니 떠오르는 장면이 있나요? 지금의 느낌과 떠오르는 기억을 가만히 알아차려 보세요.</p>
+    <p class="hint">김 교수는 생각과 감정을 완벽하게 통제하려는 마음까지 내려놓는 연습을 강조해요. <small class="book-page">서문 18쪽</small></p>
+    ${lesson('story','감사 · 내 경험이 나에 관한 이야기가 될 때')}
+  </section>`;
 }
 
 export function strengthGuide() {
   return `<div class="reflection-insight">
-    <div class="eyebrow">김주환 교수의 「존중」과 「감사」 강의</div>
+    <div class="eyebrow">김주환 『내면소통』과 강점 발견 인터뷰</div>
     <h2 id="reflection-heading" tabindex="-1">내 강점을 떠올릴 때</h2>
     <p>“내가 뭘 잘하지?” 김주환 교수는 이 질문에 답을 찾는 순간부터 <strong>자기긍정</strong>이 시작된다고 설명해요. 아직 아무도 나를 칭찬해 주지 않았는데도요.</p>
     ${lesson('interview','존중 · 강점을 찾고 말하고 다시 듣기')}
+    <h3>내 경험을 말로 옮기는 것도 내면소통인가요?</h3>
+    <p>김 교수는 내가 겪은 일을 다른 사람에게 이야기할 수 있도록 말로 다듬는 과정도 내면소통으로 봐요. 대화 중에 상대의 말뜻과 감정을 헤아릴 때도 내 안에서는 소통이 계속돼요. <small class="book-page">서문 15~16쪽</small></p>
     <h3>왜 내측 전전두피질(mPFC)이 관여할까요?</h3>
     <p>“그때 나는 무슨 생각을 했지? 왜 그렇게 느꼈지?” 김 교수는 내 생각과 감정, 믿음을 마음에 그려 볼 때 <strong>mPFC를 중심으로 한 신경망</strong>이 관여한다고 설명해요. “상대는 어떤 마음이었을까?” 하고 다른 사람의 입장을 헤아릴 때도 비슷한 신경망을 써요.</p>
     <div class="strength-example">
@@ -52,10 +75,16 @@ export function strengthGuide() {
       <p>“오늘은 김치볶음밥이 고슬고슬하게 됐다.”</p>
       <p>“밥이 좀 질어서 평소보다 센 불에 볶았지. <strong>나는 밥 상태에 맞춰 불 조절을 잘하는구나.</strong>”</p>
     </div>
-    <p>처음엔 볶음밥이 어땠는지 떠올렸어요. 두 번째는 <strong>내가 무엇을 보고 어떻게 판단했는지</strong> 되짚었죠. 그제야 늘 하던 불 조절이 내가 잘하는 일로 보이기 시작해요.</p>
-    <p>그러니까 강점을 찾을 때는 두 가지를 함께 해요. 내 행동에 비춰 내가 어떤 사람인지 생각하고, 그중에서도 <strong>나에 대한 긍정적인 정보</strong>에 주의를 기울여요. 김 교수는 이렇게 강점을 찾고 말하는 동안 mPFC가 활성화된다고 설명해요.</p>
+    <p>볶음밥이 어땠는지에서 한 걸음 더 들어가 <strong>내가 무엇을 보고 어떻게 판단했는지</strong> 되짚었어요. 그제야 늘 하던 불 조절이 내 강점으로 보이기 시작해요.</p>
+    <p>김 교수는 「존중」 강의에서 이렇게 <strong>나에 대한 긍정적인 정보</strong>를 찾아 말할 때 mPFC가 활성화된다고 설명해요.</p>
     ${lesson('minds','감사 · 내 마음과 상대의 입장을 헤아릴 때')}
     ${lesson('brain','존중 · 자기긍정과 타인긍정')}
+    <details class="guide-detail">
+      <summary>강점 인터뷰는 책의 어느 훈련에 해당할까요?</summary>
+      <p>서문에서는 제10장의 훈련을 <strong>자기참조과정</strong>과 <strong>자타긍정</strong>으로 구분해 소개해요. 자타긍정에는 ${topics.join('·')}이 있어요. <small class="book-page">서문 23~24쪽</small></p>
+      <p>「사랑」 강의에서 김 교수는 나와 타인에 대해 긍정적으로 생각하고 말하는 일을 <strong>긍정적 정보처리</strong>라고 설명해요. 「존중」 강의에서는 내가 잘하는 일을 떠올리는 것 자체가 자기긍정이라고 설명해요.</p>
+      ${lesson('positive','사랑 · 자기참조과정과 긍정적 정보처리')}
+    </details>
     <button type="button" class="guide-jump" id="to-reflection"></button>
   </div>
   <div class="reflection-why">
@@ -73,21 +102,28 @@ export function strengthGuide() {
       <figcaption>마음근력 훈련의 두 방향 · 『내면소통』 그림 1-1의 시소 비유를 재구성했어요.</figcaption>
     </figure>
     <h3>강점을 찾는 일과 어떻게 이어질까요?</h3>
-    <p>김 교수는 호흡과 몸의 감각을 살피며 긴장을 가라앉히는 연습과, 나와 타인을 긍정적으로 바라보는 연습을 함께 제안해요. 강점 발견 인터뷰는 <strong>자기긍정을 통해 전전두피질을 활성화하는 훈련</strong>에 해당해요.</p>
+    <p>김 교수는 편도체를 안정시키는 방법으로 몸 안에서 느껴지는 감각을 알아차리는 연습을 소개해요. 전전두피질을 활성화하는 방법 가운데 하나는 나와 타인을 긍정적으로 바라보는 <strong>자타긍정</strong>이에요. 강점 인터뷰는 그중 자기긍정에서 시작해요. <small class="book-page">서문 23~24쪽, 본문 51쪽</small></p>
     <p>여기서 중요한 건 두 영역의 활동이 얼마나 긴밀하게 맞물리는가예요. 김 교수는 mPFC와 편도체의 <strong>기능적 연결성</strong>이 강할수록 감정을 더 잘 조절하는 경향이 있다고 설명해요. <small class="book-page">48~49쪽, 51쪽</small></p>
     ${lesson('network','존중 · 마음근력 훈련의 두 방향')}
     <details class="guide-detail">
       <summary>49쪽 실험에서 뇌 활동은 어떻게 달라졌나요?</summary>
       <p>연구진은 참가자에게 불쾌한 자극을 주고 기능적 자기공명영상(fMRI)으로 뇌 활동을 살폈어요. 참가자는 자신의 편도체 활동을 실시간으로 확인하면서 스스로 감정을 조절해 봤어요. 이런 훈련을 뉴로피드백이라고 해요.</p>
-      <p>김 교수는 mPFC 활동이 더 많이 증가한 사람일수록 편도체가 더 안정되는 경향을 보였다고 소개해요. 이 실험에서 훈련한 과제와 앱에서 강점을 적는 과제는 달라요.</p>
+      <p>김 교수는 mPFC 활동이 더 많이 증가한 사람일수록 편도체가 더 안정되는 경향을 보였다고 소개해요. 참가자들이 훈련한 과제는 자신의 뇌 활동을 보면서 감정을 조절하는 일이었어요. 이 결과만으로 강점 인터뷰의 효과를 판단할 수는 없어요.</p>
     </details>
     <details class="guide-detail">
       <summary>시소 비유는 어디까지 맞을까요?</summary>
       <p>김 교수는 손가락 근육이 움직인다는 사실만으로 피아노를 친다고 단정할 수 없듯, 특정 뇌 부위의 활동만으로 마음 상태를 알 수 없다고 설명해요. 기분이 좋을 때도 편도체가 활성화될 수 있어요. <small class="book-page">50~51쪽</small></p>
       ${lesson('caution','용서 · ‘편도체 안정화’라는 비유')}
     </details>
+    <details class="guide-detail">
+      <summary>마음근력을 기른다는 건 불안을 참는다는 뜻인가요?</summary>
+      <p>김 교수는 마음근력을 몸의 근육처럼 반복해서 기를 수 있다고 봐요. 불안이 생긴 뒤 억지로 버티는 데 집중하기보다, 평소 훈련을 통해 불안이나 분노가 처음부터 덜 일어나도록 하는 데 초점을 둬요. <small class="book-page">서문 11쪽</small></p>
+      <p>이 힘을 세 가지로 나눠요. 내 감정을 조절하는 <strong>자기조절력</strong>, 다른 사람과 협력하고 설득하는 <strong>대인관계력</strong>, 내가 하려는 일에 스스로 열정을 불러일으키는 <strong>자기동기력</strong>이에요. <small class="book-page">서문 19쪽, 21쪽</small></p>
+      <p>책에서는 마음근력 훈련의 목적을 감정 조절과 인지 능력을 기르는 데 두고, 질환의 치료와 구분해요. <small class="book-page">서문 24쪽</small></p>
+    </details>
     <p class="hint">시소는 두 영역의 관계를 설명하는 비유예요. 이 앱은 개인의 뇌 활동을 측정하지 않아요. 한 번의 인터뷰로 편도체가 안정됐거나 두 영역의 연결이 강해졌는지는 알 수 없어요.</p>
   </div>
+  ${prefacePractice()}
   <div class="reflection-evidence">
     <div>
       <div class="eyebrow">「존중」 강의 속 실습</div>
@@ -114,6 +150,6 @@ export function strengthGuide() {
       <p>오늘은 누가 알아주지 않아도 내가 잘했다고 생각하는 일 하나를 골라 보세요. 다섯 가지가 다 떠오르지 않아도 괜찮아요.</p>
       ${lesson('blind','존중 · 내 단점은 잘 보이는데 장점은 왜 어려울까')}
     </div>
-    <p class="guide-sources">내면소통연구소 강의 목차 ${lectureOutlines()}</p>
+    <p class="guide-sources">내면소통연구소 여섯 강의 목차 ${lectureOutlines()}</p>
   </div>`;
 }

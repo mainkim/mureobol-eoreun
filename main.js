@@ -8,7 +8,7 @@ import {renderInner,bindInner,innerEntry} from './inner.js';
 import {requestMaterial} from './privacy.js';
 import {renderPractices,bindPractices,practiceEntry,renderQuestionnaireLink,readingLinks} from './practices.js';
 import {clipTime,practiceClips} from './clip-policy.js';
-import {bookCitation} from './book-notes.js';
+import {bookCitation,bookNotes} from './book-notes.js';
 import {closeClip} from './clip-player.js';
 import {renderAffirmation,bindAffirmation} from './affirmation.js';
 import {renderTogether,bindTogether} from './respect.js';
@@ -148,7 +148,7 @@ view.onclick=async e=>{
  if(el.dataset.inner){
   lectureChoice=practiceEntry(el.dataset.inner)||innerEntry(Number(el.dataset.inner));
   topic={0:'inner',1:lectureChoice.category};
-  choice=['joohan',lectureChoice.question,lectureChoice.reflection||'이 관점을 내 상황에 비추어 볼 때, 내가 먼저 돌아볼 점은 무엇인가요?',lectureChoice.answer];
+  choice=['joohan',lectureChoice.question,lectureChoice.reflection||bookNotes[lectureChoice.id]?.prompt||'이 관점을 내 상황에 비추어 볼 때, 내가 먼저 돌아볼 점은 무엇인가요?',lectureChoice.answer];
   question=choice[2];source='';draft='';date='';packId='';location.hash='pack';return;
  }
  if(el.dataset.topic){lectureChoice=null;concern=$('#concern')?.value.trim()||'';topic=topics.find(t=>t[0]===el.dataset.topic);location.hash='records/'+topic[0]}

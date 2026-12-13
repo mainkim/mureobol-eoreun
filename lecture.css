@@ -265,3 +265,32 @@
 }
 .lecture-page .book-note { border-color: #547578; }
 .lecture-page .book-note .eyebrow { color: #354e50; font-weight: 650; }
+.lecture-page .book-question {
+  margin: -8px 0 22px;
+  padding: 14px 18px;
+  background: #f6efe4;
+  color: #3e312c;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.lecture-page .book-question p { margin: 4px 0 0; font-size: 16px; line-height: 1.65; }
+
+.practice-topics > span { display: block; white-space: nowrap; }
+.lecture-page .practice-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 40px 0 14px;
+  font-size: clamp(23px, 2.4vw, 30px);
+  color: #233953;
+}
+.lecture-page .practice-heading:first-child { margin-top: 18px; }
+.practice-heading > span {
+  color: #90502f;
+  font: 600 14px/1.5 var(--app-font);
+  letter-spacing: .04em;
+}
+@media (max-width: 370px) {
+  .lecture-page .practice-topics { font-size: 14px; }
+  .questionnaire-link-text > .practice-topics { font-size: 12px; }
+}

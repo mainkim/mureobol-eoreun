@@ -1,4 +1,4 @@
-import {bookNotes} from './book-notes.js';
+import {bookSearchText} from './book-notes.js';
 
 export function clipTime(value){const s=Math.floor(value),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+(h?String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')}
 export function clipParameters(record){
@@ -17,6 +17,6 @@ export function matchesPractice(record, search, topic) {
   const normalize = value => value.normalize('NFC').toLowerCase().replace(/\s+/gu,'');
   const term = normalize(search);
   if (!term) return true;
-  const text = [record.question,record.answer,record.keywords,bookNotes[record.id]?.text,...clips.flatMap(c=>[c.practice,c.evidence])];
+  const text = [record.question,record.answer,record.keywords,bookSearchText(record.id),...clips.flatMap(c=>[c.practice,c.evidence])];
   return text.some(value=>value && normalize(value).includes(term));
 }

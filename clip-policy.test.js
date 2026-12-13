@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {clipParameters,clipTime,practiceClips,matchesPractice} from './clip-policy.js';
+import {lectureIds,topics,topicRows,orderPractices} from './practice-topics.js';
 import {drawTitle} from './title-drawing.js';
 const readings=JSON.parse(readFileSync(new URL('./readings.json',import.meta.url)));
 const records=JSON.parse(readFileSync(new URL('./practices.json',import.meta.url)));
@@ -9,6 +10,19 @@ const original=JSON.parse(readFileSync(new URL('./inner.json',import.meta.url)))
 const find=id=>records.find(r=>r.id===id);
 const videos={감사:'2VTv6WW8Kn8',수용:'ZCty0wvogDo',용서:'hw4_kLaHOMg',연민:'ENm40KZM1_g',사랑:'vNqK0GhTP6s',존중:'kLizfh-5vuE'};
 const durations={감사:7081,수용:6138,용서:5737,연민:6506,사랑:5793,존중:7144};
+
+test('the archive and search results follow the two triples from pages 23–24',()=>{
+ const expected=['용서','연민','사랑','수용','감사','존중'];
+ assert.deepEqual(topics,expected);
+ assert.deepEqual(topicRows,[expected.slice(0,3),expected.slice(3)]);
+ assert.deepEqual(lectureIds,videos);
+ const ordered=orderPractices(records);
+ assert.deepEqual([...new Set(ordered.map(r=>r.practice))],expected);
+ assert.deepEqual(ordered,expected.flatMap(topic=>records.filter(r=>r.practice===topic)));
+ assert.equal(ordered.length,38);
+ assert.deepEqual(ordered.filter(r=>matchesPractice(r,'','존중')).filter(r=>r.practice==='사랑').map(r=>r.id),['p19']);
+ assert.equal(ordered.filter(r=>matchesPractice(r,'','사랑')).filter(r=>r.id==='p19').length,1);
+});
 
 test('the earlier 18 and 38 entries remain distinct from the 20 additions',()=>{
  assert.equal(records.length,38);
