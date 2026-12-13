@@ -19,9 +19,9 @@ test('the earlier 18 and 38 entries remain distinct from the 20 additions',()=>{
   assert.ok(r.answer && r.provenance && r.evidence);
  }
 });
-test('all 40 source intervals point to the correct official outline and video at the stated time',()=>{
+test('all 41 source intervals point to the correct official outline and video at the stated time',()=>{
  const all=records.flatMap(practiceClips);
- assert.equal(all.length,40);
+ assert.equal(all.length,41);
  for(const clip of all){
   const {videoId,startSeconds,endSeconds}=clipParameters(clip);
   assert.equal(videoId,videos[clip.practice]);
@@ -37,15 +37,26 @@ test('all 40 source intervals point to the correct official outline and video at
 test('both lecture filters find the same marriage question with three independent clips',()=>{
  const record=find('p19');
  assert.deepEqual(practiceClips(record).map(clipParameters),[
-  {videoId:videos.사랑,startSeconds:3451,endSeconds:3497},
+  {videoId:videos.사랑,startSeconds:3419,endSeconds:3497},
   {videoId:videos.존중,startSeconds:6027,endSeconds:6060},
   {videoId:videos.존중,startSeconds:6124,endSeconds:6155}
  ]);
+ assert.match(record.answer,/경멸.*존 가트맨.*이혼을 예측.*\n\n.*존중 고백/);
+ assert.equal(record.support.url,'https://www.gottman.com/blog/the-four-horsemen-contempt/');
  for(const topic of ['사랑','존중','']){
-  for(const term of ['부부','경멸','존중고백','존중 고백','사랑고백','부부 싸움']) assert.ok(matchesPractice(record,term,topic));
+  for(const term of ['부부','경멸','가트맨','이혼 예측','존중고백','존중 고백','사랑고백','부부 싸움']) assert.ok(matchesPractice(record,term,topic));
  }
  assert.equal(matchesPractice(record,'부부','연민'),false);
  assert.equal(matchesPractice(find('p1'),'감사','감사'),true);
+});
+test('the relationship anxiety entry links both the actual question and the explanation of confluent love',()=>{
+ const record=find('p22');
+ assert.deepEqual(practiceClips(record).map(clipParameters),[
+  {videoId:videos.사랑,startSeconds:5615,endSeconds:5657},
+  {videoId:videos.사랑,startSeconds:3713,endSeconds:3823}
+ ]);
+ assert.match(record.answer,/로맨틱 러브.*집착.*\n\n.*컨플루언트 러브.*합리적 사랑/);
+ for(const term of ['연락 불안','로맨틱러브','집착','컨플루언트 러브','합리적 사랑']) assert.ok(matchesPractice(record,term,'사랑'));
 });
 test('YouTube requests include an absolute end time and reject incomplete ranges',()=>{
  const first=find('p1');
