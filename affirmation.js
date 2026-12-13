@@ -4,14 +4,10 @@ import {makeAIPraise,makePraise,preparePraiseVoice,speakPraise,stopPraise} from 
 import {isWarmVoiceCached,playWarmVoice} from './warm-voice.js';
 import {bindReflection, renderReflection} from './respect.js';
 
-const duration = 180;
-const examples = [
-  '약속 장소에 10분 일찍 도착해요',
-  '친구의 이야기를 끊지 않고 들어요',
-  '처음 가는 동네에서도 길을 잘 찾아요',
-  '비 오는 날에도 집에서 스트레칭해요',
-  '사진 찍을 때 좋은 빛을 잘 찾아요',
-];
+import {createInterview,prompts} from './interview.js';
+import teacherURL from './interview-teacher.webp';
+import nodURL from './interview-nod.mp4';
+
 // Transcript for the bundled example recording.
 const demoPraise = `김치볶음밥을 정말 맛있게 만들 수 있는 걸 보면, 익숙한 재료의 맛을 살려 한 끼를 완성하는 솜씨가 근사해요.
 
@@ -48,11 +44,15 @@ function playExample({signal,onStart}) {
 
 export function renderAffirmation() {
   return `<section class="affirmation">
-    <div class="affirmation-intro lecture-scene">
-      <span class="eyebrow">김주환 교수의 강점 발견 인터뷰에서</span>
-      <h1>자기긍정 훈련</h1>
-      <p>고민을 꺼내기 전에,<br>내가 가진 좋은 점부터 살펴봐요.</p>
-    </div>
+    <figure class="interviewer">
+      <img src="${teacherURL}" width="960" height="1200" fetchpriority="high"
+        alt="책장 앞에 앉아 눈을 맞추며 미소 짓는 둥근 안경의 선생님">
+      <video muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true" preload="none" src="${nodURL}"></video>
+      <figcaption>
+        <span>자기긍정 훈련</span>
+        <h1>강점 발견 인터뷰</h1>
+      </figcaption>
+    </figure>
     <figure class="affirmation-listener" hidden>
       <img src="${import.meta.env.BASE_URL}art/affirmation-listener.webp" loading="lazy" width="960" height="1200"
         alt="눈을 맞추며 부드럽게 미소 짓는 사람의 삽화">
@@ -61,31 +61,41 @@ export function renderAffirmation() {
       <a class="affirmation-skip" href="#ask">건너뛰고 고민 살펴보기 →</a>
       <p id="affirmation-status" class="hint" role="status"></p>
       <section id="affirmation-ready">
-        <div class="affirmation-time" aria-hidden="true">03<span>:</span>00</div>
-        <h2>당신은 무엇을 잘하나요?</h2>
-        <p>3분 동안 내가 잘하는 일을 다섯 가지 적어 보세요. 내가 쓴 장점을 다른 목소리로 다시 들어볼 수 있어요.</p>
+        <div class="interview-meta"><span class="time-icon" aria-hidden="true"></span>3분 <span>·</span> 질문 5개</div>
+        <h2>${prompts[0][0]}</h2>
+        <p>제가 한 가지씩 여쭤볼게요. 편하게 답해 주세요. 다섯 가지 이야기를 모아, 당신이 잘하는 일을 목소리로 들려드릴게요.</p>
         ${writingTip}
         <button type="button" id="affirmation-start">3분 시작하기 →</button>
         <a class="together-direct" href="#together">주변 사람의 강점 찾기 →</a>
       </section>
       <form id="affirmation-form" hidden autocomplete="off">
-        <h2>당신은 무엇을 잘하나요?</h2>
-        <div class="affirmation-clock">
-          <span>남은 시간</span>
-          <time role="timer" id="affirmation-clock">03:00</time>
+        <div id="interview-turn">
+          <div class="interview-meter">
+            <span id="interview-step"></span>
+            <div class="interview-steps" aria-hidden="true">${prompts.map(()=>'<i></i>').join('')}</div>
+            <span class="interview-meta"><span class="time-icon" aria-hidden="true"></span><time role="timer" aria-label="남은 시간" id="affirmation-clock">03:00</time></span>
+          </div>
+          <div id="interview-previous" hidden>
+            <p dir="auto"></p>
+            <button type="button" class="interview-text" aria-label="이전 답 수정하기">수정</button>
+          </div>
+          <h2 id="interview-question" aria-live="polite" aria-atomic="true"></h2>
+          <p class="hint" id="interview-tip"></p>
+          <textarea id="interview-answer" rows="2" maxlength="100" aria-labelledby="interview-question"
+            aria-describedby="interview-tip" enterkeyhint="next" dir="auto"></textarea>
+          <div class="interview-controls">
+            <button id="interview-cancel" type="button" class="interview-text" hidden>수정 취소</button>
+            <button type="submit" id="interview-next" disabled>답하기 →</button>
+          </div>
         </div>
-        <progress id="affirmation-progress" max="${duration}" value="${duration}" aria-label="남은 시간"></progress>
-        ${writingTip}
-        <div class="affirmation-fields">
-          ${examples.map((example,index)=>`<div class="affirmation-field">
-            <label for="strength-${index}"><span class="affirmation-sr">장점 </span>${index+1}</label>
-            <input id="strength-${index}" type="text" maxlength="100" placeholder="예: ${example}" enterkeyhint="${index===examples.length-1?'done':'next'}">
-          </div>`).join('')}
+        <div id="interview-review" hidden>
+          <div class="eyebrow" id="interview-overline"></div>
+          <h2 id="interview-title" tabindex="-1"></h2>
+          <ol id="interview-notes"></ol>
         </div>
-        <p id="affirmation-count" class="hint">0 / 5가지</p>
-        <p id="affirmation-empty-tip" class="hint">비워 두고 누르면 예시 음성을 바로 들을 수 있어요.</p>
-        <div class="actions">
-          <button id="affirmation-finish" type="submit">존중 고백 훈련하기</button>
+        <div id="interview-finish">
+          <p id="affirmation-empty-tip" class="hint">비워 두고 누르면 예시 음성을 바로 들을 수 있어요.</p>
+          <button id="affirmation-finish" type="button">존중 고백 훈련하기</button>
           <button id="affirmation-reset" type="button" class="quiet" hidden>다시 시작하기</button>
         </div>
       </form>
@@ -115,7 +125,7 @@ export function renderAffirmation() {
     </div>
     ${renderReflection()}
     <div class="affirmation-source">
-      <p>김주환 교수의 존중 강의에서 소개한 ‘강점 발견 인터뷰’를 물어볼어른의 3분 연습으로 만들었어요.</p>
+      <p>김주환 교수의 존중 강의에서 소개한 ‘강점 발견 인터뷰’를 물어볼어른의 3분 연습으로 만들었어요. 화면 속 선생님은 가상의 인물이며, 질문은 연습에 맞게 구성했어요.</p>
       <div class="actions">
         <button type="button" class="quiet" id="affirmation-source-play">강의에서 듣기 · 1:20:33</button>
         <a href="https://www.youtube.com/watch?v=${source.videoId}&amp;t=${source.startSeconds}s" target="_blank" rel="noreferrer">원본 영상 ↗</a>
@@ -129,12 +139,19 @@ export function bindAffirmation(view) {
   const element = id=>view.querySelector('#'+id);
   const form = element('affirmation-form');
   const ready = element('affirmation-ready');
-  const fields = Array.from(form.querySelectorAll('input'));
+  const interviewer = view.querySelector('.interviewer');
+  const video = interviewer.querySelector('video');
+  const turn = element('interview-turn');
+  const summary = element('interview-review');
+  const previous = element('interview-previous');
+  const steps = Array.from(turn.querySelectorAll('.interview-steps i'));
+  const answer = element('interview-answer');
+  const next = element('interview-next');
+  const cancel = element('interview-cancel');
+  const finishArea = element('interview-finish');
   const finish = element('affirmation-finish');
   const reset = element('affirmation-reset');
   const clock = element('affirmation-clock');
-  const progress = element('affirmation-progress');
-  const count = element('affirmation-count');
   const emptyTip = element('affirmation-empty-tip');
   const status = element('affirmation-status');
   const play = element('affirmation-play');
@@ -151,15 +168,13 @@ export function bindAffirmation(view) {
   const exampleWrite = element('affirmation-example-write');
   const sourcePlayer = element('affirmation-source-player');
   const section = view.querySelector('.affirmation');
-  const intro = section.querySelector('.affirmation-intro');
   const skip = section.querySelector('.affirmation-skip');
   const portrait = section.querySelector('.affirmation-listener');
   const refine = new AbortController();
   let playback;
   let exampleMode = false;
-  let deadline = 0;
+  let session;
   let timer;
-  let draft = [];
   let reviewed = false;
   const reflection = bindReflection(view, () => {
     endPlayback();
@@ -168,36 +183,119 @@ export function bindAffirmation(view) {
 
   preparePraiseVoice();
 
-  const strengths = ()=>draft.map(value=>value.trim()).filter(Boolean);
-  const updateCount = ()=>{
-    const entered = strengths().length;
-    count.textContent = entered+' / '+fields.length+'가지';
-    emptyTip.hidden = entered>0;
-    finish.disabled = Boolean(deadline)&&entered>0&&entered<fields.length;
-  };
+  // The interviewer reacts only to deliberate actions, never to individual keystrokes.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function still() {
+    video.pause();
+    video.classList.remove('is-nodding');
+  }
+  function nod() {
+    if (reduceMotion.matches || document.hidden || !video.paused) return;
+    video.muted = true;
+    video.currentTime = 0;
+    video.play().catch(still);
+  }
+  video.onplaying = () => video.classList.add('is-nodding');
+  video.onended = video.onerror = still;
+  reduceMotion.addEventListener('change',still);
+
+  const viewport = window.visualViewport;
+  function fitInterview() {
+    const compact = Boolean(session && !session.reviewing && viewport &&
+      viewport.scale === 1 && window.innerHeight - viewport.height > 130);
+    section.classList.toggle('with-keyboard',compact);
+    if (compact && document.activeElement === answer) section.scrollIntoView({block:'start'});
+  }
+  viewport?.addEventListener('resize',fitInterview);
+  function frameTurn() {
+    fitInterview();
+    if (section.getBoundingClientRect().top < 0) section.scrollIntoView({block:'start'});
+  }
+
+  function controls() {
+    next.disabled = !answer.value.trim();
+    const demo = !session.answers.length && !answer.value.trim();
+    finishArea.hidden = !demo;
+    finishArea.classList.toggle('is-example',demo);
+    emptyTip.hidden = !demo;
+  }
+
+  function edit(index) {
+    if (session.edit(index,Date.now())) ask();
+    else if (session.expired) review();
+  }
+
+  function ask() {
+    const {index,answers,editing,value} = session;
+    const [question,example] = prompts[index];
+    turn.hidden = false;
+    summary.hidden = true;
+    clock.parentElement.hidden = !session.timed;
+    element('interview-step').textContent = (editing?'수정 ':'질문 ') + (index+1) + ' / ' + prompts.length;
+    steps.forEach((step,i)=>step.className = i===index?'current':i<answers.length?'filled':'');
+    previous.hidden = !index || editing;
+    previous.querySelector('p').textContent = answers[index-1] || '';
+    element('interview-question').textContent = question;
+    element('interview-tip').textContent = !index
+      ? '작은 일도 좋아요. 한 장면이 떠오르도록 말해 주세요.'
+      : '다른 장점이 먼저 떠오르면 그걸 적어도 좋아요.';
+    answer.value = value;
+    answer.placeholder = '예) ' + example;
+    answer.enterKeyHint = editing || index===prompts.length-1 ? 'done' : 'next';
+    cancel.hidden = !editing;
+    next.textContent = editing ? '수정 완료' : index===prompts.length-1 ? '마지막 답 건네기 →' : '답하기 →';
+    controls();
+    answer.focus({preventScroll:true});
+    frameTurn();
+  }
+
+  function review() {
+    clearInterval(timer);
+    const {answers,expired} = session;
+    turn.hidden = true;
+    summary.hidden = false;
+    element('interview-overline').textContent = expired ? '3분이 지났어요' : '다섯 가지 이야기를 들었어요';
+    const title = element('interview-title');
+    title.textContent = !answers.length ? '예시로 먼저 들어볼까요?' :
+      expired ? '여기까지 들려주신 이야기예요.' : '제가 잘 받아 적었나요?';
+    const notes = element('interview-notes');
+    notes.replaceChildren();
+    answers.forEach((reply,index)=>{
+      const item = document.createElement('li');
+      const line = document.createElement('span');
+      line.dir = 'auto';
+      line.textContent = reply;
+      item.append(line);
+      if (!expired) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'interview-text';
+        button.textContent = '수정';
+        button.setAttribute('aria-label',(index+1)+'번째 답 수정하기');
+        button.onclick = ()=>edit(index);
+        item.append(button);
+      }
+      notes.append(item);
+    });
+    finishArea.classList.remove('is-example');
+    finishArea.hidden = false;
+    emptyTip.hidden = Boolean(answers.length);
+    reset.hidden = !expired;
+    title.focus({preventScroll:true});
+    frameTurn();
+  }
 
   function tick() {
-    if (!deadline) return;
-    const remaining = Math.max(0,Math.ceil((deadline-Date.now())/1000));
-    clock.textContent = String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
-    progress.value = remaining;
-    if (remaining>0) return;
-    deadline = 0;
-    clearInterval(timer);
-    fields.forEach((field,index)=>{
-      field.value = draft[index];
-      field.readOnly = true;
-    });
-    reset.hidden = false;
-    updateCount();
-    status.textContent = strengths().length
-      ? '3분이 지났어요. 지금까지 적은 장점을 다시 들어 보세요.'
-      : '3분이 지났어요. 예시 음성을 듣거나 다시 시작할 수 있어요.';
+    if (!session?.timed) return;
+    const left = session.tick(Date.now());
+    clock.textContent = String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+    if (session.expired) review();
   }
 
   function showResult(show) {
     section.classList.toggle('is-listening',show);
-    intro.hidden = skip.hidden = show;
+    section.classList.toggle('is-interviewing',!show);
+    interviewer.hidden = skip.hidden = show;
     portrait.hidden = result.hidden = !show;
     form.hidden = show;
     if (show) element('affirmation-audio-status').append(status);
@@ -213,15 +311,12 @@ export function bindAffirmation(view) {
     showResult(false);
     reset.hidden = true;
     status.textContent = '';
-    form.reset();
-    draft = fields.map(()=> '');
-    fields.forEach(field=>field.readOnly=false);
-    deadline = Date.now()+duration*1000;
-    updateCount();
-    tick();
     clearInterval(timer);
+    session = createInterview(Date.now());
+    tick();
     timer = setInterval(tick,250);
-    fields[0].focus();
+    ask();
+    nod();
   }
 
   function setPlaying(playing) {
@@ -248,25 +343,44 @@ export function bindAffirmation(view) {
   };
   reset.onclick = start;
   exampleWrite.onclick = start;
-  form.oninput = ()=>{
+  previous.querySelector('button').onclick = ()=>edit(session.index-1);
+  cancel.onclick = ()=>{
     tick();
-    if (!deadline) return;
-    draft = fields.map(field=>field.value);
-    updateCount();
+    if (session.expired) return;
+    session.cancelEdit();
+    if (session.reviewing) review();
+    else ask();
   };
-  form.onkeydown = event=>{
-    const index = fields.indexOf(event.target);
-    if (event.key!=='Enter'||event.isComposing||!deadline||index<0||index>=fields.length-1) return;
-    event.preventDefault();
-    fields[index+1].focus();
+  answer.oninput = ()=>{
+    session.type(answer.value,Date.now());
+    if (session.expired) review();
+    else controls();
   };
-  form.onsubmit = async event=>{
+  answer.onkeydown = event=>{
+    if (event.key!=='Enter' || event.shiftKey || event.isComposing || event.keyCode===229) return;
     event.preventDefault();
+    if (!event.repeat && !next.disabled) form.requestSubmit(next);
+  };
+  form.onsubmit = event=>{
+    event.preventDefault();
+    if (turn.hidden || form.hidden) return;
+    if (!session.accept(Date.now())) {
+      if (session.expired) review();
+      return;
+    }
+    nod();
+    if (session.reviewing) review();
+    else ask();
+  };
+  finish.onclick = async ()=>{
+    if (form.hidden || finishArea.hidden) return;
     tick();
-    const entered = strengths();
-    if (deadline&&entered.length>0&&entered.length<fields.length) return;
+    if (!session.reviewing && (session.answers.length || session.value.trim())) return;
+    const entered = session.answers;
     clearInterval(timer);
-    deadline = 0;
+    session = null;
+    fitInterview();
+    still();
     exampleMode = entered.length===0;
     closeClip();
     reflection.show(exampleMode);
@@ -370,6 +484,9 @@ export function bindAffirmation(view) {
   return ()=>{
     clearInterval(timer);
     refine.abort();
+    still();
+    viewport?.removeEventListener('resize',fitInterview);
+    reduceMotion.removeEventListener('change',still);
     endPlayback();
     document.removeEventListener('visibilitychange',tick);
   };
