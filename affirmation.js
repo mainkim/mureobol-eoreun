@@ -5,7 +5,8 @@ import {isWarmVoiceCached,playWarmVoice} from './warm-voice.js';
 import {bindReflection, renderReflection} from './respect.js';
 
 import {createInterview,prompts} from './interview.js';
-import teacherURL from './interview-teacher.webp';
+import hostURL from './interview-teacher.webp';
+import listenerURL from './interview-listener.webp';
 import nodURL from './interview-nod.mp4';
 
 // Transcript for the bundled example recording.
@@ -45,8 +46,8 @@ function playExample({signal,onStart}) {
 export function renderAffirmation() {
   return `<section class="affirmation">
     <figure class="interviewer">
-      <img src="${teacherURL}" width="960" height="1200" fetchpriority="high"
-        alt="책장 앞에 앉아 눈을 맞추며 미소 짓는 둥근 안경의 선생님">
+      <img src="${hostURL}" width="864" height="1152" fetchpriority="high"
+        alt="스튜디오에서 마이크를 들고 눈을 맞추며 미소 짓는 인터뷰 진행자">
       <video muted playsinline disablepictureinpicture disableremoteplayback aria-hidden="true" preload="none" src="${nodURL}"></video>
       <figcaption>
         <span>자기긍정 훈련</span>
@@ -54,8 +55,8 @@ export function renderAffirmation() {
       </figcaption>
     </figure>
     <figure class="affirmation-listener" hidden>
-      <img src="${import.meta.env.BASE_URL}art/affirmation-listener.webp" loading="lazy" width="960" height="1200"
-        alt="눈을 맞추며 부드럽게 미소 짓는 사람의 삽화">
+      <img src="${listenerURL}" loading="lazy" width="864" height="1152"
+        alt="아이보리색 재킷을 입고 정면을 바라보며 미소 짓는 존중 고백 진행자">
     </figure>
     <div class="affirmation-work">
       <a class="affirmation-skip" href="#ask">건너뛰고 고민 살펴보기 →</a>
@@ -125,7 +126,7 @@ export function renderAffirmation() {
     </div>
     ${renderReflection()}
     <div class="affirmation-source">
-      <p>김주환 교수의 존중 강의에서 소개한 ‘강점 발견 인터뷰’를 물어볼어른의 3분 연습으로 만들었어요. 화면 속 선생님은 가상의 인물이며, 질문은 연습에 맞게 구성했어요.</p>
+      <p>김주환 교수의 존중 강의에 나오는 ‘강점 발견 인터뷰’를 바탕으로 물어볼어른이 만든 3분 연습이에요. 질문과 음성은 이 연습을 위해 따로 준비했어요.</p>
       <div class="actions">
         <button type="button" class="quiet" id="affirmation-source-play">강의에서 듣기 · 1:20:33</button>
         <a href="https://www.youtube.com/watch?v=${source.videoId}&amp;t=${source.startSeconds}s" target="_blank" rel="noreferrer">원본 영상 ↗</a>
