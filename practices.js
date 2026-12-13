@@ -53,6 +53,35 @@ function clipPlaylist(clips, id) {
   </div>`;
 }
 
+function researchNote({research, support}) {
+ const result = research.sources.find(source => source.year === 2000);
+ const link = (href, label) => `<a href="${esc(href)}" target="_blank" rel="noreferrer">${esc(label)} ↗</a>`;
+ return `<aside class="study-note" aria-label="관련 연구 해설">
+  <span class="eyebrow">관련 연구 · 물어볼어른 해설</span>
+  <h3>${esc(research.heading)}</h3>
+  <p>${esc(research.example)}</p>
+  <p>${esc(research.method)}</p>
+  <p>${esc(research.finding)}</p>
+  <div class="study-links">
+   ${link(result.url,'14년 추적 논문 · 742쪽')}
+   ${link(support.url,support.label)}
+  </div>
+  <details class="study-library">
+   <summary>연구 논문 3편과 저서 1권 보기</summary>
+   <p class="hint">${esc(research.limitation)}</p>
+   <ol>${research.sources.map(source => `<li>
+    <strong>${esc(source.authors)} (${source.year})</strong>
+    <p>${esc(source.text)}</p>
+    <cite lang="en">${esc(source.title)}. ${esc(source.publication)}</cite>
+    <div class="study-links">
+     ${link(source.url,source.label)}
+     ${source.doi ? link('https://doi.org/'+source.doi,'DOI '+source.doi) : ''}
+    </div>
+   </li>`).join('')}</ol>
+  </details>
+ </aside>`;
+}
+
 function card(record, open = false) {
  const clips = practiceClips(record);
  const multiple = clips.length > 1;
@@ -61,8 +90,8 @@ function card(record, open = false) {
   <summary>${esc(record.question)}</summary>
   <div class="qa-content">
    <p class="eyebrow">${esc(record.category)} · 김주환 교수 강의 요약</p>
-   ${record.answer.split('\n\n').map(p=>`<p>${esc(p)}</p>`).join('')}
-   ${record.support ? `<a class="source-links" href="${esc(record.support.url)}" target="_blank" rel="noreferrer">${esc(record.support.label)} ↗</a>` : ''}
+   ${record.answer.split('\n\n').map((p,i)=>`<p>${esc(p)}</p>${i===0 && record.research ? researchNote(record)+'<span class="eyebrow">존중 · 김주환 교수 강의 요약</span>' : ''}`).join('')}
+   ${record.support && !record.research ? `<a class="source-links" href="${esc(record.support.url)}" target="_blank" rel="noreferrer">${esc(record.support.label)} ↗</a>` : ''}
    <div class="clip-card">
     ${multiple ? clipPlaylist(clips,record.id) : clipPoster(clips[0],record.id)}
     <div class="clip-mount" data-mount="${record.id}"></div>

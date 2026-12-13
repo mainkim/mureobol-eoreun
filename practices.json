@@ -3,8 +3,8 @@
     "id": "p19",
     "category": "사랑 · 존중",
     "question": "부부끼리 잘 지내고 싶은데, 특히 피해야 할 게 있을까요?",
-    "answer": "김주환 교수는 부부 사이에서 특히 조심해야 할 태도로 상대를 깔보고 무시하는 ‘경멸’을 꼽습니다. 그 근거로 부부의 대화를 관찰하고 이후 결혼 생활을 추적한 존 가트맨의 연구를 소개합니다. 부부가 대화할 때 드러나는 경멸이 훗날 이혼을 예측하는 가장 강력한 신호였다는 설명입니다.\n\n그렇다면 평소에 존중하는 마음을 어떻게 전할 수 있을까요? 김 교수는 사랑한다고 고백하듯, 배우자의 어떤 점을 존중하는지 구체적으로 말해 보는 ‘존중 고백’을 권합니다. 쑥스럽다면 배우자의 장점을 떠올리며 마음속으로 먼저 해 봐도 좋습니다.",
-    "keywords": "부부|부부관계|부부싸움|남편|아내|배우자|결혼생활|사랑 고백|존중 고백|무시|경멸|갈등|다툼|이혼|존경|존 가트맨|존 가트만|이혼 예측|부부 대화",
+    "answer": "김주환 교수는 부부 사이에서 특히 조심해야 할 태도로 상대를 깔보고 무시하는 ‘경멸’을 꼽습니다. 존 가트맨의 연구를 소개하며, 부부의 대화에서 드러나는 경멸이 이혼을 예측하는 가장 강력한 신호라고 설명합니다.\n\n그렇다면 평소에 존중하는 마음을 어떻게 전할 수 있을까요? 김 교수는 사랑한다고 고백하듯, 배우자의 어떤 점을 존중하는지 구체적으로 말해 보는 ‘존중 고백’을 권합니다. 쑥스럽다면 배우자의 장점을 떠올리며 마음속으로 먼저 해 봐도 좋습니다.",
+    "keywords": "부부|부부관계|부부싸움|남편|아내|배우자|결혼생활|사랑 고백|존중 고백|무시|경멸|갈등|다툼|이혼|존경|존 가트맨|존 가트만|이혼 예측|부부 대화|Gottman|Levenson|레벤슨|담쌓기|비난|방어|14년 추적|이혼 연구|경멸 연구|부부 연구|Contempt",
     "reflection": "최근 배우자의 어떤 모습을 보며 존중하는 마음이 들었나요? 그 마음을 어떤 말로 전하고 싶나요?",
     "practice": "사랑",
     "videoId": "vNqK0GhTP6s",
@@ -71,7 +71,55 @@
     "provenance": "김주환 교수 강의를 바탕으로 물어볼어른이 재구성한 문답입니다.",
     "support": {
       "url": "https://www.gottman.com/blog/the-four-horsemen-contempt/",
-      "label": "가트맨 연구소 해설 · 경멸과 이혼 예측"
+      "label": "가트맨 연구소의 경멸 해설"
+    },
+    "research": {
+      "heading": "부부 79쌍을 14년간 추적해 보니",
+      "example": "상대의 말투를 흉내 내며 비웃거나 말끝마다 코웃음을 치는 것도 경멸의 표현일 수 있습니다. 가트맨 연구소는 그 밑에 자신이 상대보다 우월하다는 태도가 깔려 있다고 설명합니다.",
+      "method": "존 가트맨과 로버트 레벤슨은 부부 79쌍이 그날 있었던 일과 평소 의견이 갈리는 문제를 두고 각각 15분씩 나눈 대화를 분석했습니다. 특히 갈등을 이야기할 때 비난·경멸·방어·담쌓기가 얼마나 자주 나타나는지 살폈습니다.",
+      "finding": "14년 동안 22쌍이 이혼했습니다. 비교적 일찍 이혼한 9쌍은 나중에 이혼한 13쌍보다 갈등을 이야기할 때 남편과 아내 모두 경멸을 더 자주 드러냈습니다.",
+      "limitation": "연구진은 여러 행동과 감정 표현을 함께 분석했습니다. 경멸 한 가지로 특정 부부의 이혼 여부를 단정할 수는 없습니다.",
+      "sources": [
+        {
+          "year": 1992,
+          "authors": "Gottman, J. M., & Levenson, R. W.",
+          "title": "Marital Processes Predictive of Later Dissolution: Behavior, Physiology, and Health",
+          "publication": "Journal of Personality and Social Psychology, 63(2), 221–233.",
+          "text": "1983년과 1987년에 부부 73쌍을 조사했습니다. 갈등 대화에서 긍정적인 반응과 부정적인 반응의 균형이 달랐던 두 집단은 이후 결혼 만족도와 별거 비율에서도 차이를 보였습니다.",
+          "url": "https://bpl.studentorg.berkeley.edu/docs/41-Marital%20Processes92.pdf",
+          "label": "논문 원문",
+          "doi": "10.1037/0022-3514.63.2.221"
+        },
+        {
+          "year": 1993,
+          "authors": "Gottman, J. M.",
+          "title": "A Theory of Marital Dissolution and Stability",
+          "publication": "Journal of Family Psychology, 7(1), 57–75.",
+          "text": "이 논문에 소개된 분석에서 분노 자체는 별거나 이혼을 예측하지 못했습니다. 반면 남편과 아내가 각각 드러낸 경멸은 이후 이혼과 관련이 있었습니다.",
+          "url": "https://www.johngottman.net/wp-content/uploads/2011/05/A-theory-of-marital-dissolution-and-stability.pdf#page=6",
+          "label": "논문 원문 · PDF 6쪽",
+          "doi": "10.1037/0893-3200.7.1.57"
+        },
+        {
+          "year": 1994,
+          "authors": "Gottman, J. M.",
+          "title": "What Predicts Divorce? The Relationship Between Marital Processes and Marital Outcomes",
+          "publication": "Lawrence Erlbaum Associates.",
+          "text": "가트맨이 부부의 대화 관찰과 설문 연구를 종합한 저서입니다. 관계를 해치는 네 가지 대화 방식인 비난, 경멸, 방어, 담쌓기를 이해하는 데 도움이 됩니다.",
+          "url": "https://books.google.com/books/about/What_Predicts_Divorce.html?id=vk8-vgAACAAJ",
+          "label": "저서 정보"
+        },
+        {
+          "year": 2000,
+          "authors": "Gottman, J. M., & Levenson, R. W.",
+          "title": "The Timing of Divorce: Predicting When a Couple Will Divorce Over a 14-Year Period",
+          "publication": "Journal of Marriage and the Family, 62(3), 737–745.",
+          "text": "이혼 시기에 따라 중요한 신호가 달랐습니다. 비교적 이른 이혼을 예측할 때는 갈등 속에서 드러난 경멸과 방어적 태도가, 늦은 이혼을 예측할 때는 일상 대화와 갈등 대화에서 긍정적인 감정 표현이 드물었다는 점이 중요했습니다.",
+          "url": "https://bpl.studentorg.berkeley.edu/docs/61-Timing%20of%20Divorce00.pdf#page=6",
+          "label": "논문 원문 · 742쪽",
+          "doi": "10.1111/j.1741-3737.2000.00737.x"
+        }
+      ]
     }
   },
   {

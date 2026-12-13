@@ -49,6 +49,23 @@ test('both lecture filters find the same marriage question with three independen
  assert.equal(matchesPractice(record,'부부','연민'),false);
  assert.equal(matchesPractice(find('p1'),'감사','감사'),true);
 });
+test('p19 separates the lecture from the research and cites three papers and a book',()=>{
+ const record=find('p19');
+ const {method,finding,sources}=record.research;
+ assert.match(method,/79쌍.*15분/);
+ assert.match(finding,/14년.*22쌍.*9쌍.*13쌍/);
+ assert.doesNotMatch(record.answer,/79쌍|14년/);
+ assert.deepEqual(sources.map(s=>s.year),[1992,1993,1994,2000]);
+ assert.deepEqual(sources.filter(s=>s.doi).map(s=>s.doi),[
+  '10.1037/0022-3514.63.2.221','10.1037/0893-3200.7.1.57','10.1111/j.1741-3737.2000.00737.x'
+ ]);
+ for (const item of sources) {
+  assert.ok(item.title && item.publication && item.text && item.authors);
+  assert.equal(new URL(item.url).protocol,'https:');
+  if(item.doi) assert.match(item.url,/\.pdf/);
+ }
+ assert.ok(matchesPractice(record,'레벤슨','존중'));
+});
 test('the relationship anxiety entry links both the actual question and the explanation of confluent love',()=>{
  const record=find('p22');
  assert.deepEqual(practiceClips(record).map(clipParameters),[

@@ -11,12 +11,15 @@ import {clipTime,practiceClips} from './clip-policy.js';
 import {closeClip} from './clip-player.js';
 import {renderAffirmation,bindAffirmation} from './affirmation.js';
 import {renderTogether,bindTogether} from './respect.js';
+import {bindHomeMusic} from './home-music.js';
+import homeTrack from './god-road.mp3';
 const view=document.querySelector('main');
 const storage='mureobol-eoreun.notebook.v1';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>view.querySelector(s);
 let lectureChoice=null;
 let clearAffirmation;
+let clearHomeMusic;
 let concern='',topic,choice,question='',source='',draft='',date='',notice='',matches=[],packId='',generation=0;
 function saved(){try{return JSON.parse(localStorage.getItem(storage)||'[]')}catch{return []}}
 
@@ -35,6 +38,8 @@ function savedLectureReferences(entry){
 }
 function show(){
  generation++;
+ clearHomeMusic?.();
+ clearHomeMusic=undefined;
  clearAffirmation?.();
  clearAffirmation=undefined;
  closeClip();
@@ -43,7 +48,17 @@ function show(){
  document.body.classList.toggle('walking',page==='records');
  if(page==='records') topic=topics.find(item=>item[0]===topicId)||topic||topics[0];
  if(page==='home'){
- view.innerHTML='<section class="hero"><h1>누가 먼저<br>와 봤을까?</h1><p class="hero-purpose">세 사람의 삶을 살펴보고,<br>물어볼 질문을 찾아보세요.</p><a class="btn" href="#prepare">내 고민에서 시작하기 →</a></section>';
+ view.innerHTML=`<section class="hero">
+  <audio src="${homeTrack}" preload="none" loop></audio>
+  <button type="button" class="hero-music" aria-label="god 〈길〉 재생">
+   <span class="music-icon" aria-hidden="true"></span>god · 길
+   <span class="music-action">재생</span>
+  </button>
+  <p class="hero-purpose">어디로 가고 있는지 불안하다면,</p>
+  <h1>내면소통으로<br>두려움에서 자유로워지기</h1>
+  <a class="btn" href="#prepare">강점 발견 인터뷰 시작하기 →</a>
+ </section>`;
+ clearHomeMusic=bindHomeMusic($('.hero'));
  }else if(page==='prepare'){
  view.innerHTML=renderAffirmation();
  clearAffirmation=bindAffirmation(view);

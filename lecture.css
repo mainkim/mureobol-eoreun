@@ -118,6 +118,23 @@
 .lecture-page .qa-content .hint { font-size: 14px; line-height: 1.7; }
 .lecture-page .qa button { margin-top: 10px; }
 .lecture-page .qa-content .eyebrow { font-size: 14px; line-height: 1.5; }
+.study-note {
+  margin: 20px 0 26px;
+  padding: 4px 0 0 clamp(14px, 2vw, 24px);
+  border-left: 3px solid #b47a56;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.study-note h3 { margin: 7px 0 12px; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; }
+.lecture-page .study-note p { margin: 10px 0; font-size: 16px; line-height: 1.7; }
+.study-links { display: flex; flex-wrap: wrap; column-gap: 18px; color: #744126; }
+.study-links a { padding: 7px 0; font-size: 14px; }
+.study-library { margin-top: 10px; border-block: 1px solid #d8cbbb; }
+.lecture-page .study-library summary { padding: 14px 0; font-size: 16px; }
+.study-library ol { margin: 0; padding: 0; list-style: none; }
+.study-library li { padding: 17px 0; border-top: 1px solid #e0d9cf; }
+.study-library strong { font-size: 15px; }
+.study-library cite { display: block; font: 14px/1.55 var(--app-font); color: #565048; }
 .lecture-page #inner-summaries { margin-top: 85px; scroll-margin-top: 24px; }
 .lecture-page .lecture-sheet { border-top: 3px solid #555c73; padding: 22px 0 38px; margin-top: 30px; }
 .lecture-page .lecture-sheet h3 { font-size: 28px; line-height: 1.5; max-width: 30ch; }
