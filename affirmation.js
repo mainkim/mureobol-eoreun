@@ -2,6 +2,7 @@ import './affirmation.css';
 import {closeClip,openClip} from './clip-player.js';
 import {makeAIPraise,makePraise,preparePraiseVoice,speakPraise,stopPraise} from './affirmation-voice.js';
 import {isWarmVoiceCached,playWarmVoice} from './warm-voice.js';
+import {bindReflection, renderReflection} from './respect.js';
 
 const duration = 180;
 const examples = [
@@ -62,9 +63,10 @@ export function renderAffirmation() {
       <section id="affirmation-ready">
         <div class="affirmation-time" aria-hidden="true">03<span>:</span>00</div>
         <h2>당신은 무엇을 잘하나요?</h2>
-        <p>3분 동안 내가 잘하는 일을 다섯 가지 적어 보세요. 다 적으면 그 장점을 바탕으로 칭찬을 들려드려요.</p>
+        <p>3분 동안 내가 잘하는 일을 다섯 가지 적어 보세요. 내가 쓴 장점을 다른 목소리로 다시 들어볼 수 있어요.</p>
         ${writingTip}
         <button type="button" id="affirmation-start">3분 시작하기 →</button>
+        <a class="together-direct" href="#together">주변 사람의 강점 찾기 →</a>
       </section>
       <form id="affirmation-form" hidden autocomplete="off">
         <h2>당신은 무엇을 잘하나요?</h2>
@@ -89,7 +91,7 @@ export function renderAffirmation() {
       </form>
       <section id="affirmation-result" hidden aria-labelledby="affirmation-result-title">
         <div class="eyebrow" id="affirmation-result-kind">존중 고백 훈련</div>
-        <h2 id="affirmation-result-title" tabindex="-1">나에게 건네는 칭찬</h2>
+        <h2 id="affirmation-result-title" tabindex="-1">내 장점을 다시 듣는 시간</h2>
         <p id="affirmation-guidance">편하게 마주 보고, 내가 적은 좋은 점을 천천히 들어보세요.</p>
         <div class="actions affirmation-audio">
           <button type="button" id="affirmation-play" aria-describedby="affirmation-guidance">
@@ -102,14 +104,16 @@ export function renderAffirmation() {
         <div id="affirmation-audio-status"></div>
         <p id="affirmation-download-note" class="hint">첫 재생 때 음성 파일 약 160MB를 내려받아요.</p>
         <details id="affirmation-transcript">
-          <summary>칭찬을 글로 보기</summary>
+          <summary>존중 고백을 글로 보기</summary>
           <p id="affirmation-praise"></p>
         </details>
         <button type="button" id="affirmation-example-write" class="quiet affirmation-next" hidden>내 장점 적기</button>
-        <a class="btn affirmation-next" href="#ask">이제 내 고민 살펴보기 →</a>
+        <button id="affirmation-reflect" type="button" class="affirmation-next">훈련 돌아보기 ↓</button>
+        <a class="together-direct" href="#ask">바로 고민 살펴보기 →</a>
       </section>
       <p class="hint affirmation-privacy">적은 장점은 이 화면에서만 사용돼요.</p>
     </div>
+    ${renderReflection()}
     <div class="affirmation-source">
       <p>김주환 교수의 존중 강의에서 소개한 ‘강점 발견 인터뷰’를 물어볼어른의 3분 연습으로 만들었어요.</p>
       <div class="actions">
@@ -156,6 +160,11 @@ export function bindAffirmation(view) {
   let deadline = 0;
   let timer;
   let draft = [];
+  let reviewed = false;
+  const reflection = bindReflection(view, () => {
+    endPlayback();
+    status.textContent = '';
+  });
 
   preparePraiseVoice();
 
@@ -182,7 +191,7 @@ export function bindAffirmation(view) {
     reset.hidden = false;
     updateCount();
     status.textContent = strengths().length
-      ? '3분이 지났어요. 지금까지 적은 장점으로 칭찬을 들어 보세요.'
+      ? '3분이 지났어요. 지금까지 적은 장점을 다시 들어 보세요.'
       : '3분이 지났어요. 예시 음성을 듣거나 다시 시작할 수 있어요.';
   }
 
@@ -197,6 +206,9 @@ export function bindAffirmation(view) {
 
   function start() {
     endPlayback();
+    closeClip();
+    reflection.reset();
+    reviewed = false;
     ready.hidden = true;
     showResult(false);
     reset.hidden = true;
@@ -227,6 +239,13 @@ export function bindAffirmation(view) {
   }
 
   element('affirmation-start').onclick = start;
+  element('affirmation-reflect').onclick = () => {
+    endPlayback();
+    closeClip();
+    status.textContent = '';
+    reviewed = true;
+    reflection.focus();
+  };
   reset.onclick = start;
   exampleWrite.onclick = start;
   form.oninput = ()=>{
@@ -249,13 +268,15 @@ export function bindAffirmation(view) {
     clearInterval(timer);
     deadline = 0;
     exampleMode = entered.length===0;
+    closeClip();
+    reflection.show(exampleMode);
     exampleWrite.hidden = !exampleMode;
     downloadNote.hidden = exampleMode;
     transcript.open = false;
     playLabel.textContent = '눌러주세요';
     resultKind.textContent = exampleMode ? '존중 고백 훈련 · 예시' : '존중 고백 훈련';
-    resultTitle.textContent = exampleMode ? '예시로 들어보는 존중 고백' : '나에게 건네는 칭찬';
-    guidance.textContent = exampleMode ? '예시 장점을 바탕으로 만든 존중 고백이에요.' : '편하게 마주 보고, 내가 적은 좋은 점을 천천히 들어보세요.';
+    resultTitle.textContent = exampleMode ? '예시로 들어보는 존중 고백' : '내 장점을 다시 듣는 시간';
+    guidance.textContent = exampleMode ? '예시 장점을 바탕으로 만든 존중 고백이에요.' : '내가 적은 장점을 바탕으로 만든 연습용 음성이에요. 편하게 눈을 맞추고 들어보세요.';
     status.textContent = '';
     praiseText.textContent = exampleMode ? demoPraise : makePraise(entered);
     showResult(true);
@@ -271,6 +292,15 @@ export function bindAffirmation(view) {
     const aiPraise = await makeAIPraise(entered,{signal:refine.signal});
     if (aiPraise&&!refine.signal.aborted) praiseText.textContent = aiPraise;
   };
+  function finishListening() {
+    playLabel.textContent = '다시 눌러주세요';
+    status.textContent = exampleMode ? '예시를 다 들었어요.' : '존중 고백을 다 들었어요.';
+    // Keep the reader's place if they have already moved on to the text or the next activity.
+    if (!reviewed && !transcript.open && !document.hidden && play.getBoundingClientRect().bottom > 0) {
+      reflection.focus();
+    }
+    reviewed = true;
+  }
   async function playPraise() {
     if (!exampleMode) refine.abort();
     closeClip();
@@ -289,16 +319,13 @@ export function bindAffirmation(view) {
         if (playback!==current) return;
         portrait.classList.add('is-speaking');
         downloadNote.hidden = true;
-        update(exampleMode ? '예시 음성을 들려드리고 있어요.' : '칭찬을 들려드리고 있어요.');
+        update(exampleMode ? '예시 음성을 들려드리고 있어요.' : '존중 고백을 들려드리고 있어요.');
       },
     };
     try {
       if (exampleMode) await playExample(playOptions);
       else await playWarmVoice(praiseText.textContent,playOptions);
-      if (playback===current) {
-        playLabel.textContent = '다시 눌러주세요';
-        update(exampleMode ? '예시를 다 들었어요.' : '칭찬을 다 들었어요.');
-      }
+      if (playback===current) finishListening();
     } catch {
       if (playback!==current) return;
       deviceVoice.hidden = false;
@@ -321,13 +348,13 @@ export function bindAffirmation(view) {
         portrait.classList.add('is-speaking');
         status.textContent='기기의 한국어 음성으로 들려드리고 있어요.';
       },
-      onEnd:()=>{setPlaying(false);status.textContent='칭찬을 다 들었어요.';},
+      onEnd:()=>{setPlaying(false);finishListening();},
       onError:()=>{setPlaying(false);status.textContent='소리를 재생하지 못했어요. 다시 누르거나 화면에서 읽어 보세요.';},
     });
     setPlaying(available);
     status.textContent = available
       ? '한국어 음성을 준비하고 있어요.'
-      : '이 브라우저에서 기기의 한국어 음성을 찾지 못했어요. 칭찬을 화면에서 읽을 수 있어요.';
+      : '이 브라우저에서 기기의 한국어 음성을 찾지 못했어요. 존중 고백을 글로 읽을 수 있어요.';
   };
   stop.onclick = ()=>{
     endPlayback();

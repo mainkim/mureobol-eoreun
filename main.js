@@ -9,6 +9,7 @@ import {requestMaterial} from './privacy.js';
 import {renderPractices,bindPractices,practiceEntry,renderQuestionnaireLink} from './practices.js';
 import {closeClip} from './clip-player.js';
 import {renderAffirmation,bindAffirmation} from './affirmation.js';
+import {renderTogether,bindTogether} from './respect.js';
 const view=document.querySelector('main');
 const storage='mureobol-eoreun.notebook.v1';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -34,6 +35,9 @@ function show(){
  }else if(page==='prepare'){
  view.innerHTML=renderAffirmation();
  clearAffirmation=bindAffirmation(view);
+ }else if(page==='together'){
+ view.innerHTML=renderTogether();
+ bindTogether(view);
  }else if(page==='listen'){
  view.innerHTML='<div class="lecture-page">'+renderPractices(topicId)+'</div>';
  bindPractices(view,topicId);
